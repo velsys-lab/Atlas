@@ -167,7 +167,7 @@
           <div class="px-5 py-3.5 border-b border-borderSubtle flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <h2 class="text-base font-bold text-slate-100">도쿄 권역 지도</h2>
+              <h2 class="text-base font-bold text-slate-100">도쿄 관광지역 위치도</h2>
               <span class="text-sm text-slate-400 hidden sm:inline">· 구역을 눌러 상세 정보 확인</span>
             </div>
             <div class="flex items-center gap-3.5 text-xs text-slate-300">
@@ -180,24 +180,15 @@
 
           <!-- SVG Map Container -->
           <div class="relative bg-[#0c0e13] p-3 sm:p-5">
-            <svg id="tokyoMap" viewBox="0 0 800 540" class="w-full h-auto block" role="img" aria-label="도쿄 인터랙티브 구역 지도">
+            <svg id="tokyoMap" viewBox="-35 0 900 720" class="w-full h-auto block" role="group" aria-label="도쿄 인터랙티브 구역 지도">
               <defs>
                 <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2030" stroke-width="0.7" />
                 </pattern>
               </defs>
-              <rect width="800" height="540" fill="url(#mapGrid)" rx="12" />
-              <path d="M 480 430 Q 590 390 790 350 L 790 530 L 380 530 Q 430 470 480 430 Z" fill="#0d1726" opacity="0.75" />
-              <text x="660" y="482" fill="#3a5a85" font-size="14" font-weight="700" letter-spacing="2">TOKYO BAY</text>
-              <path
-                d="M 190 190 C 190 120, 440 100, 505 145 C 550 175, 540 285, 480 325 C 400 375, 250 385, 210 325 C 180 280, 190 240, 190 190 Z"
-                fill="none"
-                stroke="#334155"
-                stroke-width="2.2"
-                stroke-dasharray="6 6"
-                opacity="0.55"
-              />
-              <text x="330" y="110" fill="#64748b" font-size="11.5" font-weight="600" letter-spacing="1">JR 야마노테선 개념도</text>
+              <rect width="800" height="720" fill="url(#mapGrid)" rx="12" />
+              <text x="755" y="36" fill="#94a3b8" font-size="18" text-anchor="middle">↑ N</text>
+              <text x="24" y="696" fill="#94a3b8" font-size="17">대표 지점 기준 · 행정구역 경계 아님</text>
               <g id="mapRegions"></g>
             </svg>
           </div>
@@ -376,45 +367,32 @@
         const isActive = d.id === selectedDistrictId && !searchQuery;
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
 
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", d.svgPath);
-        path.setAttribute("fill", d.color);
-        path.setAttribute("fill-opacity", isActive ? "0.56" : "0.20");
-        path.setAttribute("stroke", d.color);
-        path.setAttribute("stroke-width", isActive ? "2.8" : "1.4");
-        path.setAttribute("stroke-linejoin", "round");
+        const {x, y} = d.labelPos;
+        g.setAttribute("role", "button");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("aria-label", d.nameKo);
+        g.setAttribute("aria-pressed", String(isActive));
+        g.style.cursor = "pointer";
+        g.addEventListener("click", () => selectDistrict(d.id));
+        g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectDistrict(d.id); } });
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        path.setAttribute("cx", x); path.setAttribute("cy", y); path.setAttribute("r", "26");
+        path.setAttribute("fill", d.color); path.setAttribute("fill-opacity", isActive ? "0.56" : "0.20");
+        path.setAttribute("stroke", d.color); path.setAttribute("stroke-width", "2");
         path.style.setProperty("--glow-color", d.color + "88");
-        path.classList.add("district-shape");
-        if (isActive) path.classList.add("active");
-        path.addEventListener("click", () => selectDistrict(d.id));
-
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        text.setAttribute("x", d.labelPos.x);
-        text.setAttribute("y", d.labelPos.y);
-        text.setAttribute("text-anchor", "middle");
-        text.setAttribute("dominant-baseline", "middle");
-        text.setAttribute("fill", isActive ? "#ffffff" : "#e2e8f0");
-        text.setAttribute("font-size", d.nameKo.length > 5 ? "12.5" : "15");
-        text.setAttribute("font-weight", isActive ? "800" : "700");
-        text.classList.add("district-label");
-        text.textContent = d.nameKo;
-
+        path.classList.add("district-shape"); if (isActive) path.classList.add("active");
         g.appendChild(path);
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", "5"); dot.setAttribute("fill", d.color); g.appendChild(dot);
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        const left = ["shinjuku", "shibuya", "ebisu", "ueno", "ginza"].includes(d.id);
+        text.setAttribute("x", x + (left ? -32 : 32)); text.setAttribute("y", y + 6);
+        text.setAttribute("text-anchor", left ? "end" : "start");
+        text.setAttribute("fill", isActive ? "#ffffff" : "#e2e8f0");
+        text.setAttribute("font-size", "20"); text.setAttribute("font-weight", "700");
+        text.setAttribute("paint-order", "stroke"); text.setAttribute("stroke", "#0c0e13"); text.setAttribute("stroke-width", "4");
+        text.textContent = d.id === "harajuku" ? "하라주쿠·오모테산도" : d.nameKo;
         g.appendChild(text);
-
-        if (d.isBase) {
-          const badge = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          badge.setAttribute("x", d.labelPos.x);
-          badge.setAttribute("y", d.labelPos.y + 20);
-          badge.setAttribute("text-anchor", "middle");
-          badge.setAttribute("fill", d.color);
-          badge.setAttribute("font-size", "11.5");
-          badge.setAttribute("font-weight", "800");
-          badge.classList.add("district-label");
-          badge.textContent = "★ 거점";
-          g.appendChild(badge);
-        }
-
         container.appendChild(g);
       });
     }
