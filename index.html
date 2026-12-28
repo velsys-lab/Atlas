@@ -31,8 +31,6 @@
       background-color: #0f1115;
       color: #f1f5f9;
       font-family: 'Pretendard', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -54,17 +52,17 @@
 
     /* SVG Map Interactive Styles */
     .district-shape {
-      transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+      transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease;
       cursor: pointer;
     }
     .district-shape:hover {
-      fill-opacity: 0.42;
+      fill-opacity: 0.44;
       filter: brightness(1.18);
     }
     .district-shape.active {
-      fill-opacity: 0.52;
-      stroke-width: 2.5px;
-      filter: drop-shadow(0 0 12px var(--glow-color));
+      fill-opacity: 0.56;
+      stroke-width: 2.8px;
+      filter: drop-shadow(0 0 14px var(--glow-color));
     }
     .district-label {
       pointer-events: none;
@@ -80,39 +78,39 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-bgBase text-slate-100">
+<body class="min-h-screen flex flex-col bg-bgBase text-slate-100 text-[15px] sm:text-base">
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 bg-bgBase/90 backdrop-blur-md border-b border-borderSubtle">
-    <div class="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 flex flex-col gap-3.5">
+  <header class="sticky top-0 z-30 bg-bgBase/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col gap-3.5">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <!-- Brand & Trip Info -->
         <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">TRAVEL ATLAS <span class="text-slate-500 font-light">|</span> <span class="text-emerald-400">TOKYO</span></h1>
-            </div>
-            <p class="text-sm sm:text-base text-slate-400">2027.01.29 ~ 01.31 · 2박 3일 · 2인 자유여행</p>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+              TRAVEL ATLAS <span class="text-slate-500 font-light">|</span> <span class="text-emerald-400">TOKYO</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400">2027.01.29 ~ 01.31 · 2박 3일 · 2인 자유여행</p>
           </div>
         </div>
 
-        <!-- Global Search Bar -->
-        <div class="relative w-full sm:w-80 md:w-96">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Global Search Bar (for Map View) -->
+        <div id="searchBarWrap" class="relative w-full sm:w-80 lg:w-96">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
           </svg>
           <input
             id="searchInput"
             type="text"
             placeholder="구역 또는 장소 검색 (예: 골든가이, 긴자, 맥주)"
-            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-bgCard border border-borderSubtle text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-1 focus:ring-emerald-400/30 transition"
+            class="w-full pl-11 pr-9 py-2.5 rounded-xl bg-bgCard border border-borderSubtle text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-1 focus:ring-emerald-400/30 transition"
           />
-          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="검색어 지우기">
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="검색어 지우기">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -120,46 +118,59 @@
         </div>
       </div>
 
-      <!-- City Switcher Tabs -->
-      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
-        <button class="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-sm sm:text-base font-semibold whitespace-nowrap flex items-center gap-2">
-          <span>🇯🇵</span> 도쿄
-        </button>
-        <button onclick="showToast('오사카 아틀라스는 추후 추가 예정입니다.')" class="px-4 py-2 rounded-xl bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-sm sm:text-base font-medium whitespace-nowrap flex items-center gap-2 transition">
-          <span>🇯🇵</span> 오사카 <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">준비 중</span>
-        </button>
-        <button onclick="showToast('대만(타이베이) 아틀라스는 추후 추가 예정입니다.')" class="px-4 py-2 rounded-xl bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-sm sm:text-base font-medium whitespace-nowrap flex items-center gap-2 transition">
-          <span>🇹🇼</span> 대만 <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">준비 중</span>
-        </button>
-        <button onclick="showToast('상하이 아틀라스는 추후 추가 예정입니다.')" class="px-4 py-2 rounded-xl bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-sm sm:text-base font-medium whitespace-nowrap flex items-center gap-2 transition">
-          <span>🇨🇳</span> 상하이 <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">준비 중</span>
-        </button>
-        <button onclick="showToast('충칭 아틀라스는 추후 추가 예정입니다.')" class="px-4 py-2 rounded-xl bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-sm sm:text-base font-medium whitespace-nowrap flex items-center gap-2 transition">
-          <span>🇨🇳</span> 충칭 <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">준비 중</span>
-        </button>
+      <!-- Main Navigation Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button
+            id="tabMapBtn"
+            onclick="switchMainTab('map')"
+            class="px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition"
+          >
+            <span>🗺️</span> 구역 지도
+          </button>
+          <button
+            id="tabFoodBtn"
+            onclick="switchMainTab('food')"
+            class="px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition"
+          >
+            <span>🍜</span> 도쿄 먹거리
+          </button>
+        </div>
+
+        <!-- City Switcher Chips -->
+        <div class="hidden md:flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">🇯🇵 도쿄</span>
+          <button onclick="showToast('오사카 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇯🇵 오사카</button>
+          <button onclick="showToast('대만 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇹🇼 대만</button>
+          <button onclick="showToast('상하이 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇨🇳 상하이</button>
+          <button onclick="showToast('충칭 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇨🇳 충칭</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-5 sm:px-8 py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
+    <!-- ===================================== -->
+    <!-- VIEW 1: [구역 지도] TAB                 -->
+    <!-- ===================================== -->
+    <div id="mapView" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left Column: Interactive Tokyo SVG Map -->
       <section class="lg:col-span-7 flex flex-col gap-4">
         <div class="bg-bgCard border border-borderSubtle rounded-2xl overflow-hidden shadow-xl">
           <!-- Map Top Bar -->
-          <div class="px-5 py-4 border-b border-borderSubtle flex flex-wrap items-center justify-between gap-3">
+          <div class="px-5 py-3.5 border-b border-borderSubtle flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <h2 class="text-base sm:text-lg font-semibold text-slate-200">도쿄 권역 지도</h2>
-              <span class="text-sm text-slate-500 hidden sm:inline">· 구역을 눌러 상세 정보 확인</span>
+              <h2 class="text-base font-bold text-slate-100">도쿄 권역 지도</h2>
+              <span class="text-sm text-slate-400 hidden sm:inline">· 구역을 눌러 상세 정보 확인</span>
             </div>
-            <div class="flex items-center gap-4 text-xs sm:text-sm text-slate-400">
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-400/50 border border-emerald-400"></span>서부(거점)</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400/50 border border-amber-400"></span>중부</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-400/50 border border-rose-400"></span>남부</span>
-              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-cyan-400/50 border border-cyan-400"></span>동부</span>
+            <div class="flex items-center gap-3.5 text-xs text-slate-300">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/60 border border-emerald-400"></span>서부(거점)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/60 border border-amber-400"></span>중부</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400/60 border border-rose-400"></span>남부</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400/60 border border-cyan-400"></span>동부</span>
             </div>
           </div>
 
@@ -167,37 +178,28 @@
           <div class="relative bg-[#0c0e13] p-3 sm:p-5">
             <svg id="tokyoMap" viewBox="0 0 800 540" class="w-full h-auto block" role="img" aria-label="도쿄 인터랙티브 구역 지도">
               <defs>
-                <!-- Subtle Grid Pattern -->
                 <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2030" stroke-width="0.7" />
                 </pattern>
               </defs>
-
-              <!-- Background Grid -->
               <rect width="800" height="540" fill="url(#mapGrid)" rx="12" />
-
-              <!-- Tokyo Bay Water Hint -->
               <path d="M 480 430 Q 590 390 790 350 L 790 530 L 380 530 Q 430 470 480 430 Z" fill="#0d1726" opacity="0.75" />
-              <text x="650" y="480" fill="#2d4a6f" font-size="16" font-weight="600" letter-spacing="2">TOKYO BAY</text>
-
-              <!-- Subtle Yamanote Line Concept Loop -->
+              <text x="660" y="482" fill="#3a5a85" font-size="14" font-weight="700" letter-spacing="2">TOKYO BAY</text>
               <path
                 d="M 190 190 C 190 120, 440 100, 505 145 C 550 175, 540 285, 480 325 C 400 375, 250 385, 210 325 C 180 280, 190 240, 190 190 Z"
                 fill="none"
                 stroke="#334155"
-                stroke-width="2"
+                stroke-width="2.2"
                 stroke-dasharray="6 6"
-                opacity="0.5"
+                opacity="0.55"
               />
-              <text x="315" y="108" fill="#64748b" font-size="13" font-weight="600" letter-spacing="1">JR 야마노테선 개념도</text>
-
-              <!-- Regions will be dynamically injected here -->
+              <text x="330" y="110" fill="#64748b" font-size="11.5" font-weight="600" letter-spacing="1">JR 야마노테선 개념도</text>
               <g id="mapRegions"></g>
             </svg>
           </div>
 
-          <!-- Quick District Selector Chips (great for mobile one-hand use) -->
-          <div id="districtChips" class="px-5 py-4 border-t border-borderSubtle flex items-center gap-2.5 overflow-x-auto no-scrollbar bg-bgCard/80">
+          <!-- Quick District Selector Chips -->
+          <div id="districtChips" class="px-5 py-3.5 border-t border-borderSubtle flex items-center gap-2 overflow-x-auto no-scrollbar bg-bgCard/80">
             <!-- Chips injected by JS -->
           </div>
         </div>
@@ -205,23 +207,83 @@
 
       <!-- Right Column: Detail Panel / Search Results -->
       <section class="lg:col-span-5 flex flex-col gap-4">
-        <div id="detailPanel" class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-7 shadow-xl min-h-[580px] flex flex-col">
+        <div id="detailPanel" class="bg-bgCard border border-borderSubtle rounded-2xl p-6 shadow-xl min-h-[560px] flex flex-col">
           <!-- Populated dynamically by JS -->
         </div>
       </section>
-
     </div>
+
+    <!-- ===================================== -->
+    <!-- VIEW 2: [도쿄 먹거리] TAB               -->
+    <!-- ===================================== -->
+    <div id="foodView" class="hidden flex-col gap-6">
+      <!-- Food Header & Category Filter -->
+      <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">도쿄 대표 먹거리 도감</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-1">
+            메뉴만 알고 가도 현지에서 바로 고를 수 있습니다. <span class="text-emerald-400 font-medium">[일본인에게 보여주기]</span>를 누르면 전체 화면으로 크게 띄워줍니다.
+          </p>
+        </div>
+        <div id="foodFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          <!-- Filter pills injected by JS -->
+        </div>
+      </div>
+
+      <!-- Food Cards Grid -->
+      <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Food cards injected by JS -->
+      </div>
+    </div>
+
   </main>
 
+  <!-- ===================================== -->
+  <!-- FULLSCREEN MODAL: [일본인에게 보여주기] -->
+  <!-- ===================================== -->
+  <div id="showModal" class="hidden fixed inset-0 z-50 bg-[#090b0f]/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+    <button
+      onclick="closeShowModal()"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-sm sm:text-base font-bold flex items-center gap-2 shadow-xl transition"
+      aria-label="닫기"
+    >
+      <span>닫기</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="w-full max-w-2xl bg-bgCard border border-slate-700 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Big Food Image -->
+      <div class="w-full aspect-[16/10] bg-slate-900 relative overflow-hidden">
+        <img id="modalFoodImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Big Japanese Text Area -->
+      <div class="p-6 sm:p-8 text-center flex flex-col items-center gap-3">
+        <span id="modalFoodKo" class="text-base sm:text-lg font-semibold text-emerald-400"></span>
+        <h3 id="modalFoodJa" class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight break-keep"></h3>
+
+        <div class="w-full h-px bg-slate-700/80 my-2"></div>
+
+        <p class="text-2xl sm:text-3xl font-bold text-amber-300 leading-snug break-keep">
+          これ、近くで美味しいお店ありますか？
+        </p>
+        <p class="text-sm sm:text-base text-slate-400 mt-1">
+          (이거, 근처에 맛있는 가게 있나요?)
+        </p>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
 
   <script>
     /**
      * ============================================================
-     *  ATLAS_DATA (JSON-like structured data)
-     *  - 나중에 GPT, 다른 AI, 또는 직접 에디터로 수정/확장할 때
-     *    이 객체 안의 구역(districts)과 장소(places)만 편집하면 됩니다.
+     *  ATLAS_DATA (도쿄 구역 및 장소 데이터)
+     *  - 나중에 다른 AI나 에디터로 수정/추가할 때 이 객체만 편집하면 됩니다.
      * ============================================================
      */
     const ATLAS_DATA = {
@@ -614,7 +676,126 @@
       ]
     };
 
-    // Category Badge Color Map
+    /**
+     * ============================================================
+     *  FOOD_DATA (도쿄 대표 먹거리 12종 데이터)
+     *  - category: "식사" | "술안주"
+     *  - 이미지 로드 실패 시 onerror로 안전한 플레이스홀더 표시
+     * ============================================================
+     */
+    const FOOD_DATA = [
+      // --- 든든한 식사류 (8종) ---
+      {
+        id: "ramen",
+        category: "식사",
+        nameKo: "라멘 · 츠케멘",
+        nameJa: "ラーメン・つけ麺",
+        desc: "돈코츠(돼지뼈)·쇼유(간장)·시오(소금) 등 진한 육수 베이스. 츠케멘은 면을 걸쭉한 국물에 찍어 먹는 도쿄 인기 메뉴.",
+        mapQuery: "Tokyo ramen tsukemen",
+        img: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "sushi",
+        category: "식사",
+        nameKo: "스시 · 카이센동",
+        nameJa: "寿司・海鮮丼",
+        desc: "가성비 회전초밥부터 서서 먹는 스시, 오마카세까지 다양. 밥 위에 신선한 해산물을 듬뿍 올린 카이센동도 인기.",
+        mapQuery: "Tokyo sushi kaisendon",
+        img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "gyukatsu",
+        category: "식사",
+        nameKo: "규카츠",
+        nameJa: "牛カツ",
+        desc: "겉만 바삭하게 튀긴 소고기를 개인 미니 화로(돌판)에 취향껏 익혀 와사비·소금·소스에 찍어 먹는 메뉴.",
+        mapQuery: "Tokyo gyukatsu",
+        img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "tonkatsu",
+        category: "식사",
+        nameKo: "돈카츠",
+        nameJa: "とんかつ",
+        desc: "두툼한 등심·안심 돼지고기를 바삭하게 튀겨낸 정식. 양배추 샐러드와 함께 먹으면 실패 없는 한 끼.",
+        mapQuery: "Tokyo tonkatsu",
+        img: "https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "tendon",
+        category: "식사",
+        nameKo: "텐동",
+        nameJa: "天丼",
+        desc: "바삭한 새우·채소 튀김을 밥 위에 듬뿍 올리고 짭짤달콤한 간장 소스를 부어 먹는 도쿄식 튀김 덮밥.",
+        mapQuery: "Tokyo tendon tempura",
+        img: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "yakiniku",
+        category: "식사",
+        nameKo: "야키니쿠 · 규탄",
+        nameJa: "焼肉・牛タン",
+        desc: "와규를 화로에 구워 먹는 일본식 고기구이. 쫄깃한 식감의 우설구이(규탄)도 별미로 인기가 높음.",
+        mapQuery: "Tokyo yakiniku gyutan",
+        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "sukiyaki",
+        category: "식사",
+        nameKo: "스키야키",
+        nameJa: "すき焼き",
+        desc: "얇게 썬 소고기와 채소를 달콤짭짤한 간장 육수에 자작하게 익혀 신선한 날달걀에 찍어 먹는 전골 요리.",
+        mapQuery: "Tokyo sukiyaki",
+        img: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "unadon",
+        category: "식사",
+        nameKo: "우나동 (장어덮밥)",
+        nameJa: "うな丼",
+        desc: "숯불에 노릇하게 구워 달콤한 타레 소스를 발라 밥 위에 얹은 보양식. 부드러운 식감과 불향이 매력.",
+        mapQuery: "Tokyo unagi unadon",
+        img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80"
+      },
+      // --- 술안주 · 밤문화 (4종) ---
+      {
+        id: "yakitori",
+        category: "술안주",
+        nameKo: "야키토리",
+        nameJa: "焼き鳥",
+        desc: "숯불에 구운 닭 허벅지·껍질·염통·네기마(대파) 꼬치. 생맥주나 하이볼 안주로 가장 무난한 국민 술안주.",
+        mapQuery: "Tokyo yakitori izakaya",
+        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "monjayaki",
+        category: "술안주",
+        nameKo: "몬자야키",
+        nameJa: "もんじゃ焼き",
+        desc: "걸쭉한 반죽을 철판에 펼쳐 누룽지처럼 익힌 뒤 작은 주걱으로 긁어 먹는 도쿄 명물 짭짤한 철판 안주.",
+        mapQuery: "Tokyo monjayaki",
+        img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "gyoza",
+        category: "술안주",
+        nameKo: "교자",
+        nameJa: "餃子",
+        desc: "밑면은 바삭하고 위는 촉촉하게 구워낸 일본식 군만두. 맥주 한잔과 궁합이 완벽한 가벼운 안주.",
+        mapQuery: "Tokyo gyoza izakaya",
+        img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "oden",
+        category: "술안주",
+        nameKo: "오뎅",
+        nameJa: "おでん",
+        desc: "1월 겨울밤에 딱 어울리는 따뜻한 간장/다시 육수에 무·곤약·달걀·어묵을 푹 끓여 먹는 포근한 술안주.",
+        mapQuery: "Tokyo oden izakaya",
+        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
     const CATEGORY_STYLES = {
       "전체": "bg-slate-800 text-slate-200 border-slate-700",
       "쇼핑": "bg-sky-500/15 text-sky-300 border-sky-400/30",
@@ -626,42 +807,73 @@
     };
 
     // App State
+    let activeMainTab = "map"; // "map" | "food"
     let selectedDistrictId = "shinjuku";
     let selectedCategory = "전체";
     let searchQuery = "";
+    let selectedFoodCategory = "전체"; // "전체" | "식사" | "술안주"
 
     // Initialize App
     function init() {
+      switchMainTab("map");
       renderMap();
       renderDistrictChips();
       renderDetailPanel();
       setupSearch();
+      renderFoodFilterBar();
+      renderFoodGrid();
+      setupModalEvents();
     }
 
-    // Render SVG Map Polygons & Labels
+    // Main Tab Switching ([구역 지도] <-> [도쿄 먹거리])
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      const mapView = document.getElementById("mapView");
+      const foodView = document.getElementById("foodView");
+      const searchBarWrap = document.getElementById("searchBarWrap");
+      const tabMapBtn = document.getElementById("tabMapBtn");
+      const tabFoodBtn = document.getElementById("tabFoodBtn");
+
+      const activeClass = "bg-emerald-500/20 border-emerald-400 text-white shadow-lg shadow-emerald-950/40";
+      const inactiveClass = "bg-bgCard border-borderSubtle text-slate-400 hover:text-slate-200 hover:border-slate-600";
+
+      if (tab === "map") {
+        mapView.classList.remove("hidden");
+        foodView.classList.add("hidden");
+        foodView.classList.remove("flex");
+        searchBarWrap.classList.remove("hidden");
+        tabMapBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${activeClass}`;
+        tabFoodBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${inactiveClass}`;
+      } else {
+        mapView.classList.add("hidden");
+        foodView.classList.remove("hidden");
+        foodView.classList.add("flex");
+        searchBarWrap.classList.add("hidden");
+        tabFoodBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${activeClass}`;
+        tabMapBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${inactiveClass}`;
+      }
+    }
+
+    // ---------- MAP VIEW LOGIC ----------
     function renderMap() {
       const container = document.getElementById("mapRegions");
       container.innerHTML = "";
 
       ATLAS_DATA.districts.forEach((d) => {
         const isActive = d.id === selectedDistrictId && !searchQuery;
-
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
 
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
         path.setAttribute("d", d.svgPath);
         path.setAttribute("fill", d.color);
-        path.setAttribute("fill-opacity", isActive ? "0.52" : "0.18");
+        path.setAttribute("fill-opacity", isActive ? "0.56" : "0.20");
         path.setAttribute("stroke", d.color);
-        path.setAttribute("stroke-width", isActive ? "2.5" : "1.2");
+        path.setAttribute("stroke-width", isActive ? "2.8" : "1.4");
         path.setAttribute("stroke-linejoin", "round");
         path.style.setProperty("--glow-color", d.color + "88");
         path.classList.add("district-shape");
         if (isActive) path.classList.add("active");
-
-        path.addEventListener("click", () => {
-          selectDistrict(d.id);
-        });
+        path.addEventListener("click", () => selectDistrict(d.id));
 
         const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
         text.setAttribute("x", d.labelPos.x);
@@ -669,7 +881,7 @@
         text.setAttribute("text-anchor", "middle");
         text.setAttribute("dominant-baseline", "middle");
         text.setAttribute("fill", isActive ? "#ffffff" : "#e2e8f0");
-        text.setAttribute("font-size", d.nameKo.length > 5 ? "14" : "16.5");
+        text.setAttribute("font-size", d.nameKo.length > 5 ? "12.5" : "15");
         text.setAttribute("font-weight", isActive ? "800" : "700");
         text.classList.add("district-label");
         text.textContent = d.nameKo;
@@ -680,10 +892,10 @@
         if (d.isBase) {
           const badge = document.createElementNS("http://www.w3.org/2000/svg", "text");
           badge.setAttribute("x", d.labelPos.x);
-          badge.setAttribute("y", d.labelPos.y + 22);
+          badge.setAttribute("y", d.labelPos.y + 20);
           badge.setAttribute("text-anchor", "middle");
           badge.setAttribute("fill", d.color);
-          badge.setAttribute("font-size", "12.5");
+          badge.setAttribute("font-size", "11.5");
           badge.setAttribute("font-weight", "800");
           badge.classList.add("district-label");
           badge.textContent = "★ 거점";
@@ -694,7 +906,6 @@
       });
     }
 
-    // Render District Quick Chips under map
     function renderDistrictChips() {
       const container = document.getElementById("districtChips");
       container.innerHTML = ATLAS_DATA.districts.map((d) => {
@@ -702,10 +913,10 @@
         return `
           <button
             onclick="selectDistrict('${d.id}')"
-            class="px-4 py-2 rounded-xl text-sm sm:text-base font-medium whitespace-nowrap transition border flex items-center gap-2"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border flex items-center gap-1.5"
             style="${active
               ? `background:${d.color}22; border-color:${d.color}; color:#fff;`
-              : `background:#1d212d; border-color:#262b3a; color:#94a3b8;`}"
+              : `background:#1d212d; border-color:#262b3a; color:#cbd5e1;`}"
           >
             <span class="w-2 h-2 rounded-full" style="background:${d.color}"></span>
             ${d.nameKo}
@@ -714,7 +925,6 @@
       }).join("");
     }
 
-    // Select a district
     function selectDistrict(id) {
       selectedDistrictId = id;
       selectedCategory = "전체";
@@ -728,48 +938,39 @@
       renderDetailPanel();
     }
 
-    // Select category pill
     function selectCategory(cat) {
       selectedCategory = cat;
       renderDetailPanel();
     }
 
-    // Render Detail Panel (or Global Search Results)
     function renderDetailPanel() {
       const panel = document.getElementById("detailPanel");
 
-      // If searching across all districts
       if (searchQuery.trim() !== "") {
         const q = searchQuery.trim().toLowerCase();
         const matches = [];
-
         ATLAS_DATA.districts.forEach((d) => {
           const districtMatches = d.nameKo.toLowerCase().includes(q) || d.nameJa.toLowerCase().includes(q) || d.tagline.toLowerCase().includes(q);
           d.places.forEach((p) => {
-            if (
-              districtMatches ||
-              p.name.toLowerCase().includes(q) ||
-              p.desc.toLowerCase().includes(q) ||
-              p.category.toLowerCase().includes(q)
-            ) {
+            if (districtMatches || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)) {
               matches.push({ district: d, place: p });
             }
           });
         });
 
         panel.innerHTML = `
-          <div class="flex items-center justify-between border-b border-borderSubtle pb-4 mb-5">
+          <div class="flex items-center justify-between border-b border-borderSubtle pb-3.5 mb-4">
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white">검색 결과</h2>
-              <p class="text-sm sm:text-base text-slate-400 mt-1">'${escapeHtml(searchQuery)}' 관련 장소 ${matches.length}곳</p>
+              <h2 class="text-xl font-bold text-white">검색 결과</h2>
+              <p class="text-sm text-slate-400 mt-0.5">'${escapeHtml(searchQuery)}' 관련 장소 ${matches.length}곳</p>
             </div>
-            <button onclick="clearSearch()" class="px-3.5 py-2 rounded-xl bg-bgElevated hover:bg-slate-700 text-sm text-slate-300 border border-borderSubtle transition">
+            <button onclick="clearSearch()" class="px-3.5 py-2 rounded-lg bg-bgElevated hover:bg-slate-700 text-sm text-slate-200 border border-borderSubtle transition">
               초기화
             </button>
           </div>
-          <div class="flex flex-col gap-3.5 overflow-y-auto max-h-[600px] pr-1.5">
+          <div class="flex flex-col gap-3.5 overflow-y-auto max-h-[580px] pr-1">
             ${matches.length === 0
-              ? `<div class="text-center py-14 text-slate-500 text-base">검색 결과가 없습니다. 다른 키워드로 찾아보세요.</div>`
+              ? `<div class="text-center py-12 text-slate-500 text-base">검색 결과가 없습니다. 다른 키워드로 찾아보세요.</div>`
               : matches.map(({ district, place }) => createPlaceCard(place, district)).join("")
             }
           </div>
@@ -777,7 +978,6 @@
         return;
       }
 
-      // Normal District Detail View
       const d = ATLAS_DATA.districts.find((item) => item.id === selectedDistrictId);
       if (!d) return;
 
@@ -786,27 +986,25 @@
         : d.places.filter((p) => p.category === selectedCategory);
 
       panel.innerHTML = `
-        <!-- District Header -->
-        <div class="border-b border-borderSubtle pb-5">
+        <div class="border-b border-borderSubtle pb-4">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-semibold px-3 py-1 rounded-lg border" style="background:${d.color}18; border-color:${d.color}45; color:${d.color}">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md border" style="background:${d.color}18; border-color:${d.color}45; color:${d.color}">
               ${d.zone}
             </span>
-            <span class="text-xs sm:text-sm font-medium px-3 py-1 rounded-full bg-bgElevated border border-borderSubtle text-slate-300">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-bgElevated border border-borderSubtle text-slate-200">
               추천 시간대: ${d.bestTime}
             </span>
           </div>
 
-          <div class="flex items-baseline gap-3 mt-2.5">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">${d.nameKo}</h2>
-            <span class="text-lg sm:text-xl font-medium text-slate-500">${d.nameJa}</span>
+          <div class="flex items-baseline gap-3 mt-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">${d.nameKo}</h2>
+            <span class="text-lg font-medium text-slate-500">${d.nameJa}</span>
           </div>
-          <p class="text-base sm:text-lg font-medium mt-1.5" style="color:${d.color}">${d.tagline}</p>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">${d.summary}</p>
+          <p class="text-base font-semibold mt-1.5" style="color:${d.color}">${d.tagline}</p>
+          <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed mt-3">${d.summary}</p>
 
-          <!-- Transit Chip -->
           <div class="mt-4 flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bgElevated border border-borderSubtle text-sm text-slate-200">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-bgElevated border border-borderSubtle text-sm text-slate-200">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-6 4h4M6 3h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z" />
               </svg>
@@ -816,7 +1014,7 @@
               href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.nameKo + ' 도쿄')}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-bgElevated hover:bg-slate-700/80 border border-borderSubtle text-sm text-slate-200 transition"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bgElevated hover:bg-slate-700/80 border border-borderSubtle text-sm text-slate-200 transition"
             >
               <span>구역 지도 열기</span>
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -826,17 +1024,16 @@
           </div>
         </div>
 
-        <!-- Category Filter Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-4">
           ${ATLAS_DATA.categories.map((cat) => {
             const active = selectedCategory === cat;
             return `
               <button
                 onclick="selectCategory('${cat}')"
-                class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap border transition ${
+                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
                   active
                     ? 'bg-white text-slate-900 border-white shadow'
-                    : 'bg-bgElevated text-slate-400 border-borderSubtle hover:text-slate-200'
+                    : 'bg-bgElevated text-slate-300 border-borderSubtle hover:text-white'
                 }"
               >
                 ${cat}
@@ -845,31 +1042,28 @@
           }).join("")}
         </div>
 
-        <!-- Place Cards List -->
-        <div class="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[480px] pr-1.5">
+        <div class="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[460px] pr-1">
           ${filteredPlaces.length === 0
-            ? `<div class="py-12 text-center text-sm sm:text-base text-slate-500 bg-bgElevated/50 rounded-xl border border-dashed border-borderSubtle">해당 카테고리에 등록된 장소가 아직 없습니다.</div>`
+            ? `<div class="py-12 text-center text-sm text-slate-500 bg-bgElevated/50 rounded-xl border border-dashed border-borderSubtle">해당 카테고리에 등록된 장소가 아직 없습니다.</div>`
             : filteredPlaces.map((p) => createPlaceCard(p, null)).join("")
           }
         </div>
       `;
     }
 
-    // Create single place card HTML
     function createPlaceCard(place, showDistrict) {
       const catStyle = CATEGORY_STYLES[place.category] || CATEGORY_STYLES["전체"];
       const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`;
-
       return `
-        <div class="p-4 sm:p-5 rounded-xl bg-bgElevated border border-borderSubtle hover:border-slate-600 transition flex flex-col gap-3">
+        <div class="p-4 rounded-xl bg-bgElevated border border-borderSubtle hover:border-slate-500 transition flex flex-col gap-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <h3 class="text-base sm:text-lg font-bold text-slate-100">${place.name}</h3>
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md border ${catStyle}">${place.category}</span>
-                ${showDistrict ? `<button onclick="selectDistrict('${showDistrict.id}')" class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 hover:text-white border border-slate-700">${showDistrict.nameKo}</button>` : ""}
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-base font-bold text-slate-100">${place.name}</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md border ${catStyle}">${place.category}</span>
+                ${showDistrict ? `<button onclick="selectDistrict('${showDistrict.id}')" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 hover:text-white border border-slate-700">${showDistrict.nameKo}</button>` : ""}
               </div>
-              <p class="text-sm sm:text-base text-slate-400 leading-relaxed mt-2">${place.desc}</p>
+              <p class="text-sm text-slate-300 leading-relaxed mt-1.5">${place.desc}</p>
             </div>
           </div>
           <div class="flex justify-end pt-1">
@@ -877,7 +1071,7 @@
               href="${mapsUrl}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 hover:border-emerald-400/40 border border-slate-700 text-sm font-medium text-slate-200 transition"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 hover:border-emerald-400/40 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition"
             >
               <span>구글지도 열기</span>
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -889,11 +1083,9 @@
       `;
     }
 
-    // Search Setup
     function setupSearch() {
       const input = document.getElementById("searchInput");
       const clearBtn = document.getElementById("clearSearchBtn");
-
       input.addEventListener("input", (e) => {
         searchQuery = e.target.value;
         clearBtn.classList.toggle("hidden", !searchQuery);
@@ -901,7 +1093,6 @@
         renderDistrictChips();
         renderDetailPanel();
       });
-
       clearBtn.addEventListener("click", clearSearch);
     }
 
@@ -912,6 +1103,141 @@
       renderMap();
       renderDistrictChips();
       renderDetailPanel();
+    }
+
+    // ---------- FOOD VIEW LOGIC ----------
+    const FOOD_FILTERS = [
+      { id: "전체", label: "전체 (12)" },
+      { id: "식사", label: "든든한 식사 (8)" },
+      { id: "술안주", label: "술안주 · 밤문화 (4)" }
+    ];
+
+    function renderFoodFilterBar() {
+      const bar = document.getElementById("foodFilterBar");
+      bar.innerHTML = FOOD_FILTERS.map((f) => {
+        const active = selectedFoodCategory === f.id;
+        return `
+          <button
+            onclick="selectFoodCategory('${f.id}')"
+            class="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border transition ${
+              active
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow'
+                : 'bg-bgElevated text-slate-300 border-borderSubtle hover:text-white hover:border-slate-600'
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectFoodCategory(cat) {
+      selectedFoodCategory = cat;
+      renderFoodFilterBar();
+      renderFoodGrid();
+    }
+
+    function renderFoodGrid() {
+      const grid = document.getElementById("foodGrid");
+      const items = selectedFoodCategory === "전체"
+        ? FOOD_DATA
+        : FOOD_DATA.filter((f) => f.category === selectedFoodCategory);
+
+      grid.innerHTML = items.map((item) => {
+        const fallback = `https://placehold.co/900x600/1d212d/94a3b8?text=${encodeURIComponent(item.nameJa)}`;
+        const badgeStyle = item.category === "식사"
+          ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
+          : "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40";
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+
+        return `
+          <article class="bg-bgCard border border-borderSubtle hover:border-slate-600 rounded-2xl overflow-hidden shadow-lg flex flex-col transition">
+            <!-- Thumbnail Image -->
+            <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">
+              <img
+                src="${item.img}"
+                alt="${item.nameKo}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallback}';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full border backdrop-blur-md ${badgeStyle}">
+                ${item.category === "식사" ? "든든한 식사" : "술안주 · 밤문화"}
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex flex-col flex-1 gap-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">${item.nameKo}</h3>
+                <p class="text-lg font-semibold text-emerald-400 mt-0.5">${item.nameJa}</p>
+                <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed mt-2.5">${item.desc}</p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href="${mapsUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-bgElevated hover:bg-slate-700 border border-borderSubtle text-sm font-semibold text-slate-200 transition"
+                >
+                  <span>구글지도에서 찾기</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+                <button
+                  onclick="openShowModal('${item.id}')"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-950/30 transition"
+                >
+                  <span>일본인에게 보여주기</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ---------- FULLSCREEN MODAL LOGIC ----------
+    function openShowModal(foodId) {
+      const item = FOOD_DATA.find((f) => f.id === foodId);
+      if (!item) return;
+
+      const modal = document.getElementById("showModal");
+      const img = document.getElementById("modalFoodImg");
+      const fallback = `https://placehold.co/900x600/1d212d/94a3b8?text=${encodeURIComponent(item.nameJa)}`;
+
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = fallback;
+      };
+      img.src = item.img;
+      img.alt = item.nameKo;
+      document.getElementById("modalFoodKo").textContent = item.nameKo;
+      document.getElementById("modalFoodJa").textContent = item.nameJa;
+
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeShowModal() {
+      const modal = document.getElementById("showModal");
+      modal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function setupModalEvents() {
+      const modal = document.getElementById("showModal");
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeShowModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeShowModal();
+        }
+      });
     }
 
     // Simple Toast
