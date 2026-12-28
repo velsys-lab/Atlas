@@ -4,6 +4,11 @@ const NS="http://www.w3.org/2000/svg"; const el=(name,attrs={})=>{let n=document
 const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const directions=(from,to)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(from)+"&destination="+encodeURIComponent(to)+"&travelmode=transit";
 const link=(url,label="구글지도",klass="maplink")=>`<a class="${klass}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+function transitLink(from,to,override){
+ const origin=override?.origin||from.stationQuery,destination=override?.destination||to.stationQuery;
+ const specific=Boolean(override?.origin||override?.destination);
+ return link(directions(origin,destination),specific?"안내 경로 확인":"대표역 경로")
+}
 const state={tab:"map",region:"shinjuku",ward:null,query:"",category:"전체",foodCategory:"전체",mode:"center",view:null};
 let data,foods,geo,photos={},cities=[],lastFocus=null,ready=false,baseRegion=null;
 const areas=()=>data.districts, region=id=>areas().find(x=>x.id===id), ward=id=>geo.wards.find(x=>x.id===id);
@@ -31,7 +36,9 @@ function bindPan(){const svg=$("tokyoMap");let drag=null,suppress=false;
  svg.addEventListener("click",e=>{if(suppress){e.stopImmediatePropagation();e.preventDefault();suppress=false}},true);
  svg.addEventListener("keydown",e=>{if(!ready)return;const d=state.view[2]*.12;const moves={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]};if(moves[e.key]){e.preventDefault();pan(...moves[e.key])}});
 }
-function selectWard(id){state.ward=id;state.query="";$("searchInput").value="";$("clearSearch").hidden=true;let members=areas().filter(a=>a.ward===id);if(members.length===1){selectRegion(members[0].id,true)}else {state.region=null;state.category="전체";renderMap();renderWard();renderRegions();renderDetail()}}
+function scrollToDetail(scroll){if(scroll&&matchMedia("(max-width:760px)").matches)$("detailPanel").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"})}
+function isPointerActivation(e){return e?.type==="click"&&e.detail!==0}
+function selectWard(id,scroll){state.ward=id;state.query="";$("searchInput").value="";$("clearSearch").hidden=true;let members=areas().filter(a=>a.ward===id);if(members.length===1){selectRegion(members[0].id,scroll)}else {state.region=null;state.category="전체";renderMap();renderWard();renderRegions();renderDetail();scrollToDetail(scroll)}}
 function renderWard(){$("wardPanel").hidden=true}
 const offsets={shinjuku:[-12,-14,"end"],shibuya:[-13,6,"end"],harajuku:[-13,3,"end"],ebisu:[13,2,"start"],nakameguro:[-12,12,"end"],ginza:[-14,8,"end"],tokyo_shimbashi:[14,-5,"start"],tsukiji:[14,15,"start"],akihabara:[-12,-4,"end"],ueno:[-12,-8,"end"],asakusa:[0,-15,"middle"],skytree:[0,24,"middle"],shimokitazawa:[0,-15,"middle"],toyosu:[0,23,"middle"],odaiba:[12,-9,"start"],roppongi:[12,2,"start"],ikebukuro:[12,-6,"start"]};
 const short={harajuku:"하라주쿠",tokyo_shimbashi:"도쿄역",skytree:"스카이트리",odaiba:"오다이바",shimokitazawa:"시모키타자와"};
@@ -40,13 +47,13 @@ function renderMapContent(){
  const wgroup=$("mapWards"),pgroup=$("mapRegions");wgroup.replaceChildren();pgroup.replaceChildren();
  const eligible=eligibleRegions(),showWards=state.mode==="full"&&state.view[2]>=800;
  for(const w of geo.wards){
-  const path=el("path",{d:w.path,fill:w.color,"fill-rule":"evenodd",class:"ward"+(w.id===state.ward?" active":""),"aria-pressed":String(w.id===state.ward),"data-map-key":"ward-"+w.id});svgButton(path,w.name,()=>selectWard(w.id));const title=el("title");title.textContent=w.name;path.append(title);wgroup.append(path);
+  const path=el("path",{d:w.path,fill:w.color,"fill-rule":"evenodd",class:"ward"+(w.id===state.ward?" active":""),"aria-pressed":String(w.id===state.ward),"data-map-key":"ward-"+w.id});svgButton(path,w.name,e=>selectWard(w.id,isPointerActivation(e)));const title=el("title");title.textContent=w.name;path.append(title);wgroup.append(path);
   if(showWards){const [x,y,x2,y2]=w.bounds,[lx,ly]=w.labelXY||[(x+x2)/2,(y+y2)/2];const t=el("text",{x:lx,y:ly,"text-anchor":"middle",class:"ward-label"});t.textContent=w.name;wgroup.append(t)}
  }
  const scale=$("tokyoMap").getScreenCTM()?.a||1, list=[...areas()].sort((a,b)=>Number(a.id===state.region)-Number(b.id===state.region)), labels=[];
  for(const a of list){
-  const active=a.id===state.region;const [x,y]=a.mapXY;const g=el("g",{class:"pin"+(active?" active":""),"aria-pressed":String(active),"data-map-key":"pin-"+a.id,opacity:eligible&&!eligible.has(a.id)&&!active?.25:1});
-  svgButton(g,a.nameKo,e=>selectRegion(a.id,e?.type!=="keydown"));const nearest=Math.min(...areas().filter(b=>b.id!==a.id).map(b=>Math.hypot(x-b.mapXY[0],y-b.mapXY[1])));const hit=Math.min(23/scale,nearest/2-.5);const size=Math.min(Math.max(6,7/scale),hit*.75);
+  const active=a.id===state.region;const [x,y]=a.mapXY;const g=el("g",{class:"pin"+(active?" active":""),"aria-pressed":String(active),"data-map-key":"pin-"+a.id,opacity:eligible&&!eligible.has(a.id)?.25:1});
+  svgButton(g,a.nameKo,e=>selectRegion(a.id,isPointerActivation(e)));const nearest=Math.min(...areas().filter(b=>b.id!==a.id).map(b=>Math.hypot(x-b.mapXY[0],y-b.mapXY[1])));const hit=Math.min(23/scale,nearest/2-.5);const size=Math.min(Math.max(6,7/scale),hit*.75);
   g.append(el("circle",{cx:x,cy:y,r:hit,fill:"transparent",stroke:"none",class:"pin-hit"}),el("circle",{cx:x,cy:y,r:size,fill:a.color||"#50d7a3",class:"pin-mark"}));
   if(!showWards||active){const [dx,dy,anchor]=offsets[a.id]||[12,0,"start"];const t=el("text",{x:x+dx,y:y+dy,"text-anchor":anchor});t.textContent=short[a.id]||a.nameKo;g.append(t);labels.push({t,active,g})}
   pgroup.append(g);
@@ -55,7 +62,7 @@ function renderMapContent(){
  const taken=[];for(const {t,active,g} of labels.reverse()){const b=t.getBBox();const overlaps=taken.some(q=>b.x<q.x+q.width+3&&b.x+b.width+3>q.x&&b.y<q.y+q.height+3&&b.y+b.height+3>q.y);const coversPin=areas().some(a=>("pin-"+a.id!==g.getAttribute("data-map-key"))&&a.mapXY[0]>b.x-4&&a.mapXY[0]<b.x+b.width+4&&a.mapXY[1]>b.y-4&&a.mapXY[1]<b.y+b.height+4);if(!active&&(overlaps||coversPin))t.remove();else taken.push(b)}
 }
 function renderRegions(){const panel=$("districtChips"),eligible=eligibleRegions(),list=areas().filter(a=>!eligible||eligible.has(a.id));$("regionCount").textContent=list.length+"곳";preserveFocus(panel,()=>{panel.innerHTML=list.length?list.map(a=>`<button class="region-button ${a.id===state.region?"selected":""}" aria-pressed="${a.id===state.region}" data-area="${esc(a.id)}"><span class="dot" style="--dot:${esc(a.color)}"></span>${esc(a.nameKo)}</button>`).join(""):'<p class="empty">검색된 지역 없음</p>'})}
-function selectRegion(id,scroll){if(!region(id))return;state.region=id;state.ward=region(id).ward;state.category="전체";state.query="";$("searchInput").value="";$("clearSearch").hidden=true;revealPoint(region(id).mapXY);renderMap();renderWard();renderRegions();renderDetail();if(scroll&&matchMedia("(max-width:760px)").matches)$("detailPanel").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"})}
+function selectRegion(id,scroll){if(!region(id))return;state.region=id;state.ward=region(id).ward;state.category="전체";state.query="";$("searchInput").value="";$("clearSearch").hidden=true;revealPoint(region(id).mapXY);renderMap();renderWard();renderRegions();renderDetail();scrollToDetail(scroll)}
 function filters(items,selected,attr){return `<div class="filters" aria-label="분류 필터">${items.map(c=>`<button ${attr}="${esc(c)}" class="${c===selected?"selected":""}" aria-pressed="${c===selected}">${esc(c)}</button>`).join("")}</div>`}
 function placeCard(a,p,showArea){return `<article class="place"><div class="place-top"><span class="category" data-cat="${esc(p.category)}">${esc(p.category)}</span><h3>${esc(p.name)}</h3></div><p>${esc(p.desc)}</p><div class="place-actions">${showArea?`<button data-area="${esc(a.id)}">${esc(a.nameKo)}</button>`:"<span></span>"}${link(maps(p.mapQuery),"구글지도에서 보기")}</div></article>`}
 function renderDetail(){preserveFocus($("detailPanel"),renderDetailContent)}
@@ -71,9 +78,9 @@ function renderDetailContent(){
  const a=region(state.region), ph=photos[a.id];const ps=a.places.filter(p=>state.category==="전체"||p.category===state.category);
  panel.innerHTML=`${ph?`<img class="hero-photo${a.id==="skytree"?" portrait":""}" src="${esc(ph.src)}" alt="${esc(a.nameKo)} 대표 사진" decoding="async"><a class="photo-credit" href="${esc(ph.source)}" target="_blank" rel="noopener noreferrer">${esc(ph.artist||"Wikimedia Commons")} · ${esc(ph.license)} · 사진 출처</a>`:""}
   <div class="region-head"><h2>${esc(a.nameKo)} <span><b lang="ja">${esc(a.nameJa)}</b> · ${esc(ward(a.ward)?.name||"")}</span></h2>${link(maps(a.stationQuery),"역 지도")}</div><p class="tagline">${esc(a.tagline)}</p><p class="summary">${esc(a.summary)}</p><div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-  <dl class="facts"><div><dt>추천 시간</dt><dd>${esc(a.bestTime)}</dd></div><div><dt>대표 역</dt><dd>${esc(a.station)}</dd></div><div><dt>철도</dt><dd>${esc(a.lines)}</dd></div>${a.transitFromShinjuku&&a.id!==baseRegion?.id?`<div><dt>${esc(baseRegion?.nameKo||"신주쿠")} 출발</dt><dd>${esc(a.transitFromShinjuku)} · ${link(directions(baseRegion?.stationQuery||"Shinjuku Station Tokyo",a.stationQuery),"경로 확인")}</dd></div>`:""}</dl><p class="area-tip">${esc(a.tip)}</p>
+  <dl class="facts"><div><dt>추천 시간</dt><dd>${esc(a.bestTime)}</dd></div><div><dt>대표 역</dt><dd>${esc(a.station)}</dd></div><div><dt>철도</dt><dd>${esc(a.lines)}</dd></div>${a.transitFromShinjuku&&a.id!==baseRegion?.id?`<div><dt>${esc(baseRegion?.nameKo||"신주쿠")} 출발</dt><dd>${esc(a.transitFromShinjuku)} · ${transitLink(baseRegion||{stationQuery:"Shinjuku Station Tokyo"},a,a.baseRoute)}</dd></div>`:""}</dl><p class="area-tip">${esc(a.tip)}</p>
   <div class="section-title"><h2>즐길 거리</h2><small>${ps.length}/${a.places.length}곳</small></div>${filters(data.categories,state.category,"data-category")}<div class="place-list">${ps.length?ps.map(p=>placeCard(a,p,false)).join(""):'<p class="empty">이 분류에 등록된 장소가 없습니다.</p>'}</div>
-  <div class="section-title"><h2>다음 지역</h2><small>현재 지역 기준</small></div>${a.neighbors.map(id=>{let b=region(id);return b?`<div class="neighbor"><button data-area="${esc(b.id)}"><strong>${esc(b.nameKo)}</strong><small class="neighbor-line">${esc(a.neighborTransport?.[id]||"경로 확인")}</small></button>${link(directions(a.stationQuery,b.stationQuery),"대중교통 경로")}</div>`:""}).join("")}<p class="muted" style="margin-top:8px">표시 이동시간은 대략적인 역 간 이동 기준입니다. 운행·도보·환승은 경로에서 확인하세요.</p>`;
+  <div class="section-title"><h2>다음 지역</h2><small>현재 지역 기준</small></div>${a.neighbors.map(id=>{let b=region(id);return b?`<div class="neighbor"><button data-area="${esc(b.id)}"><strong>${esc(b.nameKo)}</strong><small class="neighbor-line">${esc(a.neighborTransport?.[id]||"경로 확인")}</small></button>${transitLink(a,b,a.neighborRoutes?.[id])}</div>`:""}).join("")}<p class="muted" style="margin-top:8px">이동시간은 대략적인 역 간 기준입니다. 대표역 경로는 안내에 나온 역과 다를 수 있으니 실제 출발역·도착역 및 환승을 확인하세요.</p>`;
 }
 function renderFood(){preserveFocus($("foodView"),renderFoodContent)}
 function renderFoodContent(){
