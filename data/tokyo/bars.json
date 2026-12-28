@@ -1,0 +1,362 @@
+{
+  "categories": [
+    "전체",
+    "맥주·브루어리",
+    "로컬·서민",
+    "데이트·분위기"
+  ],
+  "caution": {
+    "title": "도쿄 술집 이용 및 밤문화 주의 가이드",
+    "items": [
+      "오토시(お通し) · 커버차지: 일본 이자카야·바는 기본 안주(오토시)나 자릿세(300~1,500엔 이상)가 별도 부과되는 경우가 흔합니다. 입장 전 메뉴판이나 안내를 확인하세요.",
+      "호객행위 주의: 신주쿠 가부키초·롯폰기·시부야 번화가에서 길거리 호객꾼을 따라가면 과도한 추가 요금 분쟁 위험이 있습니다. 직접 검색해 검증된 매장으로 방문하세요.",
+      "접객 업태 구분: 스낵바(スナック)·걸즈바·캬바쿠라(キャバクラ)는 시간제 요금·서비스료·드링크 추가 과금 체계로 운영되며 일본어 소통이 필요하거나 커플 출입이 제한되는 곳이 많아 일반 여행 추천 리스트에서는 제외했습니다."
+    ]
+  },
+  "bars": [
+    {
+      "id": "beerhall",
+      "category": "맥주·브루어리",
+      "nameKo": "클래식 비어홀",
+      "nameJa": "ビヤホール",
+      "vibe": "높은 천장 · 레트로 벽돌 인테리어 · 갓 뽑은 생맥주",
+      "drinks": "생맥주 (삿포로·에비스·아사히) · 흑맥주 · 하프앤하프",
+      "img": "./image/Tokyo/Bars/beerhall.jpg",
+      "desc": "쇼와 시대 감성이 남아 있는 웅장한 홀에서 전문 서버가 한 번에 따라주는 부드러운 거품의 생맥주를 마시는 공간. 맥주 애호가에게 도쿄 최고의 1차 코스입니다.",
+      "tip": "낮부터 영업하는 곳이 많아 쇼핑 중간 낮맥으로도 좋음. 저녁 피크 시간은 대기 발생.",
+      "phrase": "生ビール二つ、お願いします。",
+      "mapQuery": "도쿄 비어홀",
+      "spots": [
+        {
+          "name": "비어홀 라이온 긴자 7초메점 (ビヤホールライオン 銀座七丁目店)",
+          "areaId": "ginza",
+          "areaName": "긴자",
+          "note": "1934년 창건된 일본 현존 최고령 비어홀. 등록유형문화재 공간에서 마시는 삿포로 생맥주가 압권.",
+          "mapQuery": "Beer Hall Lion Ginza 7-chome Tokyo"
+        },
+        {
+          "name": "에비스 바 긴자 / 도쿄역 (YEBISU BAR)",
+          "areaId": "tokyo_shimbashi",
+          "areaName": "도쿄역·긴자",
+          "note": "에비스 맥주 전 라인업과 흑맥주·비어 칵테일을 깔끔한 안주와 함께 즐기는 직영 비어 바.",
+          "mapQuery": "YEBISU BAR Tokyo Station"
+        },
+        {
+          "name": "슈퍼 드라이 홀 아사쿠사 (スーパードライホール)",
+          "areaId": "asakusa",
+          "areaName": "아사쿠사",
+          "note": "스미다강 옆 황금 불꽃 조형물로 유명한 아사히 본사 직영 비어홀. 아사쿠사·스카이트리 동선에 편리.",
+          "mapQuery": "Asahi Beer Hall Asakusa Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "名古屋太郎",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:230303_Ginza_Lion_Ginza_7_chome_store_inside.jpg",
+        "title": "230303 Ginza Lion Ginza 7 chome store inside.jpg"
+      }
+    },
+    {
+      "id": "craftbeer",
+      "category": "맥주·브루어리",
+      "nameKo": "크래프트 비어 펍 · 브루어리",
+      "nameJa": "クラフトビール・ブルワリー",
+      "vibe": "수제 맥주 탭룸 · 테이스팅 플라이트 · 활기찬 펍",
+      "drinks": "IPA · 페일에일 · 바이젠 · 한정 브루어리 생맥주",
+      "img": "./image/Tokyo/Bars/craftbeer.jpg",
+      "desc": "일본 전역과 도쿄 로컬 양조장의 수제 맥주를 생맥주 탭으로 비교 시음할 수 있는 펍과 직영 브루어리. 맥주 취향이 확실한 여행자에게 가장 만족도가 높습니다.",
+      "tip": "테이스팅 세트(飲み比べセット)를 시키면 3~4가지 맥주를 부담 없이 맛볼 수 있음.",
+      "phrase": "飲み比べセット、ありますか？",
+      "mapQuery": "도쿄 크래프트 맥주 펍",
+      "spots": [
+        {
+          "name": "에비스 브루어리 도쿄 (YEBISU BREWERY TOKYO)",
+          "areaId": "ebisu",
+          "areaName": "에비스",
+          "note": "에비스 가든 플레이스 내 직영 양조장 탭룸. 이곳에서만 마실 수 있는 한정 에비스 생맥주 시음 추천.",
+          "mapQuery": "Yebisu Brewery Tokyo"
+        },
+        {
+          "name": "스프링 밸리 브루어리 도쿄 (SPRING VALLEY BREWERY TOKYO)",
+          "areaId": "ebisu",
+          "areaName": "다이칸야마·에비스",
+          "note": "기린 맥주가 운영하는 세련된 대형 크래프트 브루어리. 6종 페어링 플라이트가 인기.",
+          "mapQuery": "Spring Valley Brewery Tokyo Daikanyama"
+        },
+        {
+          "name": "미켈러 도쿄 시부야 (Mikkeller Tokyo)",
+          "areaId": "shibuya",
+          "areaName": "시부야",
+          "note": "시부야 뒷골목의 힙한 크래프트 비어 바. 20개 안팎의 다채로운 탭 라인업과 자유로운 분위기.",
+          "mapQuery": "Mikkeller Tokyo Shibuya"
+        }
+      ],
+      "photoCredit": {
+        "artist": "Aksel Lian",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Alcohol-beer-ontap-Norway_01.jpg",
+        "title": "Alcohol-beer-ontap-Norway 01.jpg"
+      }
+    },
+    {
+      "id": "yokocho",
+      "category": "로컬·서민",
+      "nameKo": "요코초 · 가드밑 선술집 거리",
+      "nameJa": "横丁・ガード下居酒屋",
+      "vibe": "붉은 등불 · 숯불 연기 · 시끌벅적한 현지 감성",
+      "drinks": "생맥주 · 하이볼 · 홋피 · 레몬사와",
+      "img": "./image/Tokyo/Bars/yokocho.jpg",
+      "desc": "좁은 골목이나 철도 고가 아래로 작은 선술집이 빽빽하게 이어진 도쿄 특유의 술집 거리. 퇴근한 현지인들과 어깨를 맞대고 야키토리·모츠니코미에 한잔하기 좋습니다.",
+      "tip": "현금만 받는 소규모 매장이 많고 좌석이 좁으므로 짐이 적을 때 방문 추천.",
+      "phrase": "おすすめの串焼きと生ビール、お願いします。",
+      "mapQuery": "도쿄 요코초 이자카야",
+      "spots": [
+        {
+          "name": "신주쿠 오모이데요코초 (思い出横丁)",
+          "areaId": "shinjuku",
+          "areaName": "신주쿠",
+          "note": "신주쿠 서쪽 출구 옆 가장 유명한 레트로 야키토리·야키톤 골목.",
+          "mapQuery": "Omoide Yokocho Shinjuku Tokyo"
+        },
+        {
+          "name": "신바시 · 유라쿠초 가드밑 거리 (新橋・有楽町ガード下)",
+          "areaId": "tokyo_shimbashi",
+          "areaName": "신바시·긴자",
+          "note": "전철 소리를 배경으로 도쿄 직장인들의 진짜 퇴근 후 술 문화를 느낄 수 있는 구역.",
+          "mapQuery": "Shimbashi Guard-shita Izakaya Tokyo"
+        },
+        {
+          "name": "아사쿠사 홋피 거리 (浅草ホッピー通り)",
+          "areaId": "asakusa",
+          "areaName": "아사쿠사",
+          "note": "야외 노천 테이블에서 낮부터 니코미(조림)와 홋피·생맥주를 즐기는 전통 술집 거리.",
+          "mapQuery": "Hoppy Street Asakusa Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "Dick Thomas Johnson",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Omoide_Yokocho_(53147422411).jpg",
+        "title": "Omoide Yokocho (53147422411).jpg"
+      }
+    },
+    {
+      "id": "tachinomi",
+      "category": "로컬·서민",
+      "nameKo": "타치노미 (서서 마시는 동네 술집)",
+      "nameJa": "立ち飲み",
+      "vibe": "가벼운 1차 · 부담 없는 가격 · 로컬 단골 분위기",
+      "drinks": "생맥주 · 츄하이 · 사케 · 홋피",
+      "img": "./image/Tokyo/Bars/tachinomi.jpg",
+      "desc": "의자 없이 카운터에 서서 가볍게 1~2잔과 소접시 안주를 즐기는 일본 특유의 동네 선술집 문화. 저녁 식사 전 에피타이저나 2차로 짧게 들르기 좋습니다.",
+      "tip": "자릿세(오토시)가 없거나 저렴한 곳이 많고, 주문할 때마다 현금 계산(캐시온)하는 매장도 있음.",
+      "phrase": "生ビール一杯お願いします。",
+      "mapQuery": "도쿄 타치노미",
+      "spots": [
+        {
+          "name": "타치노미 카도쿠라 우에노 (立飲み カドクラ)",
+          "areaId": "ueno",
+          "areaName": "우에노",
+          "note": "아메요코 대표 서서 마시는 술집. 햄카츠와 철판 구이, 생맥주 가성비가 뛰어남.",
+          "mapQuery": "Tachinomi Kadokura Ueno Tokyo"
+        },
+        {
+          "name": "타치노미 료마 신바시 (立ち飲み 竜馬)",
+          "areaId": "tokyo_shimbashi",
+          "areaName": "신바시",
+          "note": "신바시 직장인들에게 인기 높은 깔끔한 타치노미. 가볍게 한잔하며 현지 분위기 체험.",
+          "mapQuery": "Tachinomi Ryoma Shimbashi Tokyo"
+        },
+        {
+          "name": "반야 / 시부야·신주쿠 타치노미 거리 (立ち飲み屋)",
+          "areaId": "shibuya",
+          "areaName": "시부야",
+          "note": "시부야·에비스 역 주변으로 젊은 감각의 모던 타치노미 술집이 많이 늘어남.",
+          "mapQuery": "Tachinomi Bar Shibuya Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "Koichi Oda",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:A_very_traditional_Japanese_pub_-_Flickr_-_odako1.jpg",
+        "title": "A very traditional Japanese pub - Flickr - odako1.jpg"
+      }
+    },
+    {
+      "id": "neo_izakaya",
+      "category": "데이트·분위기",
+      "nameKo": "네오 이자카야 · 다이닝 펍",
+      "nameJa": "ネオ居酒屋・ダイニングバー",
+      "vibe": "세련된 인테리어 · 높은 안주 퀄리티 · 깔끔한 데이트",
+      "drinks": "생맥주 · 크래프트 사와 · 내추럴 와인 · 사케",
+      "img": "./image/Tokyo/Bars/neo_izakaya.jpg",
+      "desc": "오래된 선술집의 번잡함 대신 감각적인 조명과 오픈 키친, 수준 높은 창작 안주를 즐길 수 있는 요즘 도쿄 대세 술집 스타일. 커플 저녁 데이트로 실패가 적습니다.",
+      "tip": "금·토요일 저녁은 만석이 잦으므로 구글지도나 예약 사이트로 사전 예약하면 편리.",
+      "phrase": "おすすめのドリンクとおつまみ、ありますか？",
+      "mapQuery": "도쿄 네오 이자카야",
+      "spots": [
+        {
+          "name": "에비스 요코초 · 에비스 다이닝 거리 (恵比寿横丁)",
+          "areaId": "ebisu",
+          "areaName": "에비스",
+          "note": "활기찬 실내 포장마차부터 세련된 비스트로·이자카야까지 어른스러운 저녁에 제격.",
+          "mapQuery": "Ebisu Yokocho Tokyo"
+        },
+        {
+          "name": "나카메구로 강변 이자카야·비스트로 (中目黒 居酒屋)",
+          "areaId": "nakameguro",
+          "areaName": "나카메구로",
+          "note": "메구로강과 고가 아래로 감성적인 네오 이자카야·와인 바가 밀집한 데이트 성지.",
+          "mapQuery": "Nakameguro Modern Izakaya Tokyo"
+        },
+        {
+          "name": "오쿠시부야 다이닝 바 구역 (奥渋谷 バー)",
+          "areaId": "shibuya",
+          "areaName": "시부야",
+          "note": "스크램블 번화가에서 조금 벗어나 차분하고 힙한 로컬 다이닝·크래프트 펍이 모인 구역.",
+          "mapQuery": "Okushibuya Izakaya Bar Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "shankar s.",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:A_Sake_(Japanese_rice_wine)_bar_on_Miyajima_island_(49495696937).jpg",
+        "title": "A Sake (Japanese rice wine) bar on Miyajima island (49495696937).jpg"
+      }
+    },
+    {
+      "id": "whisky_bar",
+      "category": "데이트·분위기",
+      "nameKo": "정통 위스키 · 칵테일 바",
+      "nameJa": "オーセンティックバー",
+      "vibe": "조용한 카운터 · 장인 바텐더 · 클래식한 무드",
+      "drinks": "일본 위스키 (야마자키·히비키) · 클래식 칵테일 · 하이볼",
+      "img": "./image/Tokyo/Bars/whisky_bar.jpg",
+      "desc": "도쿄 특유의 장인 정신이 깃든 정통 칵테일·위스키 바. 손으로 깎은 얼음과 완벽한 비율의 칵테일, 일본 싱글몰트 위스키를 차분한 대화와 함께 즐길 수 있습니다.",
+      "tip": "대부분 커버차지(1,000~2,000엔 내외)가 있으며 큰 소음·플래시 촬영을 자제하는 매너가 필요.",
+      "phrase": "日本のウイスキーでハイボールをお願いします。",
+      "mapQuery": "도쿄 긴자 클래식 바",
+      "spots": [
+        {
+          "name": "바 하이파이브 긴자 (Bar High Five)",
+          "areaId": "ginza",
+          "areaName": "긴자",
+          "note": "세계적으로 유명한 긴자 대표 클래식 칵테일 바. 취향을 말하면 맞춤 칵테일을 제조.",
+          "mapQuery": "Bar High Five Ginza Tokyo"
+        },
+        {
+          "name": "바 벤피딕 신주쿠 (Bar BenFiddich)",
+          "areaId": "shinjuku",
+          "areaName": "신주쿠",
+          "note": "허브·약초를 활용한 독창적 칵테일과 위스키로 세계 바 랭킹에 오르는 명소. 사전 예약 필수.",
+          "mapQuery": "Bar BenFiddich Shinjuku Tokyo"
+        },
+        {
+          "name": "더 SG 클럽 시부야 (The SG Club)",
+          "areaId": "shibuya",
+          "areaName": "시부야",
+          "note": "1층 캐주얼 바(Guzzle)와 지하 클래식 바(Sip)로 나뉘어 취향에 맞게 즐기는 월드클래스 바.",
+          "mapQuery": "The SG Club Shibuya Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "Opera Cadet",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bar_area_-_Paris_Opera_Cadet_Hotel.jpg",
+        "title": "Bar area - Paris Opera Cadet Hotel.jpg"
+      }
+    },
+    {
+      "id": "rooftop_bar",
+      "category": "데이트·분위기",
+      "nameKo": "루프탑 · 야경 라운지 바",
+      "nameJa": "ルーフトップ・夜景ラウンジバー",
+      "vibe": "도쿄타워·스카이라인 야경 · 호텔 라운지 · 로맨틱",
+      "drinks": "샴페인 · 시그니처 칵테일 · 위스키 · 드래프트 비어",
+      "img": "./image/Tokyo/Bars/rooftop_bar.jpg",
+      "desc": "고층 호텔 라운지나 테라스에서 도쿄타워와 도심 야경을 내려다보며 한잔하는 특별한 밤 코스. 기념일이나 여행 마지막 밤을 마무리하기에 좋습니다.",
+      "tip": "드레스 코드(슬리퍼·반바지 제한 등)와 커버차지·창가 좌석 예약 여부를 미리 확인하세요.",
+      "phrase": "夜景が見える席は空いていますか？",
+      "mapQuery": "도쿄 야경 루프탑 바",
+      "spots": [
+        {
+          "name": "루프탑 바 안다즈 도쿄 (Rooftop Bar Andaz Tokyo)",
+          "areaId": "roppongi",
+          "areaName": "도라노몬·롯폰기",
+          "note": "52층 테라스에서 도쿄만과 도심 야경을 한눈에 감상하는 럭셔리 루프탑 바.",
+          "mapQuery": "Rooftop Bar Andaz Tokyo Toranomon Hills"
+        },
+        {
+          "name": "뉴욕 바 파크 하얏트 도쿄 (New York Bar)",
+          "areaId": "shinjuku",
+          "areaName": "신주쿠",
+          "note": "52층 신주쿠 스카이라인과 라이브 재즈로 유명한 전설적 호텔 바. 영업·리뉴얼 현황 사전 확인.",
+          "mapQuery": "New York Bar Park Hyatt Tokyo Shinjuku"
+        },
+        {
+          "name": "스텔라 가든 더 프린스 파크 타워 (Sky Lounge Stellar Garden)",
+          "areaId": "roppongi",
+          "areaName": "도쿄타워·미나토",
+          "note": "도쿄타워를 가장 가까이에서 정면으로 바라보며 칵테일을 즐기는 스카이 라운지.",
+          "mapQuery": "Sky Lounge Stellar Garden Prince Park Tower Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "Harald Johnsen",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Blue_lighting_(31869330731).jpg",
+        "title": "Blue lighting (31869330731).jpg"
+      }
+    },
+    {
+      "id": "golden_gai",
+      "category": "데이트·분위기",
+      "nameKo": "골목 미니 바 · LP/뮤직 바",
+      "nameJa": "ゴールデン街・ミュージックバー",
+      "vibe": "6~10석 아지트 · LP 음악 · 개성 강한 바텐더",
+      "drinks": "위스키 · 진토닉 · 병맥주 · 레몬사와",
+      "img": "./image/Tokyo/Bars/golden_gai.jpg",
+      "desc": "좁은 목조 골목에 6~10석 남짓한 개성 있는 소규모 바와 바이닐(LP) 뮤직 바가 모인 도쿄만의 유니크한 밤문화. 영화·음악 테마 바를 탐험하는 재미가 있습니다.",
+      "tip": "문 앞에 'English OK' 또는 'Charge 500~1,000 JPY' 표기가 있는 곳을 고르면 안전하고 편함.",
+      "phrase": "チャージはいくらですか？",
+      "mapQuery": "신주쿠 골든가이 바",
+      "spots": [
+        {
+          "name": "신주쿠 골든가이 (新宿ゴールデン街)",
+          "areaId": "shinjuku",
+          "areaName": "신주쿠",
+          "note": "200여 개의 미니 바가 모인 세계적 명소. 외국인 환영 표기가 있는 바와 테마 바가 많음.",
+          "mapQuery": "Shinjuku Golden Gai Tokyo"
+        },
+        {
+          "name": "시부야 논베이요코초 (渋谷 のんべい横丁)",
+          "areaId": "shibuya",
+          "areaName": "시부야",
+          "note": "시부야역 바로 옆에 숨겨진 아담한 레트로 미니 바·꼬치 골목.",
+          "mapQuery": "Nonbei Yokocho Shibuya Tokyo"
+        },
+        {
+          "name": "시모키타자와 뮤직 · LP 바 (下北沢 ミュージックバー)",
+          "areaId": "shimokitazawa",
+          "areaName": "시모키타자와",
+          "note": "레코드 음악과 인디 공연 문화를 여유롭게 즐길 수 있는 소규모 음악 바 밀집 구역.",
+          "mapQuery": "Shimokitazawa Music Bar Vinyl Tokyo"
+        }
+      ],
+      "photoCredit": {
+        "artist": "urbz",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:G2_Street_20090626_2.jpg",
+        "title": "G2 Street 20090626 2.jpg"
+      }
+    }
+  ]
+}

@@ -64,6 +64,12 @@
           "category": "쇼핑",
           "desc": "요도바시 카메라 본점을 비롯해 카메라·가전·취미 매장이 밀집한 서쪽 출구 상권.",
           "mapQuery": "Shinjuku West Exit Electronics Tokyo"
+        },
+        {
+          "name": "테르마유 신주쿠 (도심 온천·스파)",
+          "category": "체험",
+          "desc": "가부키초 한가운데서 천연 온천탕·사우나·마사지로 여행 피로를 풀 수 있는 대형 도심 스파. 문신 입장 규정 사전 확인.",
+          "mapQuery": "Thermae-Yu Shinjuku Tokyo"
         }
       ],
       "coordinates": {
@@ -228,6 +234,12 @@
           "category": "관광",
           "desc": "메이지진구와 인접한 넓은 도심 공원. 날씨 좋은 날 커피 한잔 들고 여유롭게 산책하기 좋은 곳.",
           "mapQuery": "Yoyogi Park Tokyo"
+        },
+        {
+          "name": "오모테산도 드라이 헤드스파 · 마사지",
+          "category": "체험",
+          "desc": "쇼핑과 도보 이동으로 쌓인 피로를 풀기 좋은 일본식 헤드스파·바디 마사지 숍이 모여 있는 구역. 사전 예약 권장.",
+          "mapQuery": "Omotesando Head Spa Massage Tokyo"
         }
       ],
       "coordinates": {
@@ -670,6 +682,12 @@
           "category": "술집",
           "desc": "쇠고기 조림(니코미)을 안주 삼아 야외 테이블에서 홋피·맥주를 즐기는 전통 술집 골목.",
           "mapQuery": "Hoppy Street Asakusa"
+        },
+        {
+          "name": "아사쿠사 전통 센토 (고토부키유 등)",
+          "category": "체험",
+          "desc": "노천탕과 사우나를 합리적인 가격에 체험하는 도쿄 전통 대중목욕탕(센토). 수건 대여 가능 여부 확인.",
+          "mapQuery": "Kotobukiyu Sento Asakusa Tokyo"
         }
       ],
       "coordinates": {
@@ -1060,6 +1078,12 @@
           "category": "쇼핑",
           "desc": "도쿄만 수변 공원과 맞닿은 대형 쇼핑몰. 레스토랑·카페와 바다 전망 휴식 공간이 잘 갖춰져 있음.",
           "mapQuery": "Urban Dock LaLaport Toyosu Tokyo"
+        },
+        {
+          "name": "도요스 만요클럽 (도쿄 도요스 온천)",
+          "category": "체험",
+          "desc": "도쿄만 야경을 바라보는 옥상 족욕탕과 천연 온천·마사지를 24시간 즐길 수 있는 대형 온천 시설.",
+          "mapQuery": "Tokyo Toyosu Manyo Club"
         }
       ],
       "ward": "koto",
