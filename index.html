@@ -8,13 +8,17 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard Font -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Noto Sans JP Font (일본어 깨짐 방지) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            sans: ['Pretendard', 'Noto Sans JP', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
           },
           colors: {
             bgBase: '#0f1115',
@@ -30,7 +34,7 @@
     html, body {
       background-color: #0f1115;
       color: #f1f5f9;
-      font-family: 'Pretendard', sans-serif;
+      font-family: 'Pretendard', 'Noto Sans JP', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -678,12 +682,12 @@
 
     /**
      * ============================================================
-     *  FOOD_DATA (도쿄 대표 먹거리 12종 데이터)
-     *  - category: "식사" | "술안주"
-     *  - 이미지 로드 실패 시 onerror로 안전한 플레이스홀더 표시
+     *  FOOD_DATA (도쿄 대표 먹거리 12종 - 기본 데이터)
+     *  - 실제 저장소 폴더(./image/Tokyo/Food/*.png)와 연결됨
+     *  - 추후 ./data/tokyo/food.json 파일이 있으면 자동으로 덮어씌워 불러옴
      * ============================================================
      */
-    const FOOD_DATA = [
+    let FOOD_DATA = [
       // --- 든든한 식사류 (8종) ---
       {
         id: "ramen",
@@ -692,7 +696,7 @@
         nameJa: "ラーメン・つけ麺",
         desc: "돈코츠(돼지뼈)·쇼유(간장)·시오(소금) 등 진한 육수 베이스. 츠케멘은 면을 걸쭉한 국물에 찍어 먹는 도쿄 인기 메뉴.",
         mapQuery: "Tokyo ramen tsukemen",
-        img: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/ramen.png"
       },
       {
         id: "sushi",
@@ -701,7 +705,7 @@
         nameJa: "寿司・海鮮丼",
         desc: "가성비 회전초밥부터 서서 먹는 스시, 오마카세까지 다양. 밥 위에 신선한 해산물을 듬뿍 올린 카이센동도 인기.",
         mapQuery: "Tokyo sushi kaisendon",
-        img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/sushi.png"
       },
       {
         id: "gyukatsu",
@@ -710,7 +714,7 @@
         nameJa: "牛カツ",
         desc: "겉만 바삭하게 튀긴 소고기를 개인 미니 화로(돌판)에 취향껏 익혀 와사비·소금·소스에 찍어 먹는 메뉴.",
         mapQuery: "Tokyo gyukatsu",
-        img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/gyukatsu.png"
       },
       {
         id: "tonkatsu",
@@ -719,7 +723,7 @@
         nameJa: "とんかつ",
         desc: "두툼한 등심·안심 돼지고기를 바삭하게 튀겨낸 정식. 양배추 샐러드와 함께 먹으면 실패 없는 한 끼.",
         mapQuery: "Tokyo tonkatsu",
-        img: "https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/donkatsu.png"
       },
       {
         id: "tendon",
@@ -728,7 +732,7 @@
         nameJa: "天丼",
         desc: "바삭한 새우·채소 튀김을 밥 위에 듬뿍 올리고 짭짤달콤한 간장 소스를 부어 먹는 도쿄식 튀김 덮밥.",
         mapQuery: "Tokyo tendon tempura",
-        img: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/tendon.png"
       },
       {
         id: "yakiniku",
@@ -737,7 +741,7 @@
         nameJa: "焼肉・牛タン",
         desc: "와규를 화로에 구워 먹는 일본식 고기구이. 쫄깃한 식감의 우설구이(규탄)도 별미로 인기가 높음.",
         mapQuery: "Tokyo yakiniku gyutan",
-        img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/yakiniku.png"
       },
       {
         id: "sukiyaki",
@@ -746,7 +750,7 @@
         nameJa: "すき焼き",
         desc: "얇게 썬 소고기와 채소를 달콤짭짤한 간장 육수에 자작하게 익혀 신선한 날달걀에 찍어 먹는 전골 요리.",
         mapQuery: "Tokyo sukiyaki",
-        img: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/skiyaki.png"
       },
       {
         id: "unadon",
@@ -755,7 +759,7 @@
         nameJa: "うな丼",
         desc: "숯불에 노릇하게 구워 달콤한 타레 소스를 발라 밥 위에 얹은 보양식. 부드러운 식감과 불향이 매력.",
         mapQuery: "Tokyo unagi unadon",
-        img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/unadon.png"
       },
       // --- 술안주 · 밤문화 (4종) ---
       {
@@ -765,7 +769,7 @@
         nameJa: "焼き鳥",
         desc: "숯불에 구운 닭 허벅지·껍질·염통·네기마(대파) 꼬치. 생맥주나 하이볼 안주로 가장 무난한 국민 술안주.",
         mapQuery: "Tokyo yakitori izakaya",
-        img: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/yakitori.png"
       },
       {
         id: "monjayaki",
@@ -774,7 +778,7 @@
         nameJa: "もんじゃ焼き",
         desc: "걸쭉한 반죽을 철판에 펼쳐 누룽지처럼 익힌 뒤 작은 주걱으로 긁어 먹는 도쿄 명물 짭짤한 철판 안주.",
         mapQuery: "Tokyo monjayaki",
-        img: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/monjayaki.png"
       },
       {
         id: "gyoza",
@@ -783,7 +787,7 @@
         nameJa: "餃子",
         desc: "밑면은 바삭하고 위는 촉촉하게 구워낸 일본식 군만두. 맥주 한잔과 궁합이 완벽한 가벼운 안주.",
         mapQuery: "Tokyo gyoza izakaya",
-        img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/gyoza.png"
       },
       {
         id: "oden",
@@ -792,7 +796,7 @@
         nameJa: "おでん",
         desc: "1월 겨울밤에 딱 어울리는 따뜻한 간장/다시 육수에 무·곤약·달걀·어묵을 푹 끓여 먹는 포근한 술안주.",
         mapQuery: "Tokyo oden izakaya",
-        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
+        img: "./image/Tokyo/Food/oden.png"
       }
     ];
 
@@ -813,6 +817,22 @@
     let searchQuery = "";
     let selectedFoodCategory = "전체"; // "전체" | "식사" | "술안주"
 
+    // 외부 JSON이 있으면 덮어씌우고, 없거나 로컬(file://)이면 기본 FOOD_DATA 유지
+    async function tryLoadExternalFoodJson() {
+      try {
+        const res = await fetch("./data/tokyo/food.json");
+        if (!res.ok) return;
+        const json = await res.json();
+        if (Array.isArray(json) && json.length > 0) {
+          FOOD_DATA = json;
+          renderFoodFilterBar();
+          renderFoodGrid();
+        }
+      } catch (e) {
+        // file:// 환경이나 아직 json 파일이 없을 때는 기본 내장 데이터 사용
+      }
+    }
+
     // Initialize App
     function init() {
       switchMainTab("map");
@@ -823,6 +843,7 @@
       renderFoodFilterBar();
       renderFoodGrid();
       setupModalEvents();
+      tryLoadExternalFoodJson();
     }
 
     // Main Tab Switching ([구역 지도] <-> [도쿄 먹거리])
