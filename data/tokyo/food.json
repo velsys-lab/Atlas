@@ -422,6 +422,129 @@
     }
   },
   {
+    "id": "gyudon",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/gyudon.jpg",
+    "desc": "얇게 썬 소고기와 양파를 달콤짭짤한 간장 육수에 졸여 밥 위에 얹은 일본 대표 간편 덮밥. 이른 아침이나 야식으로 부담 없이 즐기기 좋음.",
+    "phrase": "牛丼、お願いします。",
+    "mapQuery": "도쿄 규동",
+    "nameKo": "규동 / 부타동",
+    "nameJa": "牛丼・豚丼",
+    "spots": [
+      {
+        "name": "요시노야 신주쿠 (吉野家)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "1899년 도쿄 니혼바시에서 시작한 원조 규동 체인. 아침·심야 언제든 빠르게 한 끼 해결 가능.",
+        "mapQuery": "Yoshinoya Shinjuku Tokyo"
+      },
+      {
+        "name": "부타다이가쿠 신바시 교사 (豚大学 新橋校舎)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "숯불 향 가득한 두툼한 돼지고기 덮밥(부타동)으로 직장인 줄이 긴 신바시 인기 매장.",
+        "mapQuery": "Buta Daigaku Shimbashi Tokyo"
+      },
+      {
+        "name": "마츠야 시부야 (松屋)",
+        "areaId": "shibuya",
+        "areaName": "시부야",
+        "note": "규동과 된장국이 기본 제공되며 다양한 정식·카레 메뉴까지 키오스크로 편하게 주문 가능.",
+        "mapQuery": "Matsuya Shibuya Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Ocdp",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Gyuu-don_002.jpg",
+      "title": "Gyuu-don 002.jpg"
+    }
+  },
+  {
+    "id": "udon",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/udon.jpg",
+    "desc": "쫄깃한 면발과 깔끔한 가쓰오·멸치 육수가 일품인 면 요리. 차갑게 먹는 붓카케 우동부터 해장용 따뜻한 우동까지 선택 폭이 넓음.",
+    "phrase": "うどん、お願いします。",
+    "mapQuery": "도쿄 우동",
+    "nameKo": "우동",
+    "nameJa": "うどん",
+    "spots": [
+      {
+        "name": "우동 신 신주쿠 (うどん 慎)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "주문 즉시 뽑아내는 탱글한 수타 사누키 우동과 갓 튀긴 튀김으로 유명한 신주쿠 인기 맛집.",
+        "mapQuery": "Udon Shin Shinjuku Tokyo"
+      },
+      {
+        "name": "츠루톤탄 신주쿠 / 롯폰기 (つるとんたん)",
+        "areaId": "roppongi",
+        "areaName": "롯폰기·신주쿠",
+        "note": "세숫대야 크기의 그릇에 명란크림·카레·전통 우동을 늦은 밤까지 즐길 수 있는 모던 우동 전문점.",
+        "mapQuery": "Tsurutontan Roppongi Tokyo"
+      },
+      {
+        "name": "사토 요스케 긴자점 (佐藤養助 銀座店)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "가늘고 매끄러운 목넘김의 아키타 명물 이나니와 우동을 정갈하게 맛볼 수 있는 노포 지점.",
+        "mapQuery": "Sato Yosuke Ginza Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Kzaral",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%22Nagata_in_Ko-no-Ko%22,_Zentsuji_(8409092278).jpg",
+      "title": "\"Nagata in Ko-no-Ko\", Zentsuji (8409092278).jpg"
+    }
+  },
+  {
+    "id": "oyakodon",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/oyakodon.jpg",
+    "desc": "부드러운 닭고기와 촉촉한 반숙 계란을 감칠맛 나는 다시 육수에 졸여 밥에 올린 덮밥. 도쿄 닌교초가 원조로 꼽히는 클래식 메뉴.",
+    "phrase": "親子丼、お願いします。",
+    "mapQuery": "도쿄 오야코동",
+    "nameKo": "오야코동 (닭고기 계란덮밥)",
+    "nameJa": "親子丼",
+    "spots": [
+      {
+        "name": "타마히데 닌교초 (玉ひで)",
+        "areaId": "",
+        "areaName": "닌교초",
+        "note": "1760년 창업한 오야코동의 원조로 알려진 명가. 점심 영업·재개장 일정은 방문 전 확인 권장.",
+        "mapQuery": "Tamahide Ningyocho Tokyo"
+      },
+      {
+        "name": "토리츠네 자연동 아키하바라 (鳥つね自然洞)",
+        "areaId": "akihabara",
+        "areaName": "아키하바라",
+        "note": "나고야 코친 닭과 진한 반숙 계란으로 만드는 특상 오야코동으로 유명한 아키하바라 인근 노포.",
+        "mapQuery": "Toritsune Shizendo Akihabara Tokyo"
+      },
+      {
+        "name": "히나이야 긴자 / 시부야 (比内や)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "숯불에 살짝 구운 아키타 히나이 토종닭 향이 살아 있는 극상 오야코동 전문점.",
+        "mapQuery": "Hinaiya Ginza Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Ocdp",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Oyakodon_003.jpg",
+      "title": "Oyakodon 003.jpg"
+    }
+  },
+  {
     "id": "yakitori",
     "category": "술안주",
     "categoryText": "술안주·밤문화 🍢",
@@ -671,6 +794,129 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "source": "https://commons.wikimedia.org/wiki/File:141230_Sashimi_in_Shibuya_-_Flickr_-_odako1.jpg",
       "title": "141230 Sashimi in Shibuya - Flickr - odako1.jpg"
+    }
+  },
+  {
+    "id": "kushikatsu",
+    "category": "술안주",
+    "categoryText": "술안주·밤문화 🍢",
+    "img": "./image/Tokyo/Food/kushikatsu.jpg",
+    "desc": "돼지고기·새우·연근·치즈 등을 꼬치에 꿰어 곱고 바삭한 빵가루로 튀겨낸 안주. 시원한 생맥주·하이볼과 궁합이 뛰어남.",
+    "phrase": "串カツの盛り合わせ、お願いします。",
+    "mapQuery": "도쿄 쿠시카츠",
+    "nameKo": "쿠시카츠 (꼬치튀김)",
+    "nameJa": "串カツ・串揚げ",
+    "spots": [
+      {
+        "name": "쿠시카츠 다나카 신주쿠 / 시부야 (串カツ田中)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "도쿄 전역에서 편하게 즐길 수 있는 인기 쿠시카츠 전문 이자카야. 주사위 하이볼 이벤트도 재미.",
+        "mapQuery": "Kushikatsu Tanaka Shinjuku Tokyo"
+      },
+      {
+        "name": "신세카이 그릴 본 / 긴자 쿠시아게 (串揚げ)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "오마카세 스타일로 제철 재료를 하나씩 갓 튀겨 내어주는 차분한 쿠시아게 전문점 구역.",
+        "mapQuery": "Kushiage Ginza Tokyo"
+      },
+      {
+        "name": "쿠시카츠 덴가나 신바시 (串かつ でんがな)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "가성비 좋은 꼬치튀김과 도테야키를 생맥주와 함께 가볍게 즐기기 좋은 신바시 대중 술집.",
+        "mapQuery": "Kushikatsu Dengana Shimbashi Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Aiko99ann",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:KushikatsuDaruma01.jpg",
+      "title": "KushikatsuDaruma01.jpg"
+    }
+  },
+  {
+    "id": "yakiton",
+    "category": "술안주",
+    "categoryText": "술안주·밤문화 🍢",
+    "img": "./image/Tokyo/Food/yakiton.jpg",
+    "desc": "돼지 항정·볼살·염통·막창 등 다양한 부위를 숯불에 구워 소금·타레로 즐기는 도쿄 서민 선술집의 진짜 주력 꼬치 안주.",
+    "phrase": "焼きとんのおまかせ、お願いします。",
+    "mapQuery": "도쿄 야키톤",
+    "nameKo": "야키톤 (돼지 부속 꼬치)",
+    "nameJa": "焼きとん・もつ焼き",
+    "spots": [
+      {
+        "name": "모츠야키 다이토료 우에노 (もつ焼き 大統領)",
+        "areaId": "ueno",
+        "areaName": "우에노",
+        "note": "우에노 아메요코 대표 야키톤·니코미 노포. 낮부터 생맥주와 숯불 꼬치를 즐기는 현지 분위기.",
+        "mapQuery": "Motsuyaki Daitoryo Ueno Tokyo"
+      },
+      {
+        "name": "모츠야키 우짱 신주쿠 오모이데요코초 (もつ焼き ウッチャン)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "신주쿠 오모이데요코초 안에서 신선한 야키톤과 레몬사와로 늘 만석인 인기 술집.",
+        "mapQuery": "Motsuyaki Ucchan Omoide Yokocho Shinjuku Tokyo"
+      },
+      {
+        "name": "야키톤 마코짱 신바시 (やきとん まこちゃん)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "1968년 창업한 신바시 대표 야키톤 명소. 진한 비법 타레 소스가 일품.",
+        "mapQuery": "Yakiton Makochan Shimbashi Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "ayustety",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%84%BC%E3%81%8D%E3%81%A8%E3%82%93_(91799279).jpg",
+      "title": "焼きとん (91799279).jpg"
+    }
+  },
+  {
+    "id": "hamayaki",
+    "category": "술안주",
+    "categoryText": "술안주·밤문화 🍢",
+    "img": "./image/Tokyo/Food/hamayaki.jpg",
+    "desc": "가리비, 소라, 대합, 게딱지 내장(카니미소) 등을 테이블 미니 화로에서 간장·버터와 함께 직접 구워 먹는 해산물 술안주.",
+    "phrase": "浜焼きの盛り合わせ、お願いします。",
+    "mapQuery": "도쿄 하마야키 해산물 구이",
+    "nameKo": "하마야키 (조개·게딱지 구이)",
+    "nameJa": "浜焼き・蟹味噌甲羅焼き",
+    "spots": [
+      {
+        "name": "이소마루 수산 신주쿠 / 시부야 (磯丸水産)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "테이블 화로에서 가리비·게딱지 구이를 24시간/심야까지 편하게 즐길 수 있는 대표 해산물 이자카야.",
+        "mapQuery": "Isomaru Suisan Shinjuku Tokyo"
+      },
+      {
+        "name": "츠키지 장외시장 해산물 구이 (築地場外市場)",
+        "areaId": "tsukiji",
+        "areaName": "츠키지",
+        "note": "아침~점심에 갓 구운 대형 가리비·굴·성게 구이를 맥주 한잔과 즐기기 좋은 시장 구역.",
+        "mapQuery": "Tsukiji Outer Market Tokyo"
+      },
+      {
+        "name": "우오킨 / 신바시 해산물 로바타야키 (新橋 炉端焼き)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "신바시 일대에 생선·조개 숯불구이와 사케·생맥주를 함께 내는 해산물 선술집이 밀집.",
+        "mapQuery": "Shimbashi Robatayaki Seafood Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "CNEcija12345",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grilled_garlic_scallops.jpg",
+      "title": "Grilled garlic scallops.jpg"
     }
   },
   {
