@@ -43,23 +43,37 @@ function renderWard(){$("wardPanel").hidden=true}
 const offsets={shinjuku:[-12,-14,"end"],shibuya:[-13,6,"end"],harajuku:[-13,3,"end"],ebisu:[13,2,"start"],nakameguro:[-12,12,"end"],ginza:[-14,8,"end"],tokyo_shimbashi:[14,-5,"start"],tsukiji:[14,15,"start"],akihabara:[-12,-4,"end"],ueno:[-12,-8,"end"],asakusa:[0,-15,"middle"],skytree:[0,24,"middle"],shimokitazawa:[0,-15,"middle"],toyosu:[0,23,"middle"],odaiba:[12,-9,"start"],roppongi:[12,2,"start"],ikebukuro:[12,-6,"start"]};
 const short={harajuku:"하라주쿠",tokyo_shimbashi:"도쿄역",skytree:"스카이트리",odaiba:"오다이바",shimokitazawa:"시모키타자와"};
 function renderMap(){const svg=$("tokyoMap");preserveFocus(svg,()=>renderMapContent())}
+function labelPlate(t,b,scale){const px=3/scale,py=1.5/scale;const box=el("rect",{x:b.x-px,y:b.y-py,width:b.width+px*2,height:b.height+py*2,rx:3/scale,class:"map-label-bg"});t.before(box);return {x:b.x-px,y:b.y-py,width:b.width+px*2,height:b.height+py*2}}
 function renderMapContent(){
  const wgroup=$("mapWards"),pgroup=$("mapRegions");wgroup.replaceChildren();pgroup.replaceChildren();
- const eligible=eligibleRegions(),showWards=state.mode==="full"&&state.view[2]>=800;
+ const scale=$("tokyoMap").getScreenCTM()?.a||1, eligible=eligibleRegions(),showWards=state.mode==="full"&&state.view[2]>=800;
  for(const w of geo.wards){
   const path=el("path",{d:w.path,fill:w.color,"fill-rule":"evenodd",class:"ward"+(w.id===state.ward?" active":""),"aria-pressed":String(w.id===state.ward),"data-map-key":"ward-"+w.id});svgButton(path,w.name,e=>selectWard(w.id,isPointerActivation(e)));const title=el("title");title.textContent=w.name;path.append(title);wgroup.append(path);
-  if(showWards){const [x,y,x2,y2]=w.bounds,[lx,ly]=w.labelXY||[(x+x2)/2,(y+y2)/2];const t=el("text",{x:lx,y:ly,"text-anchor":"middle",class:"ward-label"});t.textContent=w.name;wgroup.append(t)}
+  if(showWards){const [x,y,x2,y2]=w.bounds,[lx,ly]=w.labelXY||[(x+x2)/2,(y+y2)/2];const t=el("text",{x:lx,y:ly,"text-anchor":"middle",class:"ward-label"});t.textContent=w.name;t.style.fontSize=Math.max(12,10/scale)+"px";wgroup.append(t);labelPlate(t,t.getBBox(),scale)}
  }
- const scale=$("tokyoMap").getScreenCTM()?.a||1, list=[...areas()].sort((a,b)=>Number(a.id===state.region)-Number(b.id===state.region)), labels=[];
+ const list=[...areas()].sort((a,b)=>Number(a.id===state.region)-Number(b.id===state.region)), labels=[];
  for(const a of list){
   const active=a.id===state.region;const [x,y]=a.mapXY;const g=el("g",{class:"pin"+(active?" active":""),"aria-pressed":String(active),"data-map-key":"pin-"+a.id,opacity:eligible&&!eligible.has(a.id)?.25:1});
   svgButton(g,a.nameKo,e=>selectRegion(a.id,isPointerActivation(e)));const nearest=Math.min(...areas().filter(b=>b.id!==a.id).map(b=>Math.hypot(x-b.mapXY[0],y-b.mapXY[1])));const hit=Math.min(23/scale,nearest/2-.5);const size=Math.min(Math.max(6,7/scale),hit*.75);
   g.append(el("circle",{cx:x,cy:y,r:hit,fill:"transparent",stroke:"none",class:"pin-hit"}),el("circle",{cx:x,cy:y,r:size,fill:a.color||"#50d7a3",class:"pin-mark"}));
-  if(!showWards||active){const [dx,dy,anchor]=offsets[a.id]||[12,0,"start"];const t=el("text",{x:x+dx,y:y+dy,"text-anchor":anchor});t.textContent=short[a.id]||a.nameKo;g.append(t);labels.push({t,active,g})}
+  if(!showWards||active){const [dx,dy,anchor]=offsets[a.id]||[12,0,"start"];const t=el("text",{x:x+dx,y:y+dy,"text-anchor":anchor});t.textContent=short[a.id]||a.nameKo;t.style.fontSize=Math.max(15,11/scale)+"px";g.append(t);labels.push({t,active,g})}
   pgroup.append(g);
  }
  // Keep selected label and suppress colliding labels at compact sizes.
- const taken=[];for(const {t,active,g} of labels.reverse()){const b=t.getBBox();const overlaps=taken.some(q=>b.x<q.x+q.width+3&&b.x+b.width+3>q.x&&b.y<q.y+q.height+3&&b.y+b.height+3>q.y);const coversPin=areas().some(a=>("pin-"+a.id!==g.getAttribute("data-map-key"))&&a.mapXY[0]>b.x-4&&a.mapXY[0]<b.x+b.width+4&&a.mapXY[1]>b.y-4&&a.mapXY[1]<b.y+b.height+4);if(!active&&(overlaps||coversPin))t.remove();else taken.push(b)}
+ const taken=[],gap=2/scale,pad=3/scale;for(const {t,active,g} of labels.reverse()){
+  const id=g.getAttribute("data-map-key").slice(4),[x,y]=region(id).mapXY,original=[+t.getAttribute("x"),+t.getAttribute("y"),t.getAttribute("text-anchor")];
+  const positions=[original,[x+10/scale,y+4/scale,"start"],[x-10/scale,y+4/scale,"end"],[x,y-10/scale,"middle"],[x,y+18/scale,"middle"],[x+9/scale,y-9/scale,"start"],[x-9/scale,y-9/scale,"end"]];
+  let chosen=false;
+  for(const [tx,ty,anchor] of positions){
+   t.setAttribute("x",tx);t.setAttribute("y",ty);t.setAttribute("text-anchor",anchor);
+   const raw=t.getBBox(),b={x:raw.x-pad,y:raw.y-pad,width:raw.width+pad*2,height:raw.height+pad*2};
+   const overlaps=taken.some(q=>b.x<q.x+q.width+gap&&b.x+b.width+gap>q.x&&b.y<q.y+q.height+gap&&b.y+b.height+gap>q.y);
+   const coversPin=areas().some(a=>a.id!==id&&a.mapXY[0]>b.x-gap&&a.mapXY[0]<b.x+b.width+gap&&a.mapXY[1]>b.y-gap&&a.mapXY[1]<b.y+b.height+gap);
+   const [vx,vy,vw,vh]=state.view,clipped=b.x<vx||b.y<vy||b.x+b.width>vx+vw||b.y+b.height>vy+vh;
+   if(!overlaps&&!coversPin&&!clipped){labelPlate(t,raw,scale);taken.push(b);chosen=true;break}
+  }
+  if(!chosen){if(active){t.setAttribute("x",original[0]);t.setAttribute("y",original[1]);t.setAttribute("text-anchor",original[2]);taken.push(labelPlate(t,t.getBBox(),scale))}else t.remove()}
+ }
 }
 function renderRegions(){const panel=$("districtChips"),eligible=eligibleRegions(),list=areas().filter(a=>!eligible||eligible.has(a.id));$("regionCount").textContent=list.length+"곳";preserveFocus(panel,()=>{panel.innerHTML=list.length?list.map(a=>`<button class="region-button ${a.id===state.region?"selected":""}" aria-pressed="${a.id===state.region}" data-area="${esc(a.id)}"><span class="dot" style="--dot:${esc(a.color)}"></span>${esc(a.nameKo)}</button>`).join(""):'<p class="empty">검색된 지역 없음</p>'})}
 function selectRegion(id,scroll){if(!region(id))return;state.region=id;state.ward=region(id).ward;state.category="전체";state.query="";$("searchInput").value="";$("clearSearch").hidden=true;revealPoint(region(id).mapXY);renderMap();renderWard();renderRegions();renderDetail();scrollToDetail(scroll)}
@@ -115,12 +129,12 @@ function modal(id,keepFocus,kind="food"){let f=catalog(kind).find(x=>x.id===id);
 const detailColors={"쇼핑":"#61bcf3","맛집":"#f2bc69","술집":"#ce99ef","밤문화":"#f18fb2","관광":"#7bd8c5","체험":"#f2e184"};
 const validCoords=c=>c&&Number.isFinite(c.lat)&&Number.isFinite(c.lon)&&Math.abs(c.lat)<=90&&Math.abs(c.lon)<=180;
 const latLng=c=>[c.lat,c.lon];
-let detailMap=null,detailBounds=null,detailMarkers=[],detailReturnFocus=null,detailResize=null,detailTimer=null;
+let detailMap=null,detailBounds=null,detailMarkers=[],detailReturnFocus=null,detailResize=null,detailTimer=null,detailBasemapCleanup=null;
 function detailColor(category){return detailColors[category]||"#ced6e3"}
 function detailBadge(label,color){return `<span class="detail-map-number" style="--marker-color:${color}">${esc(label)}</span>`}
 function fitDetailMap(){if(detailMap&&detailBounds){detailMap.invalidateSize({pan:false});detailMap.fitBounds(detailBounds,{padding:[30,35],maxZoom:16,animate:false})}}
 function closeDetailMap(){
- clearTimeout(detailTimer);detailResize?.disconnect();detailResize=null;
+ clearTimeout(detailTimer);detailBasemapCleanup?.();detailBasemapCleanup=null;detailResize?.disconnect();detailResize=null;
  if(detailMap){detailMap.remove();detailMap=null}detailBounds=null;detailMarkers=[];
  if(detailReturnFocus?.isConnected)detailReturnFocus.focus({preventScroll:true});detailReturnFocus=null
 }
@@ -129,24 +143,85 @@ function selectDetailPlace(i,fromList=false){
  const marker=detailMarkers[i];highlightDetailPlace(i);
  if(marker&&detailMap){if(fromList&&matchMedia("(max-width:760px)").matches){$("detailMapCanvas").scrollIntoView({behavior:"instant",block:"start"});marker.getElement()?.focus({preventScroll:true})}detailMap.panTo(marker.getLatLng(),{animate:false});marker.openPopup()}
 }
+// Vector backdrop: real OSM-derived roads, railway and parks with a deliberately sparse label set.
+const vectorStyleUrl="https://tiles.openfreemap.org/styles/dark";
+let vectorLibraryPromise;
+function loadVectorLibrary(){
+ if(window.maplibregl)return Promise.resolve(window.maplibregl);
+ if(!vectorLibraryPromise)vectorLibraryPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js";script.async=true;
+  const timer=setTimeout(()=>{script.remove();reject(new Error("Map library timeout"))},5000);
+  script.onload=()=>{clearTimeout(timer);window.maplibregl?resolve(window.maplibregl):reject(new Error("Map library unavailable"))};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("Map library unavailable"))};document.head.append(script)
+ }).catch(e=>{vectorLibraryPromise=null;throw e});
+ return vectorLibraryPromise
+}
+function simplifyBasemap(style){
+ const source=style.layers.find(l=>l["source-layer"]==="transportation")?.source;
+ if(!source)throw Error("Vector source unavailable");
+ const font=style.layers.find(l=>l.type==="symbol"&&Array.isArray(l.layout?.["text-font"])&&l.layout["text-font"].every(f=>typeof f==="string"))?.layout["text-font"]||["Noto Sans Regular"];
+ // Remove arbitrary icons, business labels, building labels, addresses and local street names.
+ const layers=style.layers.filter(l=>l.type!=="symbol"&&l["source-layer"]!=="poi"&&l["source-layer"]!=="housenumber").map(l=>{
+  const paint={...l.paint},sl=l["source-layer"];
+  if(l.type==="background")paint["background-color"]="#182533";
+  if(l.type==="fill"||l.type==="fill-extrusion"){if(sl==="building"){paint[l.type+"-color"]="#263645";paint[l.type+"-opacity"]=.38;if(l.type==="fill")paint["fill-outline-color"]="#2b3b49"}else if(l.type==="fill"&&sl==="water")paint["fill-color"]="#183f58";else if(l.type==="fill"&&(sl==="park"||sl==="landcover"))paint["fill-color"]="#24483e"}
+  if(l.type==="line"&&sl==="transportation"){
+   paint["line-opacity"]=.8;
+   if(/rail/i.test(l.id))paint["line-color"]="#748a98";
+   else if(/road|highway|street|bridge|tunnel/i.test(l.id)&&!/case|casing|outline|dash/i.test(l.id))paint["line-color"]=["match",["get","class"],["motorway","trunk","primary"],"#56758b",["secondary","tertiary"],"#435e73","#304556"]
+  }
+  return {...l,paint}
+ });
+ const names=["coalesce",["get","name:ko"],["get","name:en"],["get","name"]];
+ const shops=["any",["==",["get","subclass"],"convenience"],["==",["get","class"],"convenience"]];
+ // major road text only; labels are collision-managed by MapLibre, not baked into images.
+ layers.push({id:"atlas-major-roads",type:"symbol",source,"source-layer":"transportation_name",minzoom:13,filter:["in",["get","class"],["literal",["motorway","trunk","primary","secondary","tertiary"]]],layout:{"symbol-placement":"line","text-field":names,"text-font":font,"text-size":11,"symbol-spacing":350,"text-max-angle":35},paint:{"text-color":"#a4b6c8","text-halo-color":"#182533","text-halo-width":1}});
+ layers.push({id:"atlas-convenience-dots",type:"circle",source,"source-layer":"poi",minzoom:14.75,filter:shops,paint:{"circle-radius":3,"circle-color":"#adc7c4","circle-stroke-color":"#172332","circle-stroke-width":1}});
+ layers.push({id:"atlas-convenience-names",type:"symbol",source,"source-layer":"poi",minzoom:15,filter:shops,layout:{"text-field":["coalesce",["get","name:ko"],["get","name:en"],["get","name"],"Shop"],"text-font":font,"text-size":10,"text-offset":[0,0.7],"text-anchor":"top","text-padding":6,"text-max-width":10},paint:{"text-color":"#c6d9d8","text-halo-color":"#182533","text-halo-width":1}});
+ return {...style,layers}
+}
+function startRasterBasemap(map){
+  let tileLoaded=false,tileFailed=false;const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',className:"atlas-dark-tiles",keepBuffer:1});
+  const reportTiles=()=>{if(detailMap!==map)return;$("detailMapStatus").textContent=tileFailed?(tileLoaded?"일부 지도 타일을 불러오지 못했습니다. 장소 목록과 구글지도 링크를 이용할 수 있습니다.":"지도 배경을 불러오지 못했습니다. 장소 위치와 구글지도 링크를 이용하세요."):(tileLoaded?"기본 지도 · 지도 이동·확대 가능":"지도를 불러오는 중…")};
+  tiles.on("tileload",()=>{tileLoaded=true;reportTiles()});tiles.on("tileerror",()=>{tileFailed=true;reportTiles()});
+  detailTimer=setTimeout(()=>{if(!tileLoaded){tileFailed=true;reportTiles()}},7000);
+  tiles.addTo(map)
+}
+function startDetailBasemap(map){
+ let stopped=false,vector=null,holder=null,timeout=null,loaded=false;
+ const controller=new AbortController(),active=()=>!stopped&&detailMap===map;
+ const attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a>';
+ const sync=()=>{if(!active()||!vector)return;const c=map.getCenter();vector.jumpTo({center:[c.lng,c.lat],zoom:map.getZoom()-1})};
+ const resize=()=>{if(!active()||!vector)return;vector.resize();sync()};
+ function dispose(){clearTimeout(timeout);controller.abort();map.off("move zoom",sync);map.off("resize",resize);if(vector){vector.remove();vector=null}holder?.remove();holder=null;map.attributionControl.removeAttribution(attribution)}
+ function fallback(){if(!active())return;dispose();stopped=true;startRasterBasemap(map)}
+ detailBasemapCleanup=()=>{stopped=true;dispose()};
+ timeout=setTimeout(fallback,9000);
+ (async()=>{try{
+  const [lib,response]=await Promise.all([loadVectorLibrary(),fetch(vectorStyleUrl,{signal:controller.signal})]);
+  if(!response.ok)throw Error("Vector style HTTP "+response.status);
+  const style=simplifyBasemap(await response.json());if(!active())return;
+  if(lib.supported&&!lib.supported())throw Error("WebGL unavailable");
+  holder=document.createElement("div");holder.className="atlas-vector-map";holder.setAttribute("aria-hidden","true");$("detailMapCanvas").prepend(holder);
+  const c=map.getCenter();vector=new lib.Map({container:holder,style,center:[c.lng,c.lat],zoom:map.getZoom()-1,interactive:false,attributionControl:false,fadeDuration:0,renderWorldCopies:false});
+  map.on("move zoom",sync);map.on("resize",resize);map.attributionControl.addAttribution(attribution);
+  vector.on("error",()=>{if(!loaded)fallback()});
+  vector.on("load",()=>{if(!active())return;loaded=true;clearTimeout(timeout);$("detailMapStatus").textContent="간소화 지도 · 이동·확대 가능";const legend=document.createElement("span");legend.innerHTML='<i class="convenience-dot" aria-hidden="true"></i> 편의점 (확대 시)';$("detailMapLegend").append(legend);resize()});
+  resize()
+ }catch(e){fallback()}})()
+}
 function openDetailMap(id){
  const a=region(id),dialog=$("detailMapModal");if(!a||!validCoords(a.coordinates)||dialog.open)return;
  detailReturnFocus=document.activeElement;
  const entries=[{name:a.station,category:"대표역",desc:"지역 이동의 기준이 되는 대표 역입니다.",mapQuery:a.stationQuery,coordinates:a.coordinates},...a.places];
  $("detailMapTitle").textContent=a.nameKo+" 상세 지도";$("detailMapStationLink").href=maps(a.stationQuery);
  $("detailMapLegend").innerHTML=[["대표역","#50d7a3"],...Object.entries(detailColors).filter(([k])=>entries.some(p=>p.category===k))].map(([k,c])=>`<span>${detailBadge(k==="대표역"?"역":"",c)}${esc(k)}</span>`).join("");
- $("detailMapPlaces").innerHTML=entries.map((p,i)=>`<article class="detail-map-place"><button type="button" data-detail-place="${i}" aria-pressed="false">${detailBadge(i||"역",i?detailColor(p.category):"#50d7a3")}<span><small>${esc(p.category)}</small><strong>${esc(p.name)}</strong></span></button><p>${esc(p.desc)}</p>${link(maps(p.mapQuery),"구글지도에서 보기")}</article>`).join("");
+ $("detailMapPlaces").innerHTML=entries.map((p,i)=>`<article class="detail-map-place"><button type="button" data-detail-place="${i}" aria-pressed="false">${detailBadge(i||"역",i?detailColor(p.category):"#50d7a3")}<span><small>${esc(p.category)}</small><strong>${esc(p.name)}</strong></span></button>${link(maps(p.mapQuery),"구글지도")}<p>${esc(p.desc)}</p></article>`).join("");
  $("detailMapStatus").textContent="지도를 불러오는 중…";$("detailMapCanvas").hidden=false;$("detailMapFit").disabled=false;
  dialog.showModal();dialog.scrollTop=0;$("detailMapClose").focus();
  if(!window.L){$("detailMapCanvas").hidden=true;$("detailMapFit").disabled=true;$("detailMapStatus").textContent="지도 기능을 불러오지 못했습니다. 아래 장소 목록과 구글지도 링크를 이용하세요.";return}
  try{
-  const map=detailMap=L.map("detailMapCanvas",{zoomControl:true,fadeAnimation:false,scrollWheelZoom:false,zoomSnap:0.25,zoomDelta:0.5,attributionControl:true,minZoom:10,maxZoom:19});
+  const map=detailMap=L.map("detailMapCanvas",{zoomControl:true,fadeAnimation:false,zoomAnimation:false,scrollWheelZoom:false,zoomSnap:0.25,zoomDelta:0.5,attributionControl:true,minZoom:10,maxZoom:19});
   const points=entries.filter(p=>validCoords(p.coordinates)).map(p=>latLng(p.coordinates));detailBounds=L.latLngBounds(points);fitDetailMap();
-  // CARTO's current hosted basemap service requires a key. OSM is default; dark style is local CSS.
-  let tileLoaded=false,tileFailed=false;const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',className:"atlas-dark-tiles",keepBuffer:1});
-  const reportTiles=()=>{if(detailMap!==map)return;$("detailMapStatus").textContent=tileFailed?(tileLoaded?"일부 지도 타일을 불러오지 못했습니다. 장소 목록과 구글지도 링크를 이용할 수 있습니다.":"지도 배경을 불러오지 못했습니다. 장소 위치와 구글지도 링크를 이용하세요."):(tileLoaded?"지도 이동·확대 가능 · 핀을 선택하면 장소 정보 표시":"지도를 불러오는 중…")};
-  tiles.on("tileload",()=>{tileLoaded=true;reportTiles()});tiles.on("tileerror",()=>{tileFailed=true;reportTiles()});
-  detailTimer=setTimeout(()=>{if(!tileLoaded){tileFailed=true;reportTiles()}},7000);
   entries.forEach((p,i)=>{
    if(!validCoords(p.coordinates)){const b=$("detailMapPlaces").querySelector(`[data-detail-place="${i}"]`);b.disabled=true;return}
    const color=i?detailColor(p.category):"#50d7a3",label=i||"역";
@@ -159,9 +234,9 @@ function openDetailMap(id){
    detailMarkers[i]=marker
   });
   // Bounds first, then tile requests; only visible viewport tiles are requested.
-  fitDetailMap();tiles.addTo(map);requestAnimationFrame(()=>{if(detailMap===map)fitDetailMap()});
+  fitDetailMap();startDetailBasemap(map);requestAnimationFrame(()=>{if(detailMap===map)fitDetailMap()});
   if(window.ResizeObserver){let width=$("detailMapCanvas").clientWidth,height=$("detailMapCanvas").clientHeight;detailResize=new ResizeObserver(()=>{const canvas=$("detailMapCanvas");if(detailMap===map&&(width!==canvas.clientWidth||height!==canvas.clientHeight)){width=canvas.clientWidth;height=canvas.clientHeight;fitDetailMap()}});detailResize.observe($("detailMapCanvas"))}
- }catch(e){if(detailMap){detailMap.remove();detailMap=null}clearTimeout(detailTimer);$("detailMapCanvas").hidden=true;$("detailMapFit").disabled=true;$("detailMapStatus").textContent="지도를 표시할 수 없습니다. 아래 장소 목록과 구글지도 링크를 이용하세요."}
+ }catch(e){detailBasemapCleanup?.();detailBasemapCleanup=null;if(detailMap){detailMap.remove();detailMap=null}clearTimeout(detailTimer);$("detailMapCanvas").hidden=true;$("detailMapFit").disabled=true;$("detailMapStatus").textContent="지도를 표시할 수 없습니다. 아래 장소 목록과 구글지도 링크를 이용하세요."}
 }
 function catalogCredits(items,label,id){const entries=items.filter(f=>f.photoCredit);return entries.length?`<p>${label} (${entries.length}종): Wikimedia Commons · 크기 조정 및 JPEG 변환</p><ul id="${id}">${entries.map(f=>{const p=f.photoCredit;return `<li>${esc(f.nameKo)}: ${link(p.source,p.title,"")} · ${esc(p.artist)} · ${p.licenseUrl?link(p.licenseUrl,p.license,""):esc(p.license)}</li>`}).join("")}</ul>`:""}
 function credits(){$("credits").innerHTML=`<p>행정구역: ${esc(geo.source)} · ${link("https://github.com/hwcharlton/geo-data/tree/v1.0.0","원본 데이터","")}. 관광지역 핀은 대표 지점이며 경계가 아닙니다.</p><p>${data.sources.map(s=>link(s.url,s.label,"")).join(" ")}</p><p>지역 사진: Wikimedia Commons · 크기 조정 및 WebP 변환</p><ul>${Object.entries(photos).map(([id,p])=>`<li>${esc(region(id)?.nameKo||id)}: ${link(p.source,p.title,"")} · ${esc(p.artist)} · ${p.licenseUrl?link(p.licenseUrl,p.license,""):esc(p.license)}</li>`).join("")}</ul>${catalogCredits(foods,"음식 사진","foodPhotoCredits")}${catalogCredits(barItems(),"술집 유형 예시 사진","barPhotoCredits")}`}
