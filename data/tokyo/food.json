@@ -8,7 +8,30 @@
     "phrase": "ラーメン、お願いします。",
     "mapQuery": "도쿄 라멘",
     "nameKo": "라멘 / 츠케멘",
-    "nameJa": "ラーメン・つけ麺"
+    "nameJa": "ラーメン・つけ麺",
+    "spots": [
+      {
+        "name": "후운지 신주쿠 본점 (風雲児)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "진한 닭·어패류 육수의 츠케멘으로 유명한 신주쿠 대표 라멘집. 식사 시간 웨이팅 감안.",
+        "mapQuery": "Fuunji Shinjuku Tokyo"
+      },
+      {
+        "name": "로쿠린샤 도쿄 라멘 스트리트 (六厘舎)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "도쿄역",
+        "note": "도쿄역 지하 라멘 스트리트의 간판 츠케멘 매장. 이동 중 식사로 접근성이 좋음.",
+        "mapQuery": "Rokurinsha Tokyo Station"
+      },
+      {
+        "name": "AFURI 하라주쿠 (阿夫利)",
+        "areaId": "harajuku",
+        "areaName": "하라주쿠",
+        "note": "유자 향이 은은한 깔끔한 시오 라멘으로 인기. 무겁지 않은 국물을 선호할 때 추천.",
+        "mapQuery": "AFURI Harajuku Tokyo"
+      }
+    ]
   },
   {
     "id": "sushi",
@@ -19,7 +42,30 @@
     "phrase": "お寿司、お願いします。",
     "mapQuery": "도쿄 스시",
     "nameKo": "스시 (초밥)",
-    "nameJa": "寿司 (にぎり寿司)"
+    "nameJa": "寿司 (にぎり寿司)",
+    "spots": [
+      {
+        "name": "스시잔마이 츠키지 본점 (すしざんまい 本店)",
+        "areaId": "tsukiji",
+        "areaName": "츠키지",
+        "note": "츠키지 장외시장 대표 참치·니기리 스시 매장. 합리적인 가격과 접근성이 장점.",
+        "mapQuery": "Sushizanmai Main Branch Tsukiji Tokyo"
+      },
+      {
+        "name": "우메가오카 스시노 미도리 시부야점 (梅丘寿司の美登利)",
+        "areaId": "shibuya",
+        "areaName": "시부야",
+        "note": "두툼한 네타와 가성비로 현지인 줄이 긴 인기 초밥집. 대기표 발권 확인 권장.",
+        "mapQuery": "Umegaoka Sushi no Midori Shibuya Tokyo"
+      },
+      {
+        "name": "회전초밥 토리톤 도쿄 소라마치점 (回転寿しトリトン)",
+        "areaId": "skytree",
+        "areaName": "스카이트리",
+        "note": "홋카이도 직송 재료로 유명한 인기 회전초밥. 스카이트리 방문 시 묶기 좋음.",
+        "mapQuery": "Kaitenzushi Toriton Tokyo Solamachi"
+      }
+    ]
   },
   {
     "id": "gyukatsu",
@@ -30,7 +76,23 @@
     "phrase": "牛カツ、お願いします。",
     "mapQuery": "도쿄 규카츠",
     "nameKo": "규카츠",
-    "nameJa": "牛カツ"
+    "nameJa": "牛カツ",
+    "spots": [
+      {
+        "name": "규카츠 모토무라 신주쿠 남쪽출구점 (牛かつ もと村)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "개인 돌판에 직접 구워 먹는 도쿄 대표 규카츠 체인. 신주쿠·시부야 등 여러 지점 운영.",
+        "mapQuery": "Gyukatsu Motomura Shinjuku South Exit Tokyo"
+      },
+      {
+        "name": "교토 카츠규 시부야 도겐자카점 (京都勝牛)",
+        "areaId": "shibuya",
+        "areaName": "시부야",
+        "note": "와사비·다시 간장·산초 소금 등 다양한 소스로 즐길 수 있는 규카츠 전문점.",
+        "mapQuery": "Gyukatsu Kyoto Katsugyu Shibuya Dogenzaka Tokyo"
+      }
+    ]
   },
   {
     "id": "tonkatsu",
@@ -41,7 +103,30 @@
     "phrase": "とんかつ、お願いします。",
     "mapQuery": "도쿄 돈카츠",
     "nameKo": "돈카츠",
-    "nameJa": "とんかつ"
+    "nameJa": "とんかつ",
+    "spots": [
+      {
+        "name": "돈카츠 마이센 아오야마 본점 (とんかつ まい泉 青山本店)",
+        "areaId": "harajuku",
+        "areaName": "오모테산도",
+        "note": "옛 목욕탕을 개조한 공간으로 유명한 도쿄 대표 돈카츠 노포. 히레카츠 샌드도 인기.",
+        "mapQuery": "Tonkatsu Maisen Aoyama Main Store Tokyo"
+      },
+      {
+        "name": "돈카츠 야마베 우에노점 (とんかつ 山家 上野店)",
+        "areaId": "ueno",
+        "areaName": "우에노",
+        "note": "합리적인 가격에 두툼한 로스·히레카츠를 즐길 수 있는 우에노 인기 매장.",
+        "mapQuery": "Tonkatsu Yamabe Ueno Tokyo"
+      },
+      {
+        "name": "돈카츠 와코 신주쿠 (とんかつ和幸)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "역 빌딩·백화점에 입점해 깔끔하고 안정적인 맛을 즐길 수 있는 돈카츠 전문 체인.",
+        "mapQuery": "Tonkatsu Wako Shinjuku Tokyo"
+      }
+    ]
   },
   {
     "id": "tendon",
@@ -52,7 +137,23 @@
     "phrase": "天丼、お願いします。",
     "mapQuery": "도쿄 텐동",
     "nameKo": "텐동 (튀김덮밥)",
-    "nameJa": "天丼"
+    "nameJa": "天丼",
+    "spots": [
+      {
+        "name": "카네코 한노스케 니혼바시 본점 (金子半之助 日本橋本店)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "니혼바시·도쿄역",
+        "note": "큼직한 붕장어(아나고)와 반숙 계란 튀김이 올라가는 에도마에 텐동 명가.",
+        "mapQuery": "Kaneko Hannosuke Nihonbashi Main Store Tokyo"
+      },
+      {
+        "name": "다이코쿠야 덴푸라 아사쿠사 본점 (大黒家天麩羅)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "참기름 향이 진하고 소스가 촉촉하게 밴 전통 아사쿠사 스타일 텐동 노포.",
+        "mapQuery": "Daikokuya Tempura Asakusa Tokyo"
+      }
+    ]
   },
   {
     "id": "yakiniku",
@@ -63,7 +164,30 @@
     "phrase": "焼肉、お願いします。",
     "mapQuery": "도쿄 야키니쿠",
     "nameKo": "야키니쿠 (고기구이)",
-    "nameJa": "焼肉"
+    "nameJa": "焼肉",
+    "spots": [
+      {
+        "name": "조조엔 신주쿠 (叙々苑)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "안정적인 와규 품질과 쾌적한 서비스로 유명한 도쿄 대표 고급 야키니쿠. 런치 세트 인기.",
+        "mapQuery": "Jojoen Shinjuku Tokyo"
+      },
+      {
+        "name": "야키니쿠 우시고로 긴자점 (焼肉うしごろ 銀座店)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "세련된 분위기에서 최상급 흑모와규 코스를 즐길 수 있는 긴자 인기 매장. 사전 예약 권장.",
+        "mapQuery": "Yakiniku Ushigoro Ginza Tokyo"
+      },
+      {
+        "name": "야키니쿠 라이크 신주쿠 니시구치점 (焼肉ライク)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "1인 화로로 부담 없이 빠르게 구워 먹을 수 있는 가성비 야키니쿠 체인.",
+        "mapQuery": "Yakiniku Like Shinjuku West Exit Tokyo"
+      }
+    ]
   },
   {
     "id": "sukiyaki",
@@ -74,7 +198,30 @@
     "phrase": "すき焼き、お願いします。",
     "mapQuery": "도쿄 스키야키",
     "nameKo": "스키야키",
-    "nameJa": "すき焼き"
+    "nameJa": "すき焼き",
+    "spots": [
+      {
+        "name": "닌교초 이마한 본점 (人形町今半 本店)",
+        "areaId": "",
+        "areaName": "닌교초",
+        "note": "도쿄 정통 스키야키의 대명사. 직원이 직접 조리해 주는 고급 와규 스키야키. 예약 권장.",
+        "mapQuery": "Ningyocho Imahan Main Store Tokyo"
+      },
+      {
+        "name": "아사쿠사 이마한 국제거리 본점 (浅草今半 国際通り本店)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "아사쿠사 관광과 묶기 좋은 전통 스키야키 노포. 점심 한정 메뉴가 특히 인기.",
+        "mapQuery": "Asakusa Imahan Kokusai Dori Main Store Tokyo"
+      },
+      {
+        "name": "모모파라다이스 가부키초 본점 (モーモーパラダイス)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "신주쿠에서 가볍게 무제한 스키야키·샤부샤부를 즐기기 편한 캐주얼 매장.",
+        "mapQuery": "Mo-Mo-Paradise Kabukicho Main Store Tokyo"
+      }
+    ]
   },
   {
     "id": "unadon",
@@ -85,7 +232,194 @@
     "phrase": "うな丼、お願いします。",
     "mapQuery": "도쿄 우나동",
     "nameKo": "우나동 / 장어덮밥",
-    "nameJa": "うな丼・うな重"
+    "nameJa": "うな丼・うな重",
+    "spots": [
+      {
+        "name": "우나기 이로카와 아사쿠사 (うなぎ 色川)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "비장탄으로 구워 부드러운 관동식 장어덮밥을 내는 아사쿠사 인기 노포. 재료 소진 시 마감.",
+        "mapQuery": "Unagi Irokawa Asakusa Tokyo"
+      },
+      {
+        "name": "신주쿠 우나테츠 가부키초 (新宿うな鐵)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "장어덮밥뿐 아니라 장어 꼬치구이(쿠시야키)와 사케를 함께 즐길 수 있는 신주쿠 노포.",
+        "mapQuery": "Shinjuku Unatetsu Kabukicho Tokyo"
+      },
+      {
+        "name": "히츠마부시 빈초 긴자점 (ひつまぶし備長 銀座店)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "겉이 바삭한 나고야식 히츠마부시를 긴자에서 쾌적하게 즐길 수 있는 매장.",
+        "mapQuery": "Hitsumabushi Bincho Ginza Tokyo"
+      }
+    ]
+  },
+  {
+    "id": "soba",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/soba.jpg",
+    "desc": "메밀 향이 살아 있는 면을 짭조름한 츠유에 찍어 먹는 도쿄 에도마에 전통 면 요리. 튀김을 곁들인 텐자루소바도 인기.",
+    "phrase": "ざる蕎麦、お願いします。",
+    "mapQuery": "도쿄 소바",
+    "nameKo": "소바 (메밀국수)",
+    "nameJa": "蕎麦 (ざる蕎麦)",
+    "spots": [
+      {
+        "name": "간다 마츠야 (神田まつや)",
+        "areaId": "akihabara",
+        "areaName": "간다·아키하바라",
+        "note": "1884년 창업한 도쿄 대표 소바 노포. 아키하바라에서 도보 이동 가능.",
+        "mapQuery": "Kanda Matsuya Soba Tokyo"
+      },
+      {
+        "name": "나미키 야부소바 (並木藪蕎麦)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "가미나리몬 인근의 전통 야부소바 명가. 진한 츠유에 면 끝만 살짝 찍어 먹는 스타일.",
+        "mapQuery": "Namiki Yabusoba Asakusa Tokyo"
+      },
+      {
+        "name": "카와카미안 아오야마 (川上庵 青山)",
+        "areaId": "harajuku",
+        "areaName": "오모테산도",
+        "note": "모던한 분위기에서 수타 소바와 튀김, 사케를 함께 즐기기 좋은 오모테산도 인기 매장.",
+        "mapQuery": "Kawakamian Aoyama Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "spinachdip",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Zaru_soba_by_spinachdip.jpg",
+      "title": "Zaru soba by spinachdip.jpg"
+    }
+  },
+  {
+    "id": "kaisendon",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/kaisendon.jpg",
+    "desc": "참치, 연어, 연어알(이쿠라), 성게알(우니), 가리비 등 신선한 해산물을 밥 위에 푸짐하게 올려 먹는 덮밥.",
+    "phrase": "海鮮丼、お願いします。",
+    "mapQuery": "도쿄 카이센동",
+    "nameKo": "카이센동 (해산물 덮밥)",
+    "nameJa": "海鮮丼",
+    "spots": [
+      {
+        "name": "츠지한 니혼바시 본점 (つじ半 日本橋本店)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "니혼바시·도쿄역",
+        "note": "다진 해산물 산더미 덮밥 후 도미 육수를 부어 오차즈케로 마무리하는 도쿄 인기 맛집.",
+        "mapQuery": "Tsujihan Nihonbashi Main Store Tokyo"
+      },
+      {
+        "name": "츠키지 이타도리 본점 (築地虎杖 本店)",
+        "areaId": "tsukiji",
+        "areaName": "츠키지",
+        "note": "츠키지 장외시장에서 우니·참치·이쿠라 해산물 덮밥으로 잘 알려진 매장.",
+        "mapQuery": "Tsukiji Itadori Main Store Tokyo"
+      },
+      {
+        "name": "미나토야 식품 아메요코 (みなとや食品)",
+        "areaId": "ueno",
+        "areaName": "우에노",
+        "note": "우에노 아메요코 시장에서 부담 없는 가격으로 빠르게 즐기는 서민형 카이센동.",
+        "mapQuery": "Minatoya Shokuhin Ameyoko Ueno Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "海鮮ドン",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg",
+      "title": "Kaisendon.jpg"
+    }
+  },
+  {
+    "id": "curry",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/curry.jpg",
+    "desc": "깊고 진한 유럽풍(오우후) 카레부터 바삭한 돈카츠를 올린 카츠카레, 야채 듬뿍 스프카레까지 폭넓은 일본식 카레.",
+    "phrase": "カツカレー、お願いします。",
+    "mapQuery": "도쿄 카츠카레",
+    "nameKo": "일본식 카레 / 카츠카레",
+    "nameJa": "日本式カレー・カツカレー",
+    "spots": [
+      {
+        "name": "본디 진보초 본점 (欧風カレー ボンディ 神保町本店)",
+        "areaId": "",
+        "areaName": "진보초",
+        "note": "도쿄 카레 성지 진보초의 대표 유럽풍 카레 명가. 찐 감자 애피타이저와 진한 소스가 특징.",
+        "mapQuery": "Bondy Jimbocho Main Store Tokyo"
+      },
+      {
+        "name": "로지우라 카레 사무라이 시모키타자와점 (Rojiura Curry SAMURAI.)",
+        "areaId": "shimokitazawa",
+        "areaName": "시모키타자와",
+        "note": "시모키타자와 카레 거리에서 구운 야채가 듬뿍 들어간 삿포로식 스프카레로 인기.",
+        "mapQuery": "Rojiura Curry SAMURAI Shimokitazawa Tokyo"
+      },
+      {
+        "name": "코코이치방야 신주쿠 (CoCo壱番屋)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "맵기·밥 양·토핑을 자유롭게 조합할 수 있어 언제든 편하게 들르기 좋은 일본 대표 카레 체인.",
+        "mapQuery": "CoCo Ichibanya Shinjuku Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Ocdp",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Katsu-curry_001.jpg",
+      "title": "Katsu-curry 001.jpg"
+    }
+  },
+  {
+    "id": "hamburg",
+    "category": "식사",
+    "categoryText": "든든한 식사 🍚",
+    "img": "./image/Tokyo/Food/hamburg.jpg",
+    "desc": "육즙 가득한 철판·숯불 함바그 스테이크와 부드러운 오므라이스 등 일본만의 스타일로 발전한 경양식(요쇼쿠).",
+    "phrase": "ハンバーグ、お願いします。",
+    "mapQuery": "도쿄 함바그",
+    "nameKo": "함바그 / 일본 양식",
+    "nameJa": "ハンバーグ・洋食",
+    "spots": [
+      {
+        "name": "히키니쿠 토 코메 시부야점 (挽肉と米 渋谷)",
+        "areaId": "shibuya",
+        "areaName": "시부야",
+        "note": "숯불에 갓 구운 함바그와 솥밥을 카운터에서 즐기는 화제의 매장. 온라인 사전 예약 필수 확인.",
+        "mapQuery": "Hikiniku to Come Shibuya Tokyo"
+      },
+      {
+        "name": "렌가테이 긴자 (煉瓦亭)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "1895년 창업한 일본 양식의 원조격 노포. 오므라이스·포크카틀릿·함바그 모두 유명.",
+        "mapQuery": "Rengatei Ginza Tokyo"
+      },
+      {
+        "name": "츠바메 그릴 신주쿠 (つばめグリル)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "알루미늄 호일에 감싸 데미글라스 소스와 쪄낸 함바그 스테이크가 시그니처.",
+        "mapQuery": "Tsubame Grill Shinjuku Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "MaedaAkihiko",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Steak.jpg",
+      "title": "Hamburg-Steak.jpg"
+    }
   },
   {
     "id": "yakitori",
@@ -96,7 +430,30 @@
     "phrase": "焼き鳥、お願いします。",
     "mapQuery": "도쿄 야키토리",
     "nameKo": "야키토리 (닭꼬치)",
-    "nameJa": "焼き鳥"
+    "nameJa": "焼き鳥",
+    "spots": [
+      {
+        "name": "오모이데요코초 야키토리 골목 (思い出横丁)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "신주쿠 서쪽 출구 인근 레트로 선술집 골목. 연기와 함께 생맥주·야키토리를 즐기기 최고.",
+        "mapQuery": "Omoide Yokocho Shinjuku Tokyo"
+      },
+      {
+        "name": "이세히로 교바시 본점 (伊勢廣 京橋本店)",
+        "areaId": "ginza",
+        "areaName": "교바시·긴자",
+        "note": "1921년 창업한 정통 숯불 야키토리 노포. 차분하게 수준 높은 꼬치 코스를 맛볼 수 있음.",
+        "mapQuery": "Isehiro Kyobashi Main Store Tokyo"
+      },
+      {
+        "name": "토리키조쿠 신주쿠 가부키초 (鳥貴族)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "균일가 메뉴와 태블릿 주문으로 여행자도 부담 없이 즐기는 일본 대표 야키토리 체인.",
+        "mapQuery": "Torikizoku Shinjuku Kabukicho Tokyo"
+      }
+    ]
   },
   {
     "id": "monjayaki",
@@ -107,7 +464,30 @@
     "phrase": "もんじゃ焼き、お願いします。",
     "mapQuery": "도쿄 몬자야키",
     "nameKo": "몬자야키",
-    "nameJa": "もんじゃ焼き"
+    "nameJa": "もんじゃ焼き",
+    "spots": [
+      {
+        "name": "몬자 모헤지 츠키시마 본점 (月島もんじゃ もへじ 本店)",
+        "areaId": "",
+        "areaName": "츠키시마",
+        "note": "츠키시마 몬자 스트리트 대표 인기점. 명란·모찌·치즈 몬자야키를 직원이 직접 구워줌.",
+        "mapQuery": "Tsukishima Monja Moheji Main Store Tokyo"
+      },
+      {
+        "name": "츠키시마 몬자 스트리트 (月島もんじゃストリート)",
+        "areaId": "",
+        "areaName": "츠키시마",
+        "note": "수십 개의 몬자야키 전문점이 늘어선 본고장 거리. 긴자·츠키지·도요스와 가까움.",
+        "mapQuery": "Tsukishima Monja Street Tokyo"
+      },
+      {
+        "name": "츠키시마 몬자 오코게 시부야점 (月島もんじゃ おこげ)",
+        "areaId": "shibuya",
+        "areaName": "시부야",
+        "note": "츠키시마까지 이동하지 않고 시부야 도심에서 정통 몬자야키를 즐길 수 있는 매장.",
+        "mapQuery": "Tsukishima Monja Okoge Shibuya Tokyo"
+      }
+    ]
   },
   {
     "id": "gyoza",
@@ -118,7 +498,30 @@
     "phrase": "餃子、お願いします。",
     "mapQuery": "도쿄 교자",
     "nameKo": "교자 (군만두)",
-    "nameJa": "餃子"
+    "nameJa": "餃子",
+    "spots": [
+      {
+        "name": "하라주쿠 교자루 (原宿餃子樓)",
+        "areaId": "harajuku",
+        "areaName": "하라주쿠",
+        "note": "구운 교자·물교자 단출한 메뉴와 생맥주 조합으로 유명한 오모테산도 뒷골목 명소.",
+        "mapQuery": "Harajuku Gyoza Lou Tokyo"
+      },
+      {
+        "name": "긴자 텐류 본점 (銀座 天龍 本店)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "바나나 크기에 가까운 큼직하고 육즙 가득한 점보 야키교자로 유명한 긴자 노포.",
+        "mapQuery": "Ginza Tenryu Main Store Tokyo"
+      },
+      {
+        "name": "카메이도 교자 본점 (亀戸餃子 本店)",
+        "areaId": "",
+        "areaName": "카메이도",
+        "note": "교자와 음료만 파는 로컬 명물 노포. 얇은 피와 바삭한 식감으로 현지인에게 사랑받음.",
+        "mapQuery": "Kameido Gyoza Main Store Tokyo"
+      }
+    ]
   },
   {
     "id": "oden",
@@ -129,6 +532,261 @@
     "phrase": "おでん、お願いします。",
     "mapQuery": "도쿄 오뎅",
     "nameKo": "오뎅",
-    "nameJa": "おでん"
+    "nameJa": "おでん",
+    "spots": [
+      {
+        "name": "오타코 본점 니혼바시 (お多幸 本店)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "니혼바시·도쿄역",
+        "note": "진한 간장 육수의 관동식 오뎅과 두부밥(토메시)으로 유명한 1923년 창업 노포.",
+        "mapQuery": "Otakou Main Store Nihonbashi Tokyo"
+      },
+      {
+        "name": "긴자 야스코 (銀座 やす幸)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "맑고 깊은 육수의 정갈한 오뎅을 카운터에서 사케와 함께 즐기는 긴자 전통 오뎅바.",
+        "mapQuery": "Ginza Yasuko Oden Tokyo"
+      }
+    ]
+  },
+  {
+    "id": "motsunikomi",
+    "category": "술안주",
+    "categoryText": "술안주·밤문화 🍢",
+    "img": "./image/Tokyo/Food/motsunikomi.jpg",
+    "desc": "돼지·소 내장과 무, 곤약을 된장·간장 베이스로 푹 끓여 대파와 시치미를 뿌려 먹는 도쿄 서민 이자카야의 대표 안주.",
+    "phrase": "もつ煮込み、お願いします。",
+    "mapQuery": "도쿄 모츠니코미",
+    "nameKo": "모츠니코미 (내장 조림)",
+    "nameJa": "もつ煮込み",
+    "spots": [
+      {
+        "name": "모츠야키 다이토료 우에노 본점 (もつ焼き 大統領)",
+        "areaId": "ueno",
+        "areaName": "우에노",
+        "note": "아메요코 인근의 전설적인 서민 선술집. 말 내장 조림(니코미)과 야키톤, 낮술 분위기가 일품.",
+        "mapQuery": "Motsuyaki Daitoryo Ueno Tokyo"
+      },
+      {
+        "name": "아사쿠사 홋피 거리 (ホッピー通り)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "소고기 힘줄 조림(규스지 니코미)과 홋피를 노천 테이블에서 즐기는 아사쿠사 명물 술집 골목.",
+        "mapQuery": "Hoppy Street Asakusa Tokyo"
+      },
+      {
+        "name": "신바시 가드밑 이자카야 (新橋ガード下)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "퇴근길 직장인들과 어울려 모츠니코미·야키톤에 생맥주 한잔하기 좋은 현지 골목.",
+        "mapQuery": "Shimbashi Guard-shita Izakaya Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Anonymous Powered",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nikomi.jpg",
+      "title": "Nikomi.jpg"
+    }
+  },
+  {
+    "id": "karaage",
+    "category": "술안주",
+    "categoryText": "술안주·밤문화 🍢",
+    "img": "./image/Tokyo/Food/karaage.jpg",
+    "desc": "간장·생강·마늘 밑간을 한 닭다리살을 바삭하게 튀겨 레몬즙을 곁들이는 국민 안주. 하이볼·생맥주와 궁합이 뛰어남.",
+    "phrase": "鶏の唐揚げ、お願いします。",
+    "mapQuery": "도쿄 가라아게",
+    "nameKo": "가라아게 (일본식 닭튀김)",
+    "nameJa": "鶏の唐揚げ",
+    "spots": [
+      {
+        "name": "카라야마 신바시 (からやま)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "갓 튀긴 바삭한 가라아게 정식과 단품으로 인기 있는 전문 체인. 가볍게 식사·안주 겸용 가능.",
+        "mapQuery": "Karayama Shimbashi Tokyo"
+      },
+      {
+        "name": "토리키조쿠 시부야 (鳥貴族)",
+        "areaId": "shibuya",
+        "areaName": "시부야",
+        "note": "야키토리와 함께 가라아게·하이볼을 합리적인 가격에 즐기기 편한 대중 이자카야.",
+        "mapQuery": "Torikizoku Shibuya Tokyo"
+      },
+      {
+        "name": "아메요코 시장 노천 이자카야 (アメ横)",
+        "areaId": "ueno",
+        "areaName": "우에노",
+        "note": "시장 골목에서 생맥주와 함께 갓 튀긴 가라아게·꼬치를 가볍게 즐기기 좋은 구역.",
+        "mapQuery": "Ameyoko Market Ueno Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Ocdp",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicken_karaage_004.jpg",
+      "title": "Chicken karaage 004.jpg"
+    }
+  },
+  {
+    "id": "sashimi",
+    "category": "술안주",
+    "categoryText": "술안주·밤문화 🍢",
+    "img": "./image/Tokyo/Food/sashimi.jpg",
+    "desc": "제철 생선과 참치, 방어, 도미 등을 두툼하게 썰어 와사비·간장에 곁들이는 사케·소주 최고의 안주.",
+    "phrase": "刺身の盛り合わせ、お願いします。",
+    "mapQuery": "도쿄 사시미 이자카야",
+    "nameKo": "사시미 모듬 (생선회)",
+    "nameJa": "刺身盛り合わせ",
+    "spots": [
+      {
+        "name": "우오킨 신바시 본점 (魚金 本店)",
+        "areaId": "tokyo_shimbashi",
+        "areaName": "신바시",
+        "note": "푸짐한 제철 사시미 모듬과 뛰어난 가성비로 예약 경쟁이 치열한 도쿄 대표 해산물 이자카야.",
+        "mapQuery": "Uokin Main Store Shimbashi Tokyo"
+      },
+      {
+        "name": "이소마루 수산 신주쿠 (磯丸水産)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "늦은 밤까지 영업해 사시미와 게딱지 구이(카니미소), 조개구이를 편하게 즐기는 해산물 선술집.",
+        "mapQuery": "Isomaru Suisan Shinjuku Tokyo"
+      },
+      {
+        "name": "츠키지 장외시장 해산물 식당 (築地場外市場)",
+        "areaId": "tsukiji",
+        "areaName": "츠키지",
+        "note": "오전~점심 시간대 신선한 참치·연어·성게 사시미를 가볍게 맛보기 좋은 시장 구역.",
+        "mapQuery": "Tsukiji Outer Market Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Koichi Oda",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:141230_Sashimi_in_Shibuya_-_Flickr_-_odako1.jpg",
+      "title": "141230 Sashimi in Shibuya - Flickr - odako1.jpg"
+    }
+  },
+  {
+    "id": "parfait",
+    "category": "디저트·간식",
+    "categoryText": "디저트·간식 🍨",
+    "img": "./image/Tokyo/Food/parfait.jpg",
+    "desc": "제철 과일과 생크림, 아이스크림을 층층이 쌓아 올린 일본식 파르페. 과일 팔러와 말차 전문 카페에서 즐기는 도쿄식 휴식 메뉴.",
+    "phrase": "パフェ、お願いします。",
+    "mapQuery": "도쿄 파르페",
+    "nameKo": "일본식 파르페 (과일·말차)",
+    "nameJa": "パフェ (フルーツ・抹茶)",
+    "spots": [
+      {
+        "name": "타카노 프루츠 팔러 신주쿠 본점 (タカノフルーツパーラー)",
+        "areaId": "shinjuku",
+        "areaName": "신주쿠",
+        "note": "과일 전문점 타카노가 운영하는 도쿄 대표 프루츠 팔러. 신선한 제철 과일 파르페가 유명.",
+        "mapQuery": "Takano Fruit Parlour Shinjuku Tokyo"
+      },
+      {
+        "name": "시세이도 팔러 긴자 본점 (資生堂パーラー 銀座本店)",
+        "areaId": "ginza",
+        "areaName": "긴자",
+        "note": "클래식한 긴자 감성과 함께 정통 딸기·계절 파르페를 즐기는 살롱 드 카페.",
+        "mapQuery": "Shiseido Parlour Ginza Tokyo"
+      },
+      {
+        "name": "나나스 그린티 도쿄 소라마치 (nana's green tea)",
+        "areaId": "skytree",
+        "areaName": "스카이트리",
+        "note": "지나치게 달지 않은 쌉싸름한 말차·호지차 파르페와 음료를 가볍게 즐기기 좋은 카페 체인.",
+        "mapQuery": "nana's green tea Tokyo Solamachi"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Richard, enjoy my life!",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%83%91%E3%83%95%E3%82%A7_(32494499190).jpg",
+      "title": "パフェ (32494499190).jpg"
+    }
+  },
+  {
+    "id": "taiyaki",
+    "category": "디저트·간식",
+    "categoryText": "디저트·간식 🍨",
+    "img": "./image/Tokyo/Food/taiyaki.jpg",
+    "desc": "얇고 바삭한 반죽 안에 팥앙금을 듬뿍 채워 한 마리씩 구워내는 도쿄 전통 길거리 간식.",
+    "phrase": "たい焼き、一つお願いします。",
+    "mapQuery": "도쿄 타이야키",
+    "nameKo": "타이야키 (일본 붕어빵)",
+    "nameJa": "たい焼き",
+    "spots": [
+      {
+        "name": "나니와야 총본점 아자부주반 (浪花家総本店)",
+        "areaId": "roppongi",
+        "areaName": "아자부주반·롯폰기",
+        "note": "1909년 창업한 도쿄 3대 타이야키 원조 노포. 얇고 바삭한 피와 담백한 팥앙금이 특징.",
+        "mapQuery": "Naniwaya Sohonten Azabujuban Tokyo"
+      },
+      {
+        "name": "야나기야 닌교초 (柳屋)",
+        "areaId": "",
+        "areaName": "닌교초",
+        "note": "하나씩 굽는 전통 방식(텐넨모노)으로 유명한 도쿄 3대 타이야키 명가.",
+        "mapQuery": "Yanagiya Taiyaki Ningyocho Tokyo"
+      },
+      {
+        "name": "타이야키 와카바 요츠야 (たいやき わかば)",
+        "areaId": "shinjuku",
+        "areaName": "요츠야·신주쿠",
+        "note": "약간 짭짤한 팥앙금이 질리지 않는 도쿄 3대 타이야키 중 한 곳. 신주쿠에서 전철로 가까움.",
+        "mapQuery": "Taiyaki Wakaba Yotsuya Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Ocdp",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Taiyaki_005.jpg",
+      "title": "Taiyaki 005.jpg"
+    }
+  },
+  {
+    "id": "melonpan",
+    "category": "디저트·간식",
+    "categoryText": "디저트·간식 🍨",
+    "img": "./image/Tokyo/Food/melonpan.jpg",
+    "desc": "겉은 바삭한 쿠키 반죽, 속은 폭신한 빵으로 구워낸 일본 대표 베이커리 간식. 아사쿠사 산책 중 갓 구운 멜론빵이 인기.",
+    "phrase": "メロンパン、一つお願いします。",
+    "mapQuery": "도쿄 아사쿠사 멜론빵",
+    "nameKo": "멜론빵",
+    "nameJa": "メロンパン",
+    "spots": [
+      {
+        "name": "아사쿠사 가겟쓰도 본점 (浅草花月堂 本店)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "얼굴 크기만 한 점보 멜론빵으로 유명한 센소지 옆 명물 매장. 겉바속촉 식감이 특징.",
+        "mapQuery": "Asakusa Kagetsudo Main Store Tokyo"
+      },
+      {
+        "name": "아사쿠사 나카미세 거리 (仲見世通り)",
+        "areaId": "asakusa",
+        "areaName": "아사쿠사",
+        "note": "멜론빵·닌교야키·아게만주 등 도쿄 전통 간식을 한 번에 구경하기 좋은 상점가.",
+        "mapQuery": "Nakamise-dori Street Asakusa Tokyo"
+      }
+    ],
+    "photoCredit": {
+      "artist": "Douglas Paul Perkins",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Melonpan_3.jpg",
+      "title": "Melonpan 3.jpg"
+    }
   }
 ]
