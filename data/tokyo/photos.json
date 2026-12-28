@@ -3,7 +3,7 @@
     "src": "./images/areas/akihabara.webp",
     "artist": "Phineyes",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Sotokanda,_Akihabara_Electric_Town_at_night_20231114.png",
     "title": "Sotokanda, Akihabara Electric Town at night 20231114.png"
   },
@@ -75,7 +75,7 @@
     "src": "./images/areas/shinjuku.webp",
     "artist": "Morio",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
     "title": "Skyscrapers of Shinjuku 2009 January.jpg"
   },
@@ -121,7 +121,7 @@
   },
   "ebisu": {
     "src": "./images/areas/ebisu.webp",
-    "artist": "Ebisu_Garden_Palace_from_Tokyo_Tower.jpg: Chris 73\nderivative work: Harani0403",
+    "artist": "Chris 73 (원본) / Harani0403 (파생)",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Ebisu_Garden_Palace_from_Tokyo_Tower_cropped.jpg",
