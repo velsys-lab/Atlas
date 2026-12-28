@@ -140,7 +140,7 @@ function openDetailMap(id){
  dialog.showModal();dialog.scrollTop=0;$("detailMapClose").focus();
  if(!window.L){$("detailMapCanvas").hidden=true;$("detailMapFit").disabled=true;$("detailMapStatus").textContent="지도 기능을 불러오지 못했습니다. 아래 장소 목록과 구글지도 링크를 이용하세요.";return}
  try{
-  const map=detailMap=L.map("detailMapCanvas",{zoomControl:true,fadeAnimation:false,scrollWheelZoom:false,attributionControl:true,minZoom:10,maxZoom:19});
+  const map=detailMap=L.map("detailMapCanvas",{zoomControl:true,fadeAnimation:false,scrollWheelZoom:false,zoomSnap:0.25,zoomDelta:0.5,attributionControl:true,minZoom:10,maxZoom:19});
   const points=entries.filter(p=>validCoords(p.coordinates)).map(p=>latLng(p.coordinates));detailBounds=L.latLngBounds(points);fitDetailMap();
   // CARTO's current hosted basemap service requires a key. OSM is default; dark style is local CSS.
   let tileLoaded=false,tileFailed=false;const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',className:"atlas-dark-tiles",keepBuffer:1});
@@ -155,7 +155,7 @@ function openDetailMap(id){
    marker.bindPopup(`<div class="atlas-map-popup"><small>${esc(p.category)}</small><strong>${esc(p.name)}</strong><p>${esc(p.desc)}</p>${link(maps(p.mapQuery),"구글지도에서 보기")}</div>`,{maxWidth:235,minWidth:120,autoPanPadding:[14,14]});
    marker.on("click",()=>highlightDetailPlace(i));marker.on("popupopen",()=>highlightDetailPlace(i));
    const node=marker.getElement();if(node){node.setAttribute("role","button");node.setAttribute("aria-label",p.name+" "+p.category);node.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();e.stopPropagation();selectDetailPlace(i)}})}
-   if(!i)marker.bindTooltip(esc(a.station),{permanent:true,direction:"top",offset:[0,-14],className:"atlas-station-label"});
+   if(!i)marker.bindTooltip(esc(a.station),{permanent:true,direction:"bottom",offset:[0,14],className:"atlas-station-label"});
    detailMarkers[i]=marker
   });
   // Bounds first, then tile requests; only visible viewport tiles are requested.
