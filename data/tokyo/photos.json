@@ -1,0 +1,138 @@
+{
+  "akihabara": {
+    "src": "./images/areas/akihabara.webp",
+    "artist": "Phineyes",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sotokanda,_Akihabara_Electric_Town_at_night_20231114.png",
+    "title": "Sotokanda, Akihabara Electric Town at night 20231114.png"
+  },
+  "asakusa": {
+    "src": "./images/areas/asakusa.webp",
+    "artist": "Ajay Suresh from New York, NY, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Day2-2_(40909714314).jpg",
+    "title": "Day2-2 (40909714314).jpg"
+  },
+  "ginza": {
+    "src": "./images/areas/ginza.webp",
+    "artist": "Kakidai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ginza-WAKO_at_night.jpg",
+    "title": "Ginza-WAKO at night.jpg"
+  },
+  "harajuku": {
+    "src": "./images/areas/harajuku.webp",
+    "artist": "Rs1421",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:JRE-Harajuku-Station-07.jpg",
+    "title": "JRE-Harajuku-Station-07.jpg"
+  },
+  "ikebukuro": {
+    "src": "./images/areas/ikebukuro.webp",
+    "artist": "Guilhem Vellut from Annecy, France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunshine_60_Observatory_@_Sunshine_Building_@_Ikebukuro_(11547419543).jpg",
+    "title": "Sunshine 60 Observatory @ Sunshine Building @ Ikebukuro (11547419543).jpg"
+  },
+  "odaiba": {
+    "src": "./images/areas/odaiba.webp",
+    "artist": "Nesnad",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Odaiba_close_up_-_2025_Jan_14_01-27PM.jpeg",
+    "title": "Odaiba close up - 2025 Jan 14 01-27PM.jpeg"
+  },
+  "roppongi": {
+    "src": "./images/areas/roppongi.webp",
+    "artist": "Manone",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Roppongi_night.jpg",
+    "title": "Roppongi night.jpg"
+  },
+  "shibuya": {
+    "src": "./images/areas/shibuya.webp",
+    "artist": "Ximonic (Simo Räsänen)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shibuya_skyline_from_Tokyu_Plaza_in_Omotesando,_Harajuku,_Tokyo,_2024_May.jpg",
+    "title": "Shibuya skyline from Tokyu Plaza in Omotesando, Harajuku, Tokyo, 2024 May.jpg"
+  },
+  "shimokitazawa": {
+    "src": "./images/areas/shimokitazawa.webp",
+    "artist": "Aw1805",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shimokitazawa_Street_2015.jpg",
+    "title": "Shimokitazawa Street 2015.jpg"
+  },
+  "shinjuku": {
+    "src": "./images/areas/shinjuku.webp",
+    "artist": "Morio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg",
+    "title": "Skyscrapers of Shinjuku 2009 January.jpg"
+  },
+  "skytree": {
+    "src": "./images/areas/skytree.webp",
+    "artist": "Kakidai",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg",
+    "title": "Tokyo Skytree 2014 Ⅲ.jpg"
+  },
+  "tokyo_shimbashi": {
+    "src": "./images/areas/tokyo_shimbashi.webp",
+    "artist": "MaedaAkihiko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokyo-STA_Marunouchi-Entrance_2023.jpg",
+    "title": "Tokyo-STA Marunouchi-Entrance 2023.jpg"
+  },
+  "toyosu": {
+    "src": "./images/areas/toyosu.webp",
+    "artist": "Kakidai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyosu_2014.JPG",
+    "title": "Toyosu 2014.JPG"
+  },
+  "tsukiji": {
+    "src": "./images/areas/tsukiji.webp",
+    "artist": "Kakidai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Tsukiji_fish_market.jpg",
+    "title": "2018 Tsukiji fish market.jpg"
+  },
+  "ueno": {
+    "src": "./images/areas/ueno.webp",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ueno_park.jpg",
+    "title": "Ueno park.jpg"
+  },
+  "ebisu": {
+    "src": "./images/areas/ebisu.webp",
+    "artist": "Ebisu_Garden_Palace_from_Tokyo_Tower.jpg: Chris 73\nderivative work: Harani0403",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ebisu_Garden_Palace_from_Tokyo_Tower_cropped.jpg",
+    "title": "Ebisu Garden Palace from Tokyo Tower cropped.jpg"
+  },
+  "nakameguro": {
+    "src": "./images/areas/nakameguro.webp",
+    "artist": "Aw1805",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meguro_River_Spring_2014(2).jpg",
+    "title": "Meguro River Spring 2014(2).jpg"
+  }
+}
