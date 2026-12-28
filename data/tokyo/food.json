@@ -1,134 +1,134 @@
 [
   {
     "id": "ramen",
-    "nameKr": "라멘 / 츠케멘",
-    "nameJp": "ラーメン・つけ麺",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/ramen.jpg",
+    "img": "./image/Tokyo/Food/ramen.jpg",
     "desc": "돈코츠, 쇼유(간장), 시오(소금) 등 진한 육수가 일품. 면을 진한 소스에 찍어 먹는 츠케멘은 도쿄의 필수 별미.",
     "phrase": "ラーメン、お願いします。",
-    "mapQuery": "도쿄 라멘"
+    "mapQuery": "도쿄 라멘",
+    "nameKo": "라멘 / 츠케멘",
+    "nameJa": "ラーメン・つけ麺"
   },
   {
     "id": "sushi",
-    "nameKr": "스시 (초밥)",
-    "nameJp": "寿司 (にぎり寿司)",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/sushi.jpg",
+    "img": "./image/Tokyo/Food/sushi.jpg",
     "desc": "가성비 회전초밥부터 장인 오마카세까지. 신선한 참치, 연어, 성게알(우니) 등을 얹어 갓 쥔 한 점의 감동.",
     "phrase": "お寿司、お願いします。",
-    "mapQuery": "도쿄 스시"
+    "mapQuery": "도쿄 스시",
+    "nameKo": "스시 (초밥)",
+    "nameJa": "寿司 (にぎり寿司)"
   },
   {
     "id": "gyukatsu",
-    "nameKr": "규카츠",
-    "nameJp": "牛カツ",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/gyukatsu.jpg",
+    "img": "./image/Tokyo/Food/gyukatsu.jpg",
     "desc": "바삭한 튀김옷 속 선홍빛 소고기를 미니 개인 화로에 원하는 굽기로 직접 구워 고추냉이, 소금에 곁들여 먹는 메뉴.",
     "phrase": "牛カツ、お願いします。",
-    "mapQuery": "도쿄 규카츠"
+    "mapQuery": "도쿄 규카츠",
+    "nameKo": "규카츠",
+    "nameJa": "牛カツ"
   },
   {
     "id": "tonkatsu",
-    "nameKr": "돈카츠",
-    "nameJp": "とんかつ",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/tonkatsu.jpg",
+    "img": "./image/Tokyo/Food/donkatsu.jpg",
     "desc": "두툼하고 육즙 가득한 돼지고기에 겉은 극도로 바삭한 빵가루 튀김. 양배추 듬뿍, 특제 소스와 찰떡궁합.",
     "phrase": "とんかつ、お願いします。",
-    "mapQuery": "도쿄 돈카츠"
+    "mapQuery": "도쿄 돈카츠",
+    "nameKo": "돈카츠",
+    "nameJa": "とんかつ"
   },
   {
     "id": "tendon",
-    "nameKr": "텐동 (튀김덮밥)",
-    "nameJp": "天丼",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/tendon.jpg",
+    "img": "./image/Tokyo/Food/tendon.jpg",
     "desc": "갓 튀겨낸 새우, 생선, 야채 튀김에 짭조름하고 달콤한 타레 소스를 뿌려 밥 위에 얹어 먹는 도쿄의 대표 덮밥.",
     "phrase": "天丼、お願いします。",
-    "mapQuery": "도쿄 텐동"
+    "mapQuery": "도쿄 텐동",
+    "nameKo": "텐동 (튀김덮밥)",
+    "nameJa": "天丼"
   },
   {
     "id": "yakiniku",
-    "nameKr": "야키니쿠 (고기구이)",
-    "nameJp": "焼肉",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/yakiniku.jpg",
+    "img": "./image/Tokyo/Food/yakiniku.jpg",
     "desc": "엄선된 와규 갈비, 등심, 그리고 일본인들이 사랑하는 우설(규탄) 등을 화로에 직접 구워 특제 소스에 찍어 먹는 고기.",
     "phrase": "焼肉、お願いします。",
-    "mapQuery": "도쿄 야키니쿠"
+    "mapQuery": "도쿄 야키니쿠",
+    "nameKo": "야키니쿠 (고기구이)",
+    "nameJa": "焼肉"
   },
   {
     "id": "sukiyaki",
-    "nameKr": "스키야키",
-    "nameJp": "すき焼き",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/sukiyaki.jpg",
+    "img": "./image/Tokyo/Food/skiyaki.jpg",
     "desc": "얇게 썬 소고기와 야채, 두부를 달콤짭짤한 간장 양념(와리시타)에 자작하게 졸여 날달걀 소스에 찍어 먹는 전골 요리.",
     "phrase": "すき焼き、お願いします。",
-    "mapQuery": "도쿄 스키야키"
+    "mapQuery": "도쿄 스키야키",
+    "nameKo": "스키야키",
+    "nameJa": "すき焼き"
   },
   {
     "id": "unadon",
-    "nameKr": "우나동 / 장어덮밥",
-    "nameJp": "うな丼・うな重",
-    "category": "meal",
+    "category": "식사",
     "categoryText": "든든한 식사 🍚",
-    "img": "./images/tokyo/food/unadon.jpg",
+    "img": "./image/Tokyo/Food/unadon.jpg",
     "desc": "숯불에 구워 달콤한 타레 양념을 바른 민물장어 구이를 밥 위에 얹은 보양식. 부드럽고 깊은 불향이 특징.",
     "phrase": "うな丼、お願いします。",
-    "mapQuery": "도쿄 우나동"
+    "mapQuery": "도쿄 우나동",
+    "nameKo": "우나동 / 장어덮밥",
+    "nameJa": "うな丼・うな重"
   },
   {
     "id": "yakitori",
-    "nameKr": "야키토리 (닭꼬치)",
-    "nameJp": "焼き鳥",
-    "category": "pub",
+    "category": "술안주",
     "categoryText": "술안주·밤문화 🍢",
-    "img": "./images/tokyo/food/yakitori.jpg",
+    "img": "./image/Tokyo/Food/yakitori.jpg",
     "desc": "닭 허벅지살, 파꼬치(네기마), 닭껍질, 염통 등을 숯불에 구워 소금(시오) 또는 간장(타레) 양념으로 즐기는 이자카야 필수 안주.",
     "phrase": "焼き鳥、お願いします。",
-    "mapQuery": "도쿄 야키토리"
+    "mapQuery": "도쿄 야키토리",
+    "nameKo": "야키토리 (닭꼬치)",
+    "nameJa": "焼き鳥"
   },
   {
     "id": "monjayaki",
-    "nameKr": "몬자야키",
-    "nameJp": "もんじゃ焼き",
-    "category": "pub",
+    "category": "술안주",
     "categoryText": "술안주·밤문화 🍢",
-    "img": "./images/tokyo/food/monjayaki.jpg",
+    "img": "./image/Tokyo/Food/monjayaki.jpg",
     "desc": "도쿄 츠키시마가 본고장. 철판에 양배추, 해산물, 명란, 모찌 등을 잘게 썰어 걸쭉하게 익혀 작은 주걱(헤라)으로 긁어 먹는 별미.",
     "phrase": "もんじゃ焼き、お願いします。",
-    "mapQuery": "도쿄 몬자야키"
+    "mapQuery": "도쿄 몬자야키",
+    "nameKo": "몬자야키",
+    "nameJa": "もんじゃ焼き"
   },
   {
     "id": "gyoza",
-    "nameKr": "교자 (군만두)",
-    "nameJp": "餃子",
-    "category": "pub",
+    "category": "술안주",
     "categoryText": "술안주·밤문화 🍢",
-    "img": "./images/tokyo/food/gyoza.jpg",
+    "img": "./image/Tokyo/Food/gyoza.jpg",
     "desc": "밑바닥은 바삭하고 윗부분은 촉촉하게 구워낸 만두. 한입 베어 물면 육즙이 쫙 퍼져 맥주 안주로 최고.",
     "phrase": "餃子、お願いします。",
-    "mapQuery": "도쿄 교자"
+    "mapQuery": "도쿄 교자",
+    "nameKo": "교자 (군만두)",
+    "nameJa": "餃子"
   },
   {
     "id": "oden",
-    "nameKr": "오뎅",
-    "nameJp": "おでん",
-    "category": "pub",
+    "category": "술안주",
     "categoryText": "술안주·밤문화 🍢",
-    "img": "./images/tokyo/food/oden.jpg",
+    "img": "./image/Tokyo/Food/oden.jpg",
     "desc": "다시마·가쓰오부시 육수에 푹 익힌 무, 계란, 어묵, 곤약. 겨자(카라시)를 살짝 얹어 먹는 겨울철 최고의 안주.",
     "phrase": "おでん、お願いします。",
-    "mapQuery": "도쿄 오뎅"
+    "mapQuery": "도쿄 오뎅",
+    "nameKo": "오뎅",
+    "nameJa": "おでん"
   }
 ]
