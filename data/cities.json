@@ -5,6 +5,7 @@
     "nameEn": "Tokyo",
     "nameJp": "東京",
     "default": true,
-    "enabled": true
+    "enabled": true,
+    "dataPath": "./data/tokyo/"
   }
 ]
