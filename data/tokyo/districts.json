@@ -339,7 +339,7 @@
       "tagline": "웅장한 도쿄역 · 직장인들의 퇴근 후 술 문화",
       "summary": "깔끔한 마루노우치 도심과 나리타 익스프레스(N'EX) 환승 거점인 도쿄역, 그리고 일본 직장인들의 진짜 퇴근 후 술 문화를 느낄 수 있는 신바시가 공존하는 지역입니다.",
       "bestTime": "오후 ~ 밤",
-      "transitFromShinjuku": "신주쿠에서 전철 약 15~20분 (도쿄역 주오선 약 14분 / 신바시역 약 20분)",
+      "transitFromShinjuku": "신주쿠에서 전철 약 15~20분 (도쿄역 주오선 약 14분 · 링크 기준 / 신바시역 약 20분)",
       "places": [
         {
           "name": "신바시 가드밑 선술집 거리",
@@ -389,6 +389,12 @@
         "akihabara": "JR 야마노테선 · 도쿄역 기준 약 4분",
         "tsukiji": "지하철 또는 도보 · 출발역 확인",
         "odaiba": "유리카모메 직통 · 신바시역 출발 약 15분"
+      },
+      "neighborRoutes": {
+        "odaiba": {
+          "origin": "Shimbashi Station Tokyo Japan",
+          "destination": "Daiba Station Tokyo Japan"
+        }
       }
     },
     {
@@ -524,7 +530,10 @@
       "tagline": "레인보우 브리지 · 대형 건담 · 해안 야경",
       "summary": "도쿄만에 조성된 인공섬 복합 관광지입니다. 탁 트인 바다 전망과 대형 쇼핑몰, 실내 체험시설이 모여 있으나 도심에서 이동 시간이 걸리고 바닷바람이 강해 일정에 여유가 있을 때 방문하는 것이 좋습니다.",
       "bestTime": "오후 ~ 저녁",
-      "transitFromShinjuku": "신주쿠에서 전철 약 25~40분 (린카이선 직통 약 25분 / 유리카모메 환승 약 40분)",
+      "transitFromShinjuku": "신주쿠에서 전철 약 25~40분 (린카이선 도쿄텔레포트역 직통 약 25분 · 링크 기준 / 유리카모메 환승 약 40분)",
+      "baseRoute": {
+        "destination": "Tokyo Teleport Station Tokyo Japan"
+      },
       "places": [
         {
           "name": "다이버시티 도쿄 & 유니콘 건담",
@@ -564,8 +573,14 @@
       ],
       "neighborTransport": {
         "toyosu": "유리카모메",
-        "tokyo_shimbashi": "유리카모메 · 신바시역",
+        "tokyo_shimbashi": "유리카모메 직통 · 신바시역 방면 약 15분",
         "tsukiji": "신바시 또는 시오도메 경유"
+      },
+      "neighborRoutes": {
+        "tokyo_shimbashi": {
+          "origin": "Daiba Station Tokyo Japan",
+          "destination": "Shimbashi Station Tokyo Japan"
+        }
       }
     },
     {
@@ -682,7 +697,7 @@
       ],
       "neighborTransport": {
         "ueno": "긴자선",
-        "skytree": "도보 또는 도부선",
+        "skytree": "아사쿠사선 2정거장(오시아게역) / 도부선 1정거장 / 도보 약 15~20분",
         "akihabara": "츠쿠바 익스프레스 / 지하철 환승"
       }
     },
@@ -792,7 +807,7 @@
         519.6
       ],
       "neighborTransport": {
-        "asakusa": "도부선 1정거장 / 아사쿠사선 2정거장 / 도보 약 15~20분",
+        "asakusa": "아사쿠사선 2정거장(오시아게역 출발) / 도부선 1정거장(도쿄스카이트리역) / 도보 약 15~20분",
         "ueno": "아사쿠사 경유 · 지하철 환승"
       }
     },
@@ -862,7 +877,10 @@
       "tagline": "아침 해산물 미식 · 활기찬 장외시장",
       "summary": "도매시장이 도요스로 이전한 뒤에도 400여 개 식료품점과 식당이 남아 있는 도쿄 대표 먹거리 시장입니다. 신선한 카이센동, 초밥, 계란말이, 꼬치 구이 등 아침~점심 미식 투어에 최적화되어 있습니다.",
       "bestTime": "오전 ~ 점심",
-      "transitFromShinjuku": "신주쿠에서 전철 약 25분 (오에도선 츠키지시조역 직통 / 긴자 환승)",
+      "transitFromShinjuku": "신주쿠에서 전철 약 25분 (오에도선 츠키지시조역 직통 · 링크 기준 / 긴자 환승)",
+      "baseRoute": {
+        "destination": "Tsukijishijo Station Tokyo Japan"
+      },
       "coordinates": {
         "lat": 35.6655,
         "lon": 139.7707
@@ -1067,6 +1085,11 @@
         "odaiba": "유리카모메 직통 · 약 15분",
         "tsukiji": "츠키시마 경유 · 지하철 환승 또는 도에이 버스",
         "ginza": "유라쿠초선 직통 · 긴자잇초메역 약 6분"
+      },
+      "neighborRoutes": {
+        "ginza": {
+          "destination": "Ginza-itchome Station Tokyo Japan"
+        }
       }
     }
   ],
@@ -1098,6 +1121,14 @@
     {
       "label": "도쿄도 중앙도매시장(도요스시장) 견학 안내",
       "url": "https://www.shijou.metro.tokyo.lg.jp/ja/info/0/kenngaku/kenngaku1"
+    },
+    {
+      "label": "린카이선(도쿄텔레포트역) 노선 안내",
+      "url": "https://www.twr.co.jp/en/tabid/233/Default.aspx"
+    },
+    {
+      "label": "도쿄 메트로 긴자잇초메역 안내",
+      "url": "https://www.tokyometro.jp/lang_en/station/ginza-itchome/index.html"
     }
   ]
 }
