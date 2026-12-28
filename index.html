@@ -1,730 +1,1102 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tokyo Travel Atlas</title>
-    <!-- 구글 폰트 (한국어 & 일본어 지원) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --card-border: #30363d;
-            --text-main: #f0f6fc;
-            --text-muted: #8b949e;
-            --accent-color: #58a6ff;
-            --accent-hover: #1f6feb;
-            --tag-bg: #21262d;
-            --tag-text: #c9d1d9;
-            --food-tag-meal: #f0883e;
-            --food-tag-pub: #58a6ff;
-            --font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAVEL ATLAS | TOKYO 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            bgBase: '#0f1115',
+            bgCard: '#161922',
+            bgElevated: '#1d212d',
+            borderSubtle: '#262b3a',
+          }
         }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #0f1115;
+      color: #f1f5f9;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: var(--font-family);
-        }
+    /* Custom Scrollbar for Dark Mode */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1115;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3245;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3d465f;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 50px;
-        }
-
-        header {
-            background-color: #161b22;
-            border-bottom: 1px solid var(--card-border);
-            padding: 15px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        h1 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #ffdd40;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* 탭 버튼 스타일 */
-        .tabs {
-            display: flex;
-            background: #0d1117;
-            border-radius: 8px;
-            padding: 4px;
-            border: 1px solid var(--card-border);
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 10px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.2s;
-            text-align: center;
-        }
-
-        .tab-btn.active {
-            background: #21262d;
-            color: #ffdd40;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        /* 푸드 필터 */
-        .filters {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 15px;
-            overflow-x: auto;
-            padding-bottom: 5px;
-        }
-
-        .filter-btn {
-            padding: 8px 16px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            color: var(--text-muted);
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            white-space: nowrap;
-            transition: all 0.2s;
-        }
-
-        .filter-btn.active {
-            background-color: #ffdd40;
-            color: #0d1117;
-            border-color: #ffdd40;
-            font-weight: 600;
-        }
-
-        /* 먹거리 카드 그리드 */
-        .food-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-        }
-
-        .food-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .food-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        .food-img-container {
-            position: relative;
-            width: 100%;
-            height: 180px;
-            background: #21262d;
-            overflow: hidden;
-        }
-
-        .food-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .food-tag {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #fff;
-            background: rgba(0,0,0,0.6);
-        }
-
-        .food-tag.meal { background-color: var(--food-tag-meal); }
-        .food-tag.pub { background-color: var(--food-tag-pub); }
-
-        .food-info {
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            gap: 8px;
-        }
-
-        .food-name-kr {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .food-name-jp {
-            font-size: 0.9rem;
-            color: #ffdd40;
-            font-weight: 500;
-        }
-
-        .food-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            flex-grow: 1;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .food-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: auto;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 10px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            transition: all 0.2s;
-        }
-
-        .btn-maps {
-            background-color: #21262d;
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
-        }
-
-        .btn-maps:hover { background-color: #30363d; }
-
-        .btn-show {
-            background-color: #00c853;
-            color: #ffffff;
-        }
-
-        .btn-show:hover { background-color: #00a844; }
-
-        /* [일본인에게 보여주기] 모달 */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: rgba(10, 10, 10, 0.95);
-            z-index: 2000;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            width: 100%;
-            max-width: 600px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            text-align: center;
-        }
-
-        .modal-img {
-            width: 100%;
-            aspect-ratio: 4/3;
-            object-fit: cover;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 2px solid #30363d;
-        }
-
-        .modal-jp-name {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #ffdd40;
-            background: #161b22;
-            padding: 10px 24px;
-            border-radius: 12px;
-            border: 1px solid #30363d;
-            word-break: keep-all;
-        }
-
-        .modal-phrase {
-            font-size: 1.3rem;
-            font-weight: 500;
-            color: #ffffff;
-            background: #21262d;
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: 1px solid #444c56;
-        }
-
-        .modal-kr-sub {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        /* 지도 섹션 */
-        .map-section {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-        @media (min-width: 900px) {
-            .map-section {
-                grid-template-columns: 1.2fr 1fr;
-            }
-        }
-        .svg-container {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 380px;
-        }
-        svg { width: 100%; height: auto; max-height: 500px; }
-        .district { cursor: pointer; transition: fill 0.2s, stroke-width 0.2s; stroke: #0d1117; stroke-width: 2.5px; }
-        .district:hover { filter: brightness(1.2); }
-        .district.selected { stroke: #ffdd40; stroke-width: 4px; filter: brightness(1.25); }
-
-        /* 구역 상세 카드 */
-        .detail-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        .district-title { font-size: 1.4rem; font-weight: 700; color: #ffdd40; }
-        .vibe-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .vibe-tag { background: #21262d; border: 1px solid #30363d; color: #c9d1d9; font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; }
-        .spot-list { display: flex; flex-direction: column; gap: 8px; }
-        .spot-item { background: #21262d; border: 1px solid #30363d; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
-        .spot-name { font-weight: 600; font-size: 0.9rem; }
-        .spot-tag { font-size: 0.75rem; color: #ffdd40; padding: 2px 6px; border-radius: 4px; background: rgba(255,221,64,0.1); }
-        .spot-maps-link { font-size: 0.75rem; color: #58a6ff; text-decoration: none; font-weight: 500; }
-        .spot-maps-link:hover { text-decoration: underline; }
-    </style>
+    /* SVG Map Interactive Styles */
+    .district-shape {
+      transition: fill-opacity 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease;
+      cursor: pointer;
+    }
+    .district-shape:hover {
+      fill-opacity: 0.44;
+      filter: brightness(1.18);
+    }
+    .district-shape.active {
+      fill-opacity: 0.56;
+      stroke-width: 2.8px;
+      filter: drop-shadow(0 0 14px var(--glow-color));
+    }
+    .district-label {
+      pointer-events: none;
+      user-select: none;
+      transition: fill 0.2s ease, font-weight 0.2s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-bgBase text-slate-100 text-[15px] sm:text-base">
 
-<header>
-    <div class="header-top">
-        <h1>🗼 Tokyo Travel Atlas</h1>
-    </div>
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('map')">🗺️ 구역 지도</button>
-        <button class="tab-btn" onclick="switchTab('food')">🍱 도쿄 먹거리</button>
-    </div>
-</header>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-bgBase/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col gap-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <!-- Brand & Trip Info -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+              TRAVEL ATLAS <span class="text-slate-500 font-light">|</span> <span class="text-emerald-400">TOKYO</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-400">2027.01.29 ~ 01.31 · 2박 3일 · 2인 자유여행</p>
+          </div>
+        </div>
 
-<div class="container">
-    <!-- 탭 1: 구역 지도 -->
-    <div id="tab-map" class="tab-content active">
-        <div class="map-section">
-            <div class="svg-container">
-                <svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="600" height="500" fill="#161b22" rx="12" />
-                    <path class="district" id="ueno" d="M 370 120 L 420 110 L 440 140 L 420 180 L 370 170 Z" fill="#4a3728" onclick="selectDistrict('ueno')" />
-                    <text x="395" y="145" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">우에노</text>
-                    <path class="district" id="asakusa" d="M 425 115 L 475 110 L 490 155 L 445 165 Z" fill="#6b2d2d" onclick="selectDistrict('asakusa')" />
-                    <text x="455" y="140" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">아사쿠사</text>
-                    <path class="district" id="akihabara" d="M 370 175 L 415 185 L 425 220 L 380 220 Z" fill="#1b4d3e" onclick="selectDistrict('akihabara')" />
-                    <text x="395" y="205" font-size="11" fill="#fff" text-anchor="middle" pointer-events="none">아키바</text>
-                    <path class="district" id="shinjuku" d="M 180 200 L 250 190 L 260 250 L 195 255 Z" fill="#5c3882" onclick="selectDistrict('shinjuku')" />
-                    <text x="220" y="228" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">신주쿠</text>
-                    <path class="district" id="harajuku" d="M 195 260 L 255 255 L 260 300 L 205 310 Z" fill="#2d5272" onclick="selectDistrict('harajuku')" />
-                    <text x="230" y="285" font-size="11" fill="#fff" text-anchor="middle" pointer-events="none">하라주쿠</text>
-                    <path class="district" id="shibuya" d="M 195 315 L 255 305 L 250 365 L 190 360 Z" fill="#805b22" onclick="selectDistrict('shibuya')" />
-                    <text x="225" y="340" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">시부야</text>
-                    <path class="district" id="ebisu" d="M 235 365 L 285 365 L 280 410 L 230 405 Z" fill="#3c4c24" onclick="selectDistrict('ebisu')" />
-                    <text x="255" y="390" font-size="11" fill="#fff" text-anchor="middle" pointer-events="none">에비스</text>
-                    <path class="district" id="roppongi" d="M 275 295 L 340 280 L 350 340 L 290 350 Z" fill="#693b61" onclick="selectDistrict('roppongi')" />
-                    <text x="315" y="320" font-size="11" fill="#fff" text-anchor="middle" pointer-events="none">롯폰기</text>
-                    <path class="district" id="shinbashi" d="M 355 255 L 405 260 L 410 305 L 360 305 Z" fill="#2d6a4f" onclick="selectDistrict('shinbashi')" />
-                    <text x="382" y="285" font-size="11" fill="#fff" text-anchor="middle" pointer-events="none">신바시</text>
-                    <path class="district" id="ginza" d="M 360 215 L 430 205 L 440 250 L 375 255 Z" fill="#7a2a51" onclick="selectDistrict('ginza')" />
-                    <text x="400" y="235" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">긴자</text>
-                    <path class="district" id="odaiba" d="M 370 370 L 460 370 L 440 450 L 350 440 Z" fill="#1b5a6c" onclick="selectDistrict('odaiba')" />
-                    <text x="410" y="415" font-size="12" fill="#fff" text-anchor="middle" pointer-events="none">오다이바</text>
-                </svg>
+        <!-- Global Search Bar (for Map View) -->
+        <div id="searchBarWrap" class="relative w-full sm:w-80 lg:w-96">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="구역 또는 장소 검색 (예: 골든가이, 긴자, 맥주)"
+            class="w-full pl-11 pr-9 py-2.5 rounded-xl bg-bgCard border border-borderSubtle text-sm sm:text-base text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400/60 focus:ring-1 focus:ring-emerald-400/30 transition"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="검색어 지우기">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button
+            id="tabMapBtn"
+            onclick="switchMainTab('map')"
+            class="px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition"
+          >
+            <span>🗺️</span> 구역 지도
+          </button>
+          <button
+            id="tabFoodBtn"
+            onclick="switchMainTab('food')"
+            class="px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition"
+          >
+            <span>🍜</span> 도쿄 먹거리
+          </button>
+        </div>
+
+        <!-- City Switcher Chips -->
+        <div class="hidden md:flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">🇯🇵 도쿄</span>
+          <button onclick="showToast('오사카 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇯🇵 오사카</button>
+          <button onclick="showToast('대만 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇹🇼 대만</button>
+          <button onclick="showToast('상하이 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇨🇳 상하이</button>
+          <button onclick="showToast('충칭 아틀라스는 추후 추가 예정입니다.')" class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle text-slate-400 hover:text-slate-200 text-xs font-medium transition">🇨🇳 충칭</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================== -->
+    <!-- VIEW 1: [구역 지도] TAB                 -->
+    <!-- ===================================== -->
+    <div id="mapView" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Interactive Tokyo SVG Map -->
+      <section class="lg:col-span-7 flex flex-col gap-4">
+        <div class="bg-bgCard border border-borderSubtle rounded-2xl overflow-hidden shadow-xl">
+          <!-- Map Top Bar -->
+          <div class="px-5 py-3.5 border-b border-borderSubtle flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <h2 class="text-base font-bold text-slate-100">도쿄 권역 지도</h2>
+              <span class="text-sm text-slate-400 hidden sm:inline">· 구역을 눌러 상세 정보 확인</span>
             </div>
-
-            <div class="detail-card" id="detail-card">
-                <div class="district-title" id="d-name">구역을 선택해 주세요</div>
-                <div class="vibe-tags" id="d-tags"></div>
-                <div style="font-size: 0.9rem; color: #ffdd40;" id="d-time"></div>
-                <p id="d-desc" style="color: var(--text-muted); font-size: 0.9rem;"></p>
-                <div style="border-top: 1px solid var(--card-border); padding-top: 15px;">
-                    <h3 style="font-size: 0.95rem; margin-bottom: 10px;">📌 추천 스팟</h3>
-                    <div class="spot-list" id="d-spots"></div>
-                </div>
+            <div class="flex items-center gap-3.5 text-xs text-slate-300">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400/60 border border-emerald-400"></span>서부(거점)</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/60 border border-amber-400"></span>중부</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400/60 border border-rose-400"></span>남부</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400/60 border border-cyan-400"></span>동부</span>
             </div>
+          </div>
+
+          <!-- SVG Map Container -->
+          <div class="relative bg-[#0c0e13] p-3 sm:p-5">
+            <svg id="tokyoMap" viewBox="0 0 800 540" class="w-full h-auto block" role="img" aria-label="도쿄 인터랙티브 구역 지도">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1a2030" stroke-width="0.7" />
+                </pattern>
+              </defs>
+              <rect width="800" height="540" fill="url(#mapGrid)" rx="12" />
+              <path d="M 480 430 Q 590 390 790 350 L 790 530 L 380 530 Q 430 470 480 430 Z" fill="#0d1726" opacity="0.75" />
+              <text x="660" y="482" fill="#3a5a85" font-size="14" font-weight="700" letter-spacing="2">TOKYO BAY</text>
+              <path
+                d="M 190 190 C 190 120, 440 100, 505 145 C 550 175, 540 285, 480 325 C 400 375, 250 385, 210 325 C 180 280, 190 240, 190 190 Z"
+                fill="none"
+                stroke="#334155"
+                stroke-width="2.2"
+                stroke-dasharray="6 6"
+                opacity="0.55"
+              />
+              <text x="330" y="110" fill="#64748b" font-size="11.5" font-weight="600" letter-spacing="1">JR 야마노테선 개념도</text>
+              <g id="mapRegions"></g>
+            </svg>
+          </div>
+
+          <!-- Quick District Selector Chips -->
+          <div id="districtChips" class="px-5 py-3.5 border-t border-borderSubtle flex items-center gap-2 overflow-x-auto no-scrollbar bg-bgCard/80">
+            <!-- Chips injected by JS -->
+          </div>
         </div>
+      </section>
+
+      <!-- Right Column: Detail Panel / Search Results -->
+      <section class="lg:col-span-5 flex flex-col gap-4">
+        <div id="detailPanel" class="bg-bgCard border border-borderSubtle rounded-2xl p-6 shadow-xl min-h-[560px] flex flex-col">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
     </div>
 
-    <!-- 탭 2: 도쿄 먹거리 -->
-    <div id="tab-food" class="tab-content">
-        <div class="filters">
-            <button class="filter-btn active" onclick="filterFood('all', this)">전체</button>
-            <button class="filter-btn" onclick="filterFood('meal', this)">든든한 식사 🍚</button>
-            <button class="filter-btn" onclick="filterFood('pub', this)">술안주·밤문화 🍢</button>
+    <!-- ===================================== -->
+    <!-- VIEW 2: [도쿄 먹거리] TAB               -->
+    <!-- ===================================== -->
+    <div id="foodView" class="hidden flex-col gap-6">
+      <!-- Food Header & Category Filter -->
+      <div class="bg-bgCard border border-borderSubtle rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">도쿄 대표 먹거리 도감</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-1">
+            메뉴만 알고 가도 현지에서 바로 고를 수 있습니다. <span class="text-emerald-400 font-medium">[일본인에게 보여주기]</span>를 누르면 전체 화면으로 크게 띄워줍니다.
+          </p>
         </div>
-
-        <div class="food-grid" id="food-grid">
-            <p style="color:#8b949e; padding:20px;">음식 데이터를 불러오는 중...</p>
+        <div id="foodFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          <!-- Filter pills injected by JS -->
         </div>
-    </div>
-</div>
+      </div>
 
-<!-- 풀스크린 보여주기 모달 -->
-<div class="modal" id="food-modal" onclick="closeModal()">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <img class="modal-img" id="modal-img" src="" alt="음식 사진">
-        <div class="modal-jp-name" id="modal-jp"></div>
-        <div class="modal-phrase" id="modal-phrase">これ、注文したいです。</div>
-        <div class="modal-kr-sub" id="modal-kr">이것 주문하고 싶습니다.</div>
+      <!-- Food Cards Grid -->
+      <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Food cards injected by JS -->
+      </div>
     </div>
-</div>
 
-<script>
-    // 구역 데이터
-    const DISTRICTS = {
-        shinjuku: {
-            name: "신주쿠 (新宿)",
-            time: "기준점 (숙소/중심)",
-            tags: ["교통 중심", "도쿄 최대 번화가", "이자카야 골목", "야경", "쇼핑"],
-            desc: "도쿄 여행의 거점이자 밤낮없이 가장 북적이는 메인 지역입니다. 백화점 쇼핑부터 오모이데요코초의 노포 감성, 가부키초의 화려한 야경까지 다 있습니다.",
-            spots: [
-                { name: "도쿄 도청 전망대", tag: "야경/무료", query: "도쿄 도청 전망대" },
-                { name: "오모이데요코초", tag: "꼬치골목/술집", query: "오모이데요코초" },
-                { name: "신주쿠 교엔", tag: "공원", query: "신주쿠 교엔" },
-                { name: "가부키초 고질라 타워", tag: "랜드마크", query: "가부키초 토호 시네마 고질라" }
-            ]
+  </main>
+
+  <!-- ===================================== -->
+  <!-- FULLSCREEN MODAL: [일본인에게 보여주기] -->
+  <!-- ===================================== -->
+  <div id="showModal" class="hidden fixed inset-0 z-50 bg-[#090b0f]/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+    <button
+      onclick="closeShowModal()"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-sm sm:text-base font-bold flex items-center gap-2 shadow-xl transition"
+      aria-label="닫기"
+    >
+      <span>닫기</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="w-full max-w-2xl bg-bgCard border border-slate-700 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Big Food Image -->
+      <div class="w-full aspect-[16/10] bg-slate-900 relative overflow-hidden">
+        <img id="modalFoodImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <!-- Big Japanese Text Area -->
+      <div class="p-6 sm:p-8 text-center flex flex-col items-center gap-3">
+        <span id="modalFoodKo" class="text-base sm:text-lg font-semibold text-emerald-400"></span>
+        <h3 id="modalFoodJa" class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight break-keep"></h3>
+
+        <div class="w-full h-px bg-slate-700/80 my-2"></div>
+
+        <p class="text-2xl sm:text-3xl font-bold text-amber-300 leading-snug break-keep">
+          これ、近くで美味しいお店ありますか？
+        </p>
+        <p class="text-sm sm:text-base text-slate-400 mt-1">
+          (이거, 근처에 맛있는 가게 있나요?)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    /**
+     * ============================================================
+     *  ATLAS_DATA (도쿄 구역 및 장소 데이터)
+     *  - 나중에 다른 AI나 에디터로 수정/추가할 때 이 객체만 편집하면 됩니다.
+     * ============================================================
+     */
+    const ATLAS_DATA = {
+      city: "도쿄 (Tokyo)",
+      tripDates: "2027.01.29 ~ 01.31",
+      categories: ["전체", "쇼핑", "맛집", "술집", "밤문화", "관광", "체험"],
+      districts: [
+        {
+          id: "shinjuku",
+          nameKo: "신주쿠",
+          nameJa: "新宿",
+          zone: "서부 · 숙소 거점",
+          color: "#0cff6b",
+          tagline: "쇼핑 · 맛집 · 네온사인 밤문화의 중심",
+          summary: "도쿄 최대 종합 번화가이자 이번 여행의 숙소 거점 후보. 낮에는 백화점과 쇼핑몰, 밤에는 가부키초·골든가이·오모이데요코초까지 도보로 자유롭게 즐길 수 있어 2박 3일 효율이 가장 높습니다.",
+          bestTime: "낮 ~ 새벽",
+          transitFromShinjuku: "거점 지역 (0분)",
+          svgPath: "M 75 155 L 220 135 L 255 215 L 210 260 L 90 250 Z",
+          labelPos: { x: 162, y: 202 },
+          isBase: true,
+          places: [
+            { name: "가부키초 & 고질라 로드", category: "밤문화", desc: "화려한 네온사인과 24시간 활기가 넘치는 도쿄 대표 유흥가. 밤 산책 및 구경 코스로 제격.", mapQuery: "Kabukicho Shinjuku Tokyo" },
+            { name: "신주쿠 골든가이", category: "술집", desc: "좁은 골목에 수백 개의 개성 있는 소규모 바가 밀집한 곳. 하이볼·위스키 한잔하며 현지 분위기 체험.", mapQuery: "Shinjuku Golden Gai Tokyo" },
+            { name: "오모이데요코초", category: "맛집", desc: "야키토리와 생맥주 냄새가 가득한 레트로 선술집 골목. 저녁 1차 코스로 분위기 최고.", mapQuery: "Omoide Yokocho Shinjuku" },
+            { name: "이세탄 백화점 신주쿠점", category: "쇼핑", desc: "도쿄에서 가장 트렌디한 백화점. 패션·향수·뷰티 쇼핑과 지하 디저트 식품관 구경 추천.", mapQuery: "Isetan Shinjuku" },
+            { name: "돈키호테 신주쿠 가부키초점", category: "쇼핑", desc: "늦은 밤까지 열려 있어 낮에 쇼핑할 시간 아끼고 밤에 기념품·간식 털기 좋은 곳.", mapQuery: "Don Quijote Shinjuku Kabukicho" }
+          ]
         },
-        shibuya: {
-            name: "시부야 (渋谷)",
-            time: "신주쿠에서 전철 5분",
-            tags: ["스크램블 교차로", "트렌드", "쇼핑", "시부야 스카이"],
-            desc: "젊은 활기가 가득한 도쿄의 상징적인 번화가입니다. 유명한 스크램블 교차로와 전망대 시부야 스카이, 미야시타 파크 등이 몰려 있습니다.",
-            spots: [
-                { name: "시부야 스카이", tag: "전망대/예약필수", query: "시부야 스카이" },
-                { name: "시부야 스크램블 교차로", tag: "랜드마크", query: "시부야 스크램블 교차로" },
-                { name: "미야시타 파크", tag: "복합문화/술집", query: "미야시타 파크" },
-                { name: "시부야 요코초", tag: "실내 포차거리", query: "시부야 요코초" }
-            ]
+        {
+          id: "shibuya",
+          nameKo: "시부야",
+          nameJa: "渋谷",
+          zone: "서부",
+          color: "#38bdf8",
+          tagline: "트렌디한 스트리트 패션 · 야경 · 클럽",
+          summary: "젊은 에너지가 넘치는 도쿄의 아이콘. 스크램블 교차로와 대형 쇼핑몰, 루프탑 전망대, 세련된 칵테일 바까지 커플이 낮부터 밤까지 즐기기 완벽한 지역입니다.",
+          bestTime: "오후 ~ 밤",
+          transitFromShinjuku: "신주쿠에서 전철 약 7분",
+          svgPath: "M 95 295 L 220 305 L 245 385 L 155 410 L 80 365 Z",
+          labelPos: { x: 162, y: 350 },
+          places: [
+            { name: "시부야 스크램블 교차로", category: "관광", desc: "세계에서 가장 유명한 교차로. 스타벅스나 인근 루프탑에서 내려다보는 야경이 압권.", mapQuery: "Shibuya Scramble Crossing" },
+            { name: "시부야 스카이", category: "체험", desc: "도쿄 시내를 360도로 내려다보는 야외 전망대. 일몰~야경 시간대 사전 예약 추천.", mapQuery: "Shibuya Sky Tokyo" },
+            { name: "미야시타 파크", category: "쇼핑", desc: "루프탑 공원과 스트리트 브랜드 매장, 1층 시부야 요코초(술집 거리)가 결합된 핫플레이스.", mapQuery: "Miyashita Park Shibuya" },
+            { name: "시부야 파르코 (PARCO)", category: "쇼핑", desc: "패션 편집숍부터 닌텐도 도쿄·포켓몬 센터까지 구경할 거리가 풍부한 복합몰.", mapQuery: "Shibuya PARCO" },
+            { name: "시부야 논베이요코초", category: "술집", desc: "스크램블 교차로 바로 옆에 숨겨진 아담하고 감성적인 술집 골목.", mapQuery: "Nonbei Yokocho Shibuya" }
+          ]
         },
-        harajuku: {
-            name: "하라주쿠·오모테산도 (原宿・表参道)",
-            time: "신주쿠에서 전철 4분",
-            tags: ["스트릿 패션", "명품 거리", "카페", "메이지 신궁"],
-            desc: "개성 넘치는 다케시타 거리부터 고급스러운 오모테산도 명품 가로수길, 캣스트리트의 힙한 매장까지 이어지는 도쿄 패션의 성지입니다.",
-            spots: [
-                { name: "메이지 신궁", tag: "산책/신사", query: "메이지 신궁" },
-                { name: "오모테산도 힐즈", tag: "쇼핑/건축", query: "오모테산도 힐즈" },
-                { name: "캣 스트리트", tag: "스트릿 패션/카페", query: "하라주쿠 캣 스트리트" }
-            ]
+        {
+          id: "harajuku",
+          nameKo: "하라주쿠·오모테산도",
+          nameJa: "原宿・表参道",
+          zone: "서부",
+          color: "#a78bfa",
+          tagline: "패션 편집숍 · 감성 카페 · 세련된 거리",
+          summary: "개성 있는 스트리트 패션의 하라주쿠와 명품·건축미가 돋보이는 오모테산도가 붙어 있는 지역. 한국의 성수+청담동 느낌으로 여자친구 쇼핑 만족도가 매우 높습니다.",
+          bestTime: "낮 ~ 저녁",
+          transitFromShinjuku: "신주쿠에서 전철 약 5분",
+          svgPath: "M 225 225 L 335 220 L 345 295 L 225 298 Z",
+          labelPos: { x: 284, y: 262 },
+          places: [
+            { name: "캣스트리트 (Cat Street)", category: "쇼핑", desc: "하라주쿠와 시부야를 잇는 보행자 전용 쇼핑 거리. 빈티지·스트리트 브랜드와 예쁜 카페가 가득.", mapQuery: "Cat Street Harajuku Tokyo" },
+            { name: "오모테산도 힐스", category: "쇼핑", desc: "안도 다다오가 설계한 세련된 쇼핑몰. 인근 골목의 감성적인 플래그십 스토어도 추천.", mapQuery: "Omotesando Hills Tokyo" },
+            { name: "다케시타 거리", category: "관광", desc: "화려하고 개성 있는 하라주쿠 서브컬처 거리. 크레페나 디저트 가볍게 즐기기 좋은 곳.", mapQuery: "Takeshita Street Harajuku" },
+            { name: "오모테산도 베이커리 & 카페 거리", category: "맛집", desc: "아침 겸 점심으로 들르기 좋은 스페셜티 커피와 디저트 맛집 밀집 구역.", mapQuery: "Omotesando Coffee Shops Tokyo" }
+          ]
         },
-        ginza: {
-            name: "긴자 (銀座)",
-            time: "신주쿠에서 전철 16분",
-            tags: ["명품 쇼핑", "고급 맛집", "보행자 천국", "백화점"],
-            desc: "전통 있는 고급 번화가로, 세계적인 명품 플래그십 스토어와 긴자식스, 미츠코시 백화점 등이 모여 있으며 차분하고 품격 있는 분위기입니다.",
-            spots: [
-                { name: "긴자 식스 (GINZA SIX)", tag: "쇼핑/전망정원", query: "GINZA SIX" },
-                { name: "유니클로 긴자점", tag: "12층 플래그십", query: "유니클로 긴자점" },
-                { name: "이토야", tag: "대형 문구/잡화", query: "긴자 이토야 문구점" }
-            ]
+        {
+          id: "ginza",
+          nameKo: "긴자",
+          nameJa: "銀座",
+          zone: "중부",
+          color: "#fbbf24",
+          tagline: "깔끔한 고급 쇼핑 · 미식 · 정통 위스키 바",
+          summary: "거리가 정돈되고 쾌적해 여자친구가 가장 좋아할 만한 고급 상권. 명품을 사지 않아도 대형 유니클로, 긴자 식스, 수준 높은 정통 위스키 바를 즐기기 좋습니다.",
+          bestTime: "낮 ~ 저녁",
+          transitFromShinjuku: "신주쿠에서 전철 약 20분",
+          svgPath: "M 420 240 L 535 235 L 545 315 L 425 320 Z",
+          labelPos: { x: 482, y: 280 },
+          places: [
+            { name: "긴자 식스 (GINZA SIX)", category: "쇼핑", desc: "럭셔리 브랜드와 감각적인 라이프스타일 숍, 쾌적한 옥상 정원을 갖춘 복합 쇼핑몰.", mapQuery: "GINZA SIX Tokyo" },
+            { name: "유니클로 긴자 플래그십", category: "쇼핑", desc: "12층 규모의 초대형 매장. 도쿄 한정 아이템과 깔끔한 쇼핑 동선이 장점.", mapQuery: "UNIQLO Ginza Flagship Store" },
+            { name: "미츠코시 백화점 긴자점", category: "맛집", desc: "지하 식품관(데파치카)이 특히 유명해 고급 디저트나 기념품 구경하기 최고.", mapQuery: "Ginza Mitsukoshi" },
+            { name: "긴자 정통 위스키 바", category: "술집", desc: "맥주 대신 위스키·칵테일을 즐기기 좋은 차분하고 클래식한 바들이 밀집한 골목.", mapQuery: "Ginza Classic Cocktail Bar Tokyo" }
+          ]
         },
-        roppongi: {
-            name: "롯폰기 (六本木)",
-            time: "신주쿠에서 전철 9분",
-            tags: ["도쿄타워 뷰", "미술관", "클럽/바", "야경"],
-            desc: "고급 주상복합 단지와 미술관, 도쿄타워를 가장 아름답게 볼 수 있는 전망 명소가 가득하며 세련된 바와 밤문화가 발달한 지역입니다.",
-            spots: [
-                { name: "롯폰기 힐즈 (모리 타워)", tag: "도쿄타워 전망", query: "롯폰기 힐즈 모리 타워" },
-                { name: "모리 미술관", tag: "현대미술", query: "모리 미술관" },
-                { name: "도쿄 미드타운", tag: "쇼핑/공원", query: "도쿄 미드타운 롯폰기" }
-            ]
+        {
+          id: "tokyo_shimbashi",
+          nameKo: "신바시",
+          nameJa: "新橋",
+          zone: "중부",
+          color: "#f59e0b",
+          tagline: "직장인들의 퇴근 후 술 문화 · 도쿄역 인근",
+          summary: "깔끔한 마루노우치 도심·도쿄역과 인접해 있으며, 일본 직장인들의 진짜 퇴근 후 술 문화를 느낄 수 있는 신바시 가드밑 선술집 거리가 매력적입니다.",
+          bestTime: "저녁 ~ 밤",
+          transitFromShinjuku: "신주쿠에서 전철 약 15분",
+          svgPath: "M 355 180 L 475 180 L 475 235 L 355 235 Z",
+          labelPos: { x: 415, y: 210 },
+          places: [
+            { name: "신바시 가드밑 선술집 거리", category: "술집", desc: "전철 고가 아래로 야키토리·이자카야가 길게 이어진 현지 감성 폭발 구역.", mapQuery: "Shimbashi Yokocho Tokyo" },
+            { name: "도쿄역 마루노우치 & 라멘 스트리트", category: "맛집", desc: "고풍스러운 붉은 벽돌 역사와 함께 일본 대표 라멘 맛집을 한곳에서 맛볼 수 있음.", mapQuery: "Tokyo Ramen Street Tokyo Station" },
+            { name: "마루노우치 나카도리 거리", category: "관광", desc: "겨울철(1월) 일루미네이션이 아름다워 밤에 커플 산책하기 좋은 세련된 거리.", mapQuery: "Marunouchi Nakadori Tokyo" }
+          ]
         },
-        ueno: {
-            name: "우에노 (上野)",
-            time: "신주쿠에서 전철 25분",
-            tags: ["우에노 공원", "시장 골목", "가성비 술집", "문화/미술"],
-            desc: "넓은 우에노 공원과 동물원, 재래시장 감성이 살아있는 아메요코 시장이 있어 낮에는 산책과 쇼핑, 저녁에는 가성비 좋은 야외 술자리를 즐기기 좋습니다.",
-            spots: [
-                { name: "아메요코 시장", tag: "재래시장/술집", query: "우에노 아메요코 시장" },
-                { name: "우에노 온시 공원", tag: "공원/미술관", query: "우에노 공원" },
-                { name: "도쿄 국립박물관", tag: "박물관", query: "도쿄 국립박물관" }
-            ]
+        {
+          id: "roppongi",
+          nameKo: "롯폰기",
+          nameJa: "六本木",
+          zone: "남부",
+          color: "#fb7185",
+          tagline: "도쿄타워 야경 · 럭셔리 바 · 글로벌 밤문화",
+          summary: "신주쿠와는 다른 세련되고 국제적인 밤문화를 가진 지역. 도쿄타워가 보이는 전망대와 분위기 좋은 라운지 바, 클럽이 많아 커플의 밤 데이트 코스로 강력 추천합니다.",
+          bestTime: "저녁 ~ 새벽",
+          transitFromShinjuku: "신주쿠에서 전철 약 15분",
+          svgPath: "M 260 305 L 410 305 L 410 380 L 265 385 Z",
+          labelPos: { x: 335, y: 348 },
+          places: [
+            { name: "롯폰기 힐스 & 모리 전망대", category: "관광", desc: "도쿄타워를 가장 정면에서 화려하게 감상할 수 있는 도쿄 최고의 야경 포인트.", mapQuery: "Tokyo City View Roppongi Hills" },
+            { name: "도쿄 미드타운", category: "쇼핑", desc: "세련된 디자인 숍과 레스토랑, 쾌적한 산책 공간이 어우러진 복합 문화 시설.", mapQuery: "Tokyo Midtown Roppongi" },
+            { name: "롯폰기 라운지 & 칵테일 바", category: "밤문화", desc: "야경을 배경으로 위스키나 칵테일 한잔하기 좋은 고급스러운 밤문화 구역.", mapQuery: "Roppongi Cocktail Bar Tokyo" }
+          ]
         },
-        asakusa: {
-            name: "아사쿠사 (浅草)",
-            time: "신주쿠에서 전철 26분",
-            tags: ["에도 감성", "센소지", "전통 상점가", "도쿄 스카이트리"],
-            desc: "도쿄에서 가장 오래된 절 센소지와 나카미세도리 전통 상점이 있어 옛 에도 시대의 전통적인 일본 분위기를 가장 진하게 느낄 수 있는 곳입니다.",
-            spots: [
-                { name: "센소지 (카미나리몬)", tag: "사찰/전통", query: "아사쿠사 센소지" },
-                { name: "나카미세도리", tag: "전통 길거리 간식", query: "아사쿠사 나카미세도리" },
-                { name: "도쿄 스카이트리", tag: "세계 최고 타워", query: "도쿄 스카이트리" }
-            ]
+        {
+          id: "ebisu",
+          nameKo: "에비스",
+          nameJa: "恵比寿",
+          zone: "남부",
+          color: "#f472b6",
+          tagline: "에비스 맥주 문화 · 세련된 이자카야",
+          summary: "복잡한 번화가보다 한적하고 어른스러운 데이트를 원할 때 좋은 동네. 맥주를 좋아하는 여자친구와 에비스 맥주 기념관, 세련된 요코초를 즐기기에 안성맞춤입니다.",
+          bestTime: "저녁 ~ 밤",
+          transitFromShinjuku: "신주쿠에서 전철 약 10분",
+          svgPath: "M 225 390 L 345 390 L 335 455 L 220 445 Z",
+          labelPos: { x: 282, y: 422 },
+          places: [
+            { name: "에비스 맥주 기념관 (Yebisu Brewery)", category: "체험", desc: "에비스 맥주의 역사를 보고 신선한 한정 생맥주를 시음할 수 있는 필수 코스.", mapQuery: "Yebisu Brewery Tokyo" },
+            { name: "에비스 요코초", category: "술집", desc: "고기와 해산물, 술을 한곳에서 활기차게 즐길 수 있는 세련된 실내 포장마차 거리.", mapQuery: "Ebisu Yokocho Tokyo" },
+            { name: "에비스 가든 플레이스", category: "관광", desc: "유럽풍 광장과 겨울철 바카라 샹들리에 조명이 멋진 무료 야경 명소.", mapQuery: "Yebisu Garden Place Tokyo" }
+          ]
         },
-        akihabara: {
-            name: "아키하바라 (秋葉原)",
-            time: "신주쿠에서 전철 18분",
-            tags: ["오타쿠 성지", "전자상가", "피규어", "메이드 카페"],
-            desc: "세계적인 전자상가이자 애니메이션, 게임, 피규어 등 서브컬처의 메카입니다. 대형 면세점과 굿즈 샵이 가득합니다.",
-            spots: [
-                { name: "라디오회관", tag: "피규어/종합굿즈", query: "아키하바라 라디오회관" },
-                { name: "요도바시 카메라 멀티미디어 Akiba", tag: "대형 전자기기", query: "요도바시 카메라 아키하바라" },
-                { name: "만다라케 콤플렉스", tag: "중고 피규어/서브컬처", query: "아키하바라 만다라케" }
-            ]
+        {
+          id: "odaiba",
+          nameKo: "오다이바",
+          nameJa: "お台場",
+          zone: "남부 · 해안",
+          color: "#f97316",
+          tagline: "레인보우 브리지 · 대형 건담 · 해안 야경",
+          summary: "도쿄만에 조성된 인공섬 복합 관광지. 탁 트인 바다 전망과 쇼핑몰, 실내 체험시설이 좋지만 1월에는 바닷바람이 차가워 2박 3일 일정에서는 여유가 있을 때 방문 추천합니다.",
+          bestTime: "오후 ~ 저녁",
+          transitFromShinjuku: "신주쿠에서 전철 약 25분",
+          svgPath: "M 415 390 L 560 365 L 575 435 L 430 465 Z",
+          labelPos: { x: 495, y: 416 },
+          places: [
+            { name: "다이버시티 도쿄 & 유니콘 건담", category: "체험", desc: "실물 크기 유니콘 건담과 다양한 브랜드 숍이 모여 있는 대형 쇼핑몰.", mapQuery: "DiverCity Tokyo Plaza Odaiba" },
+            { name: "레인보우 브리지 해변 공원", category: "관광", desc: "도쿄만 너머로 도심의 불빛이 펼쳐지는 로맨틱한 야경 스폿.", mapQuery: "Odaiba Seaside Park" }
+          ]
         },
-        odaiba: {
-            name: "오다이바 (お台場)",
-            time: "신주쿠에서 전철 35분",
-            tags: ["인공섬", "레인보우 브릿지", "자유의 여신상", "바다 야경"],
-            desc: "도쿄만에 위치한 해안 복합 엔터테인먼트 지구입니다. 레인보우 브릿지와 자유의 여신상 복제품, 건담 동상, 쇼핑몰 등이 펼쳐져 탁 트인 야경이 장관입니다.",
-            spots: [
-                { name: "오다이바 해변공원 (자유의 여신상)", tag: "야경/포토존", query: "오다이바 자유의 여신상" },
-                { name: "다이버시티 도쿄 (실물크기 건담)", tag: "쇼핑/건담", query: "다이버시티 도쿄 건담" },
-                { name: "레인보우 브릿지 전망", tag: "야경", query: "오다이바 레인보우 브릿지" }
-            ]
+        {
+          id: "ueno",
+          nameKo: "우에노",
+          nameJa: "上野",
+          zone: "동부",
+          color: "#22d3ee",
+          tagline: "활기찬 아메요코 시장 · 낮술 · 나리타 접근성",
+          summary: "스카이라이너를 타면 나리타공항에서 약 41분 만에 도착하는 동부의 관문. 서민적이고 정겨운 시장 먹거리와 낮부터 맥주 마시는 노천 이자카야가 매력적입니다.",
+          bestTime: "낮 ~ 저녁",
+          transitFromShinjuku: "신주쿠에서 전철 약 25분",
+          svgPath: "M 400 75 L 535 70 L 545 140 L 415 145 Z",
+          labelPos: { x: 472, y: 108 },
+          places: [
+            { name: "아메요코 시장", category: "맛집", desc: "해산물 덮밥, 타코야키, 길거리 음식과 야외 노천 술집이 빽빽한 도쿄 대표 시장.", mapQuery: "Ameyoko Market Ueno" },
+            { name: "우에노 이자카야 골목", category: "술집", desc: "저렴하고 활기찬 분위기에서 가볍게 한잔하기 좋은 현지인 성지.", mapQuery: "Ueno Izakaya Street" }
+          ]
         },
-        ebisu: {
-            name: "에비스 (恵比寿)",
-            time: "신주쿠에서 전철 8분",
-            tags: ["에비스 맥주", "조용하고 세련됨", "직장인 맛집", "가든플레이스"],
-            desc: "시부야 바로 옆에 위치하여 번잡하지 않고 세련된 어른들의 동네입니다. 에비스 가든플레이스와 맛있는 야키토리, 비스트로, 이자카야가 즐비합니다.",
-            spots: [
-                { name: "에비스 가든 플레이스", tag: "야경/복합단지", query: "에비스 가든 플레이스" },
-                { name: "에비스 요코초", tag: "실내 포차골목", query: "에비스 요코초" },
-                { name: "에비스 맥주 박물관 (기념관)", tag: "맥주/투어", query: "에비스 맥주 기념관" }
-            ]
+        {
+          id: "asakusa",
+          nameKo: "아사쿠사",
+          nameJa: "浅草",
+          zone: "동부",
+          color: "#2dd4bf",
+          tagline: "전통 사찰 센소지 · 레트로 홋피 거리",
+          summary: "현대적인 도쿄 속에서 가장 일본다운 전통 분위기를 느낄 수 있는 곳. 센소지 구경 후 바로 옆 홋피 거리에서 낮술 한잔하는 동선이 특히 좋습니다.",
+          bestTime: "오전 ~ 오후",
+          transitFromShinjuku: "신주쿠에서 전철 약 35분",
+          svgPath: "M 545 65 L 680 75 L 690 165 L 555 155 Z",
+          labelPos: { x: 616, y: 118 },
+          places: [
+            { name: "센소지 & 가미나리몬", category: "관광", desc: "커다란 붉은 등롱이 상징적인 도쿄에서 가장 오래된 사찰. 사진 남기기 필수.", mapQuery: "Senso-ji Temple Asakusa" },
+            { name: "아사쿠사 홋피 거리", category: "술집", desc: "쇠고기 조림(니코미)을 안주 삼아 야외 테이블에서 홋피·맥주를 즐기는 전통 술집 골목.", mapQuery: "Hoppy Street Asakusa" },
+            { name: "도쿄 스카이트리 (인근)", category: "관광", desc: "아사쿠사에서 도보/전철로 가까운 초대형 전파탑 전망대 및 쇼핑몰.", mapQuery: "Tokyo Skytree" }
+          ]
         },
-        shinbashi: {
-            name: "신바시 (新橋)",
-            time: "신주쿠에서 전철 13분",
-            tags: ["직장인 성지", "가성비 이자카야", "선술집 골목", "노포"],
-            desc: "도쿄 샐러리맨들의 애환과 활기가 깃든 선술집(이자카야, 야키토리, 타치노미) 천국입니다. 저녁 시간 일본 특유의 로컬 직장인 퇴근길 감성을 느끼기 좋습니다.",
-            spots: [
-                { name: "신바시 역 가드 아래 (가드 가이)", tag: "노포/철길밑 술집", query: "신바시 역 가드 아래 술집" },
-                { name: "SL 광장", tag: "만남의 장소/증기기관차", query: "신바시역 SL 광장" }
-            ]
+        {
+          id: "akihabara",
+          nameKo: "아키하바라",
+          nameJa: "秋葉原",
+          zone: "동부",
+          color: "#60a5fa",
+          tagline: "서브컬처 · 피규어 · 게임센터 · 전자상가",
+          summary: "게임, 애니메이션, 전자제품이 집결한 일본 서브컬처의 성지. 가볍게 1~2시간 들러 게임센터나 피규어 구경하기에 재미있는 지역입니다.",
+          bestTime: "오후 ~ 저녁",
+          transitFromShinjuku: "신주쿠에서 전철 약 20분",
+          svgPath: "M 480 148 L 585 152 L 585 225 L 480 225 Z",
+          labelPos: { x: 532, y: 190 },
+          places: [
+            { name: "아키하바라 라디오회관", category: "쇼핑", desc: "피규어, 굿즈, 레트로 아이템 등 볼거리가 층별로 가득한 대표 랜드마크.", mapQuery: "Akihabara Radio Kaikan" },
+            { name: "기가(GiGO) 대형 게임센터", category: "체험", desc: "인형뽑기, 리듬게임 등 일본 오락실 문화를 가볍게 체험하기 좋은 곳.", mapQuery: "GiGO Akihabara" }
+          ]
         }
+      ]
     };
 
-    // 외부 JSON에서 불러올 먹거리 데이터
-    let FOOD_DATA = [];
-    let currentFoodFilter = 'all';
+    /**
+     * ============================================================
+     *  FOOD_DATA (도쿄 대표 먹거리 12종 데이터)
+     *  - category: "식사" | "술안주"
+     *  - 안전한 플레이스홀더 자동 fallback + 실제 사진 교체 용이
+     * ============================================================
+     */
+    const FOOD_DATA = [
+      {
+        id: "ramen",
+        category: "식사",
+        nameKo: "라멘 / 츠케멘",
+        nameJa: "ラーメン・つけ麺",
+        desc: "돈코츠(돼지뼈)·쇼유(간장)·시오(소금) 등 진한 육수 베이스. 츠케멘은 면을 걸쭉한 국물에 찍어 먹는 도쿄 인기 메뉴.",
+        mapQuery: "Tokyo ramen tsukemen",
+        accent: "#f59e0b",
+        emoji: "🍜",
+        img: "https://placehold.co/900x600/2a1f12/fbbf24?text=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%83%BB%E3%81%A4%E3%81%91%E9%BA%BA"
+      },
+      {
+        id: "sushi",
+        category: "식사",
+        nameKo: "스시",
+        nameJa: "寿司 / にぎり寿司",
+        desc: "가성비 회전초밥부터 서서 먹는 스시, 오마카세까지 다양. 밥 위에 신선한 해산물을 듬뿍 올린 카이센동도 인기.",
+        mapQuery: "Tokyo sushi",
+        accent: "#fb7185",
+        emoji: "🍣",
+        img: "https://placehold.co/900x600/2a151b/fb7185?text=%E5%AF%BF%E5%8F%B8%20%2F%20%E3%81%AB%E3%81%8E%E3%82%8A%E5%AF%BF%E5%8F%B8"
+      },
+      {
+        id: "gyukatsu",
+        category: "식사",
+        nameKo: "규카츠",
+        nameJa: "牛カツ",
+        desc: "겉만 바삭하게 튀긴 소고기를 개인 미니 화로(돌판)에 취향껏 익혀 와사비·소금·소스에 찍어 먹는 메뉴.",
+        mapQuery: "Tokyo gyukatsu",
+        accent: "#ef4444",
+        emoji: "🥩",
+        img: "https://placehold.co/900x600/2b1616/f87171?text=%E7%89%9B%E3%82%AB%E3%83%84"
+      },
+      {
+        id: "tonkatsu",
+        category: "식사",
+        nameKo: "돈카츠",
+        nameJa: "とんかつ",
+        desc: "두툼한 등심·안심 돼지고기를 바삭하게 튀겨낸 정식. 양배추 샐러드와 함께 먹으면 실패 없는 한 끼.",
+        mapQuery: "Tokyo tonkatsu",
+        accent: "#d97706",
+        emoji: "🍖",
+        img: "https://placehold.co/900x600/2b1f10/f59e0b?text=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4"
+      },
+      {
+        id: "tendon",
+        category: "식사",
+        nameKo: "텐동",
+        nameJa: "天丼",
+        desc: "바삭한 새우·채소 튀김을 밥 위에 듬뿍 올리고 짭짤달콤한 간장 소스를 부어 먹는 도쿄식 튀김 덮밥.",
+        mapQuery: "Tokyo tendon tempura",
+        accent: "#eab308",
+        emoji: "🍤",
+        img: "https://placehold.co/900x600/272210/facc15?text=%E5%A4%A9%E4%B8%BC"
+      },
+      {
+        id: "yakiniku",
+        category: "식사",
+        nameKo: "야키니쿠",
+        nameJa: "焼肉",
+        desc: "와규를 화로에 구워 먹는 일본식 고기구이. 쫄깃한 식감의 우설구이(규탄)도 별미로 인기가 높음.",
+        mapQuery: "Tokyo yakiniku",
+        accent: "#f97316",
+        emoji: "🔥",
+        img: "https://placehold.co/900x600/2d1911/fb923c?text=%E7%84%BC%E8%82%89"
+      },
+      {
+        id: "sukiyaki",
+        category: "식사",
+        nameKo: "스키야키",
+        nameJa: "すき焼き",
+        desc: "얇게 썬 소고기와 채소를 달콤짭짤한 간장 육수에 자작하게 익혀 신선한 날달걀에 찍어 먹는 전골 요리.",
+        mapQuery: "Tokyo sukiyaki",
+        accent: "#fbbf24",
+        emoji: "🍲",
+        img: "https://placehold.co/900x600/282012/fde047?text=%E3%81%99%E3%81%8D%E7%84%BC%E3%81%8D"
+      },
+      {
+        id: "unadon",
+        category: "식사",
+        nameKo: "우나동 / 장어덮밥",
+        nameJa: "うな丼・うな重",
+        desc: "숯불에 노릇하게 구워 달콤한 타레 소스를 발라 밥 위에 얹은 보양식. 부드러운 식감과 불향이 매력.",
+        mapQuery: "Tokyo unagi unadon",
+        accent: "#b45309",
+        emoji: "🍱",
+        img: "https://placehold.co/900x600/25190e/d97706?text=%E3%81%86%E3%81%AA%E4%B8%BC%E3%83%BB%E3%81%86%E3%81%AA%E9%87%8D"
+      },
+      {
+        id: "yakitori",
+        category: "술안주",
+        nameKo: "야키토리",
+        nameJa: "焼き鳥",
+        desc: "숯불에 구운 닭 허벅지·껍질·염통·네기마(대파) 꼬치. 생맥주나 하이볼 안주로 가장 무난한 국민 술안주.",
+        mapQuery: "Tokyo yakitori izakaya",
+        accent: "#f43f5e",
+        emoji: "🍢",
+        img: "https://placehold.co/900x600/2a1519/fb7185?text=%E7%84%BC%E3%81%8D%E9%B3%A5"
+      },
+      {
+        id: "monjayaki",
+        category: "술안주",
+        nameKo: "몬자야키",
+        nameJa: "もんじゃ焼き",
+        desc: "걸쭉한 반죽을 철판에 펼쳐 누룽지처럼 익힌 뒤 작은 주걱으로 긁어 먹는 도쿄 명물 짭짤한 철판 안주.",
+        mapQuery: "Tokyo monjayaki",
+        accent: "#a855f7",
+        emoji: "🥘",
+        img: "https://placehold.co/900x600/21162a/c084fc?text=%E3%82%82%E3%82%93%E3%81%98%E3%82%83%E7%84%BC%E3%81%8D"
+      },
+      {
+        id: "gyoza",
+        category: "술안주",
+        nameKo: "교자",
+        nameJa: "餃子",
+        desc: "밑면은 바삭하고 위는 촉촉하게 구워낸 일본식 군만두. 맥주 한잔과 궁합이 완벽한 가벼운 안주.",
+        mapQuery: "Tokyo gyoza izakaya",
+        accent: "#10b981",
+        emoji: "🥟",
+        img: "https://placehold.co/900x600/112620/34d399?text=%E9%A4%83%E5%AD%90"
+      },
+      {
+        id: "oden",
+        category: "술안주",
+        nameKo: "오뎅",
+        nameJa: "おでん",
+        desc: "1월 겨울밤에 딱 어울리는 따뜻한 간장/다시 육수에 무·곤약·달걀·어묵을 푹 끓여 먹는 포근한 술안주.",
+        mapQuery: "Tokyo oden izakaya",
+        accent: "#38bdf8",
+        emoji: "🍢",
+        img: "https://placehold.co/900x600/11212b/38bdf8?text=%E3%81%8A%E3%81%A7%E3%82%93"
+      }
+    ];
 
-    // food.json 비동기 로드
-    async function loadFoodData() {
-        try {
-            const res = await fetch('./data/tokyo/food.json');
-            if (!res.ok) throw new Error('food.json 로드 실패');
-            FOOD_DATA = await res.json();
-            renderFoodGrid(currentFoodFilter);
-        } catch (err) {
-            console.error(err);
-            document.getElementById('food-grid').innerHTML =
-                '<p style="color:#8b949e; padding:20px;">음식 데이터를 불러오지 못했습니다. (data/tokyo/food.json 경로 확인 및 로컬은 Live Server로 실행해 주세요.)</p>';
-        }
+    const CATEGORY_STYLES = {
+      "전체": "bg-slate-800 text-slate-200 border-slate-700",
+      "쇼핑": "bg-sky-500/15 text-sky-300 border-sky-400/30",
+      "맛집": "bg-amber-500/15 text-amber-300 border-amber-400/30",
+      "술집": "bg-emerald-500/15 text-emerald-300 border-emerald-400/30",
+      "밤문화": "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-400/30",
+      "관광": "bg-indigo-500/15 text-indigo-300 border-indigo-400/30",
+      "체험": "bg-rose-500/15 text-rose-300 border-rose-400/30"
+    };
+
+    // App State
+    let activeMainTab = "map"; // "map" | "food"
+    let selectedDistrictId = "shinjuku";
+    let selectedCategory = "전체";
+    let searchQuery = "";
+    let selectedFoodCategory = "전체"; // "전체" | "식사" | "술안주"
+
+    // Initialize App
+    function init() {
+      switchMainTab("map");
+      renderMap();
+      renderDistrictChips();
+      renderDetailPanel();
+      setupSearch();
+      renderFoodFilterBar();
+      renderFoodGrid();
+      setupModalEvents();
     }
 
-    // 탭 전환
-    function switchTab(tabId) {
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    // Main Tab Switching ([구역 지도] <-> [도쿄 먹거리])
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      const mapView = document.getElementById("mapView");
+      const foodView = document.getElementById("foodView");
+      const searchBarWrap = document.getElementById("searchBarWrap");
+      const tabMapBtn = document.getElementById("tabMapBtn");
+      const tabFoodBtn = document.getElementById("tabFoodBtn");
 
-        if (tabId === 'map') {
-            document.querySelector("button[onclick=\"switchTab('map')\"]").classList.add('active');
-            document.getElementById('tab-map').classList.add('active');
-        } else {
-            document.querySelector("button[onclick=\"switchTab('food')\"]").classList.add('active');
-            document.getElementById('tab-food').classList.add('active');
-            if (FOOD_DATA.length === 0) {
-                loadFoodData();
-            } else {
-                renderFoodGrid(currentFoodFilter);
-            }
-        }
+      const activeClass = "bg-emerald-500/20 border-emerald-400 text-white shadow-lg shadow-emerald-950/40";
+      const inactiveClass = "bg-bgCard border-borderSubtle text-slate-400 hover:text-slate-200 hover:border-slate-600";
+
+      if (tab === "map") {
+        mapView.classList.remove("hidden");
+        foodView.classList.add("hidden");
+        foodView.classList.remove("flex");
+        searchBarWrap.classList.remove("hidden");
+        tabMapBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${activeClass}`;
+        tabFoodBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${inactiveClass}`;
+      } else {
+        mapView.classList.add("hidden");
+        foodView.classList.remove("hidden");
+        foodView.classList.add("flex");
+        searchBarWrap.classList.add("hidden");
+        tabFoodBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${activeClass}`;
+        tabMapBtn.className = `px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold whitespace-nowrap flex items-center gap-2 border transition ${inactiveClass}`;
+      }
     }
 
-    // 구역 선택
+    // ---------- MAP VIEW LOGIC ----------
+    function renderMap() {
+      const container = document.getElementById("mapRegions");
+      container.innerHTML = "";
+
+      ATLAS_DATA.districts.forEach((d) => {
+        const isActive = d.id === selectedDistrictId && !searchQuery;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d.svgPath);
+        path.setAttribute("fill", d.color);
+        path.setAttribute("fill-opacity", isActive ? "0.56" : "0.20");
+        path.setAttribute("stroke", d.color);
+        path.setAttribute("stroke-width", isActive ? "2.8" : "1.4");
+        path.setAttribute("stroke-linejoin", "round");
+        path.style.setProperty("--glow-color", d.color + "88");
+        path.classList.add("district-shape");
+        if (isActive) path.classList.add("active");
+        path.addEventListener("click", () => selectDistrict(d.id));
+
+        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        text.setAttribute("x", d.labelPos.x);
+        text.setAttribute("y", d.labelPos.y);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("dominant-baseline", "middle");
+        text.setAttribute("fill", isActive ? "#ffffff" : "#e2e8f0");
+        text.setAttribute("font-size", d.nameKo.length > 5 ? "12.5" : "15");
+        text.setAttribute("font-weight", isActive ? "800" : "700");
+        text.classList.add("district-label");
+        text.textContent = d.nameKo;
+
+        g.appendChild(path);
+        g.appendChild(text);
+
+        if (d.isBase) {
+          const badge = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          badge.setAttribute("x", d.labelPos.x);
+          badge.setAttribute("y", d.labelPos.y + 20);
+          badge.setAttribute("text-anchor", "middle");
+          badge.setAttribute("fill", d.color);
+          badge.setAttribute("font-size", "11.5");
+          badge.setAttribute("font-weight", "800");
+          badge.classList.add("district-label");
+          badge.textContent = "★ 거점";
+          g.appendChild(badge);
+        }
+
+        container.appendChild(g);
+      });
+    }
+
+    function renderDistrictChips() {
+      const container = document.getElementById("districtChips");
+      container.innerHTML = ATLAS_DATA.districts.map((d) => {
+        const active = d.id === selectedDistrictId && !searchQuery;
+        return `
+          <button
+            onclick="selectDistrict('${d.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border flex items-center gap-1.5"
+            style="${active
+              ? `background:${d.color}22; border-color:${d.color}; color:#fff;`
+              : `background:#1d212d; border-color:#262b3a; color:#cbd5e1;`}"
+          >
+            <span class="w-2 h-2 rounded-full" style="background:${d.color}"></span>
+            ${d.nameKo}
+          </button>
+        `;
+      }).join("");
+    }
+
     function selectDistrict(id) {
-        document.querySelectorAll('.district').forEach(d => d.classList.remove('selected'));
-        const el = document.getElementById(id);
-        if (el) el.classList.add('selected');
-
-        const d = DISTRICTS[id];
-        if (d) {
-            document.getElementById('d-name').innerText = d.name;
-            document.getElementById('d-time').innerText = `⏱️ ${d.time}`;
-            document.getElementById('d-desc').innerText = d.desc;
-
-            const tagsContainer = document.getElementById('d-tags');
-            tagsContainer.innerHTML = '';
-            d.tags.forEach(tag => {
-                const span = document.createElement('span');
-                span.className = 'vibe-tag';
-                span.innerText = `#${tag}`;
-                tagsContainer.appendChild(span);
-            });
-
-            const spotsContainer = document.getElementById('d-spots');
-            spotsContainer.innerHTML = '';
-            d.spots.forEach(spot => {
-                const div = document.createElement('div');
-                div.className = 'spot-item';
-                div.innerHTML = `
-                    <div>
-                        <span class="spot-name">${spot.name}</span>
-                        <span class="spot-tag">${spot.tag}</span>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('도쿄 ' + spot.query)}" target="_blank" class="spot-maps-link">구글지도 ↗</a>
-                `;
-                spotsContainer.appendChild(div);
-            });
-        }
+      selectedDistrictId = id;
+      selectedCategory = "전체";
+      if (searchQuery) {
+        searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("clearSearchBtn").classList.add("hidden");
+      }
+      renderMap();
+      renderDistrictChips();
+      renderDetailPanel();
     }
 
-    // 먹거리 카드 동적 렌더링
-    function renderFoodGrid(filter = 'all') {
-        const grid = document.getElementById('food-grid');
-        grid.innerHTML = '';
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderDetailPanel();
+    }
 
-        FOOD_DATA.forEach(food => {
-            if (filter !== 'all' && food.category !== filter) return;
+    function renderDetailPanel() {
+      const panel = document.getElementById("detailPanel");
 
-            const mapQuery = food.mapQuery || ('도쿄 ' + food.nameKr);
-            const card = document.createElement('div');
-            card.className = 'food-card';
-            card.innerHTML = `
-                <div class="food-img-container">
-                    <img class="food-img" src="${food.img}" alt="${food.nameKr}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%2321262d%22/><text x=%2250%25%22 y=%2255%25%22 fill=%22%23ffdd40%22 font-size=%2224%22 text-anchor=%22middle%22>🍱</text></svg>'">
-                    <span class="food-tag ${food.category}">${food.categoryText}</span>
-                </div>
-                <div class="food-info">
-                    <div class="food-name-kr">${food.nameKr}</div>
-                    <div class="food-name-jp">${food.nameJp}</div>
-                    <div class="food-desc">${food.desc}</div>
-                    <div class="food-actions">
-                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}" target="_blank" class="btn btn-maps">🗺️ 구글지도</a>
-                        <button class="btn btn-show" onclick="showModal('${food.nameJp}', '${food.img}', '${food.phrase}', '${food.nameKr}')">🗣️ 보여주기</button>
-                    </div>
-                </div>
-            `;
-            grid.appendChild(card);
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.trim().toLowerCase();
+        const matches = [];
+        ATLAS_DATA.districts.forEach((d) => {
+          const districtMatches = d.nameKo.toLowerCase().includes(q) || d.nameJa.toLowerCase().includes(q) || d.tagline.toLowerCase().includes(q);
+          d.places.forEach((p) => {
+            if (districtMatches || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)) {
+              matches.push({ district: d, place: p });
+            }
+          });
         });
+
+        panel.innerHTML = `
+          <div class="flex items-center justify-between border-b border-borderSubtle pb-3.5 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-white">검색 결과</h2>
+              <p class="text-sm text-slate-400 mt-0.5">'${escapeHtml(searchQuery)}' 관련 장소 ${matches.length}곳</p>
+            </div>
+            <button onclick="clearSearch()" class="px-3.5 py-2 rounded-lg bg-bgElevated hover:bg-slate-700 text-sm text-slate-200 border border-borderSubtle transition">
+              초기화
+            </button>
+          </div>
+          <div class="flex flex-col gap-3.5 overflow-y-auto max-h-[580px] pr-1">
+            ${matches.length === 0
+              ? `<div class="text-center py-12 text-slate-500 text-base">검색 결과가 없습니다. 다른 키워드로 찾아보세요.</div>`
+              : matches.map(({ district, place }) => createPlaceCard(place, district)).join("")
+            }
+          </div>
+        `;
+        return;
+      }
+
+      const d = ATLAS_DATA.districts.find((item) => item.id === selectedDistrictId);
+      if (!d) return;
+
+      const filteredPlaces = selectedCategory === "전체"
+        ? d.places
+        : d.places.filter((p) => p.category === selectedCategory);
+
+      panel.innerHTML = `
+        <div class="border-b border-borderSubtle pb-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md border" style="background:${d.color}18; border-color:${d.color}45; color:${d.color}">
+              ${d.zone}
+            </span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-bgElevated border border-borderSubtle text-slate-200">
+              추천 시간대: ${d.bestTime}
+            </span>
+          </div>
+
+          <div class="flex items-baseline gap-3 mt-2">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">${d.nameKo}</h2>
+            <span class="text-lg font-medium text-slate-500">${d.nameJa}</span>
+          </div>
+          <p class="text-base font-semibold mt-1.5" style="color:${d.color}">${d.tagline}</p>
+          <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed mt-3">${d.summary}</p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-bgElevated border border-borderSubtle text-sm text-slate-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 4h8m-6 4h4M6 3h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z" />
+              </svg>
+              <span>${d.transitFromShinjuku}</span>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.nameKo + ' 도쿄')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bgElevated hover:bg-slate-700/80 border border-borderSubtle text-sm text-slate-200 transition"
+            >
+              <span>구역 지도 열기</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-4">
+          ${ATLAS_DATA.categories.map((cat) => {
+            const active = selectedCategory === cat;
+            return `
+              <button
+                onclick="selectCategory('${cat}')"
+                class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
+                  active
+                    ? 'bg-white text-slate-900 border-white shadow'
+                    : 'bg-bgElevated text-slate-300 border-borderSubtle hover:text-white'
+                }"
+              >
+                ${cat}
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="flex flex-col gap-3.5 flex-1 overflow-y-auto max-h-[460px] pr-1">
+          ${filteredPlaces.length === 0
+            ? `<div class="py-12 text-center text-sm text-slate-500 bg-bgElevated/50 rounded-xl border border-dashed border-borderSubtle">해당 카테고리에 등록된 장소가 아직 없습니다.</div>`
+            : filteredPlaces.map((p) => createPlaceCard(p, null)).join("")
+          }
+        </div>
+      `;
     }
 
-    // 먹거리 필터링
-    function filterFood(category, btn) {
-        currentFoodFilter = category;
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderFoodGrid(category);
+    function createPlaceCard(place, showDistrict) {
+      const catStyle = CATEGORY_STYLES[place.category] || CATEGORY_STYLES["전체"];
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`;
+      return `
+        <div class="p-4 rounded-xl bg-bgElevated border border-borderSubtle hover:border-slate-500 transition flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-base font-bold text-slate-100">${place.name}</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md border ${catStyle}">${place.category}</span>
+                ${showDistrict ? `<button onclick="selectDistrict('${showDistrict.id}')" class="text-xs font-medium px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 hover:text-white border border-slate-700">${showDistrict.nameKo}</button>` : ""}
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mt-1.5">${place.desc}</p>
+            </div>
+          </div>
+          <div class="flex justify-end pt-1">
+            <a
+              href="${mapsUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-300 hover:border-emerald-400/40 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition"
+            >
+              <span>구글지도 열기</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      `;
     }
 
-    // 일본인에게 보여주기 모달 열기
-    function showModal(jpName, imgUrl, phrase, krName) {
-        document.getElementById('modal-img').src = imgUrl;
-        document.getElementById('modal-jp').innerText = jpName;
-        document.getElementById('modal-phrase').innerText = phrase || 'これ、注文したいです。';
-        document.getElementById('modal-kr').innerText = `"${krName}" 이것 주문하고 싶습니다.`;
-        document.getElementById('food-modal').classList.add('active');
+    function setupSearch() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      input.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !searchQuery);
+        renderMap();
+        renderDistrictChips();
+        renderDetailPanel();
+      });
+      clearBtn.addEventListener("click", clearSearch);
     }
 
-    function closeModal() {
-        document.getElementById('food-modal').classList.remove('active');
+    function clearSearch() {
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderMap();
+      renderDistrictChips();
+      renderDetailPanel();
     }
 
-    // 초기 실행
-    window.onload = function() {
-        selectDistrict('shinjuku');
-        loadFoodData();
-    };
-</script>
+    // ---------- FOOD VIEW LOGIC ----------
+    const FOOD_FILTERS = [
+      { id: "전체", label: "전체 (12)" },
+      { id: "식사", label: "든든한 식사 (8)" },
+      { id: "술안주", label: "술안주·밤문화 (4)" }
+    ];
+
+    function renderFoodFilterBar() {
+      const bar = document.getElementById("foodFilterBar");
+      bar.innerHTML = FOOD_FILTERS.map((f) => {
+        const active = selectedFoodCategory === f.id;
+        return `
+          <button
+            onclick="selectFoodCategory('${f.id}')"
+            class="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border transition ${
+              active
+                ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow'
+                : 'bg-bgElevated text-slate-300 border-borderSubtle hover:text-white hover:border-slate-600'
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectFoodCategory(cat) {
+      selectedFoodCategory = cat;
+      renderFoodFilterBar();
+      renderFoodGrid();
+    }
+
+    function renderFoodGrid() {
+      const grid = document.getElementById("foodGrid");
+      const items = selectedFoodCategory === "전체"
+        ? FOOD_DATA
+        : FOOD_DATA.filter((f) => f.category === selectedFoodCategory);
+
+      grid.innerHTML = items.map((item) => {
+        const badgeStyle = item.category === "식사"
+          ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
+          : "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/40";
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+
+        return `
+          <article class="bg-bgCard border border-borderSubtle hover:border-slate-600 rounded-2xl overflow-hidden shadow-lg flex flex-col transition">
+            <!-- Visual Card Header (Always Crisp & Never Breaks) -->
+            <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden flex items-center justify-center">
+              <img
+                src="${item.img}"
+                alt="${item.nameKo}"
+                loading="lazy"
+                class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-full border backdrop-blur-md ${badgeStyle}">
+                ${item.category === "식사" ? "든든한 식사" : "술안주·밤문화"}
+              </span>
+              <span class="absolute bottom-3 right-3 text-4xl drop-shadow-lg select-none" aria-hidden="true">${item.emoji}</span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex flex-col flex-1 gap-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">${item.nameKo}</h3>
+                <p class="text-lg font-semibold mt-0.5" style="color:${item.accent}">${item.nameJa}</p>
+                <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed mt-2.5">${item.desc}</p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href="${mapsUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-bgElevated hover:bg-slate-700 border border-borderSubtle text-sm font-semibold text-slate-200 transition"
+                >
+                  <span>구글지도에서 찾기</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+                <button
+                  onclick="openShowModal('${item.id}')"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold shadow-lg shadow-emerald-950/30 transition"
+                >
+                  <span>일본인에게 보여주기</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ---------- FULLSCREEN MODAL LOGIC ----------
+    function openShowModal(foodId) {
+      const item = FOOD_DATA.find((f) => f.id === foodId);
+      if (!item) return;
+
+      const modal = document.getElementById("showModal");
+      const img = document.getElementById("modalFoodImg");
+      img.src = item.img;
+      img.alt = item.nameKo;
+      document.getElementById("modalFoodKo").textContent = item.nameKo;
+      document.getElementById("modalFoodJa").textContent = item.nameJa;
+
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeShowModal() {
+      const modal = document.getElementById("showModal");
+      modal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function setupModalEvents() {
+      const modal = document.getElementById("showModal");
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeShowModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeShowModal();
+        }
+      });
+    }
+
+    // Simple Toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
 </body>
 </html>
