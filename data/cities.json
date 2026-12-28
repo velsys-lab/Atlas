@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tokyo",
+    "nameKr": "도쿄",
+    "nameEn": "Tokyo",
+    "nameJp": "東京",
+    "default": true,
+    "enabled": true
+  }
+]
