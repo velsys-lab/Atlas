@@ -27,3 +27,41 @@
 #detailPanel:has(.region-head h2:focus){scroll-margin-top:90px}
 @media(max-width:960px) and (min-width:761px){.header-inner{display:grid;grid-template-columns:1fr minmax(0,1fr);gap:10px}.header nav{grid-row:2;grid-column:1/-1}.header nav .nav{flex:1}.search{grid-column:2;grid-row:1;width:100%;margin:0}}
 @media(max-width:760px){.header nav{gap:4px;min-width:0}.header nav .nav{flex:1 1 0;min-width:0;padding-inline:4px;min-height:44px}.bars-caution{padding:14px}.bar-facts{padding:10px}.spot-area{min-height:44px}#detailPanel:has(.region-head h2:focus){scroll-margin-top:12px}}
+
+/* Local Leaflet district map; base tile imagery is styled without an extra provider key. */
+.region-map-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex-shrink:0}
+.region-map-actions button{min-height:40px;font-size:.86rem;font-weight:700;color:#b7f4d9;padding:8px 10px;border-color:#459d7b}
+#detailMapModal{width:min(96vw,1040px);max-height:92dvh}
+.detail-map-head{position:sticky;top:0;z-index:1001;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px 18px}
+.detail-map-head h2{font-size:1.35rem}.detail-map-head button{flex-shrink:0}
+.detail-map-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;padding:14px 18px;align-items:start}
+.detail-map-main{position:sticky;top:90px;display:grid;gap:8px;min-width:0}
+.detail-map-tools{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#detailMapCanvas{height:clamp(310px,54vh,520px);background:#162332;border:1px solid var(--line);border-radius:11px;isolation:isolate;overflow:hidden}
+#detailMapCanvas .leaflet-tile{width:256px;height:256px;max-width:none;max-height:none;object-fit:fill;background:transparent}
+.atlas-dark-tiles{filter:invert(1) hue-rotate(180deg) saturate(.65) brightness(.82)}
+#detailMapCanvas .leaflet-control-attribution{background:#111c27eb;color:#d6e2ee;white-space:normal;font-size:10px}
+#detailMapCanvas .leaflet-control-attribution a{color:#c6f1e0}#detailMapCanvas .leaflet-bar a{background:#16262e;color:#fff;border-color:#405363}
+.atlas-detail-pin{background:none;border:none;display:grid;place-items:center;cursor:pointer}
+.detail-map-number{display:inline-grid;place-items:center;min-width:28px;width:28px;height:28px;border:2px solid #0d151e;border-radius:50%;background:var(--marker-color);color:#111a21;font-size:.8rem;font-weight:900;box-shadow:0 1px 5px #050a13a0;flex-shrink:0}
+.atlas-station-pin .detail-map-number{border-color:#fff;box-shadow:0 0 0 2px #50d7a3}
+.atlas-station-label{background:#101a22;color:#e5fff5;border-color:#4c9b83;font-weight:700;white-space:nowrap}
+.detail-map-legend{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--muted);font-size:.78rem;align-items:center}
+.detail-map-legend>span{display:flex;align-items:center;gap:4px}.detail-map-legend .detail-map-number{width:13px;height:13px;min-width:13px;border-width:1px;font-size:.48rem}
+.detail-map-list{min-width:0}.detail-map-list>h3{margin-bottom:8px}
+#detailMapPlaces{display:grid;gap:8px}
+.detail-map-place{border:1px solid var(--line);background:var(--layer);border-radius:10px;padding:10px;display:grid;gap:7px;min-width:0}
+.detail-map-place button{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;padding:6px;background:transparent}
+.detail-map-place button[aria-pressed="true"]{border-color:var(--accent);background:#233c36}
+.detail-map-place button span:last-child{min-width:0;overflow-wrap:anywhere}
+.detail-map-place button small,.detail-map-place button strong{display:block}
+.detail-map-place p{color:#d3dce8;font-size:.87rem;line-height:1.45}.detail-map-place .maplink{justify-self:end}
+.detail-map-foot{padding:0 18px 14px;overflow-wrap:anywhere}
+#detailMapCanvas .leaflet-popup-content-wrapper,#detailMapCanvas .leaflet-popup-tip{background:#192430;color:#f1f5f9}
+.atlas-map-popup{display:grid;gap:6px;overflow-wrap:anywhere;font-family:inherit;line-height:1.4}
+.atlas-map-popup strong{font-size:.95rem}.atlas-map-popup p{margin:0;font-size:.83rem}.atlas-map-popup small{color:#b1c8dc}
+.atlas-map-popup .maplink{color:#b7f4d9}
+@media(max-width:760px){.detail-map-body{display:flex;flex-direction:column;padding:10px;gap:12px}.detail-map-head{padding:12px}.detail-map-head h2{font-size:1.15rem}.detail-map-main{position:static;width:100%}.detail-map-list{width:100%}#detailMapCanvas{height:clamp(245px,41dvh,370px)}.detail-map-place .maplink{min-height:44px}.detail-map-foot{padding:0 10px 12px}.region-head{flex-wrap:wrap}.region-map-actions{justify-content:flex-start}}
+@media(min-width:761px) and (max-width:1000px){.region-head{flex-wrap:wrap}.region-map-actions{justify-content:flex-start}}
+
+#detailMapCanvas{scroll-margin-top:100px}
