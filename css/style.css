@@ -84,3 +84,18 @@
 .detail-map-place button small{font-size:.72rem;color:var(--muted)}
 .detail-map-legend .convenience-dot{display:inline-block;width:9px;height:9px;border:1px solid #111;border-radius:50%;background:#adc7c4}
 @media(max-width:420px){.detail-map-place .maplink{min-height:44px;padding:5px 6px}.detail-map-place button strong{font-size:.9rem}}
+
+/* Lodging base: compact, available on every tab. */
+.base-hotel{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:18px 0 0}
+.hotel-main{display:flex;align-items:center;gap:10px;min-width:0}
+.hotel-symbol{color:#f9ce75;font-size:1.1rem;flex:none}
+.hotel-main h2{font-size:1rem;overflow-wrap:anywhere}
+.hotel-main h2 span{font-size:.8rem;font-weight:500;color:var(--muted)}
+.hotel-main p{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.hotel-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hotel-actions button,.hotel-actions a{min-height:44px;text-align:center;font-size:.82rem}
+.hotel-marker-shape{fill:#f9ce75;stroke:#0b121b;stroke-width:2;vector-effect:non-scaling-stroke}
+.hotel-modal-body{padding:16px;display:grid;gap:12px}
+.hotel-address-display{background:#fff;color:#111;border-radius:12px;padding:20px;text-align:center;overflow-wrap:anywhere}
+.hotel-address-display strong{display:block;font-size:clamp(1.6rem,6vw,2.5rem);margin:12px 0}
+@media(max-width:760px){.base-hotel{align-items:stretch;flex-direction:column;margin-top:12px;padding:12px}.hotel-actions{justify-content:stretch}.hotel-actions>*{flex:1 1 120px;min-width:0}}

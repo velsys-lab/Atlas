@@ -1,0 +1,19 @@
+{
+  "nameKo": "호텔 시에나",
+  "nameEn": "Hotel Siena",
+  "nameJa": "ホテル シェーナ",
+  "addressJa": "〒160-0021 東京都新宿区歌舞伎町2-22-1",
+  "mapQuery": "ホテル シェーナ 東京都新宿区歌舞伎町2-22-1",
+  "regionId": "shinjuku",
+  "coordinates": {
+    "lat": 35.69596473,
+    "lon": 139.70430951
+  },
+  "mapXY": [
+    533.73,
+    576.14
+  ],
+  "stationAccess": "JR 신주쿠역 동쪽 출구 도보 8분 · 세이부 신주쿠역 5분 · 히가시신주쿠역 7분",
+  "source": "https://www.hotelsiena.jp/access/",
+  "coordinateSource": "https://www.mapion.co.jp/m2/15.00/35.69596473/139.70430951/0/0?poi=ILSP0000629920_ipclm"
+}
