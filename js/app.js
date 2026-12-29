@@ -4,13 +4,33 @@ const NS="http://www.w3.org/2000/svg"; const el=(name,attrs={})=>{let n=document
 const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const directions=(from,to)=>"https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(from)+"&destination="+encodeURIComponent(to)+"&travelmode=transit";
 const link=(url,label="구글지도",klass="maplink")=>`<a class="${klass}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+function hotelDirections(destination,origin){
+ const params=new URLSearchParams({api:"1",destination});
+ if(origin)params.set("origin",origin);
+ return "https://www.google.com/maps/dir/?"+params.toString();
+}
+function hotelDistance(a){
+ if(!validCoords(baseHotel?.coordinates)||!validCoords(a.coordinates))return "";
+ const rad=v=>v*Math.PI/180, p=baseHotel.coordinates,q=a.coordinates;
+ const dlat=rad(q.lat-p.lat),dlon=rad(q.lon-p.lon);
+ const t=Math.sin(dlat/2)**2+Math.cos(rad(p.lat))*Math.cos(rad(q.lat))*Math.sin(dlon/2)**2;
+ const km=12742*Math.asin(Math.sqrt(Math.min(1,t)));
+ return km<1?Math.round(km*1000/10)*10+"m":km.toFixed(1)+"km";
+}
+function renderHotel(){
+ const panel=$("baseHotel");panel.hidden=!baseHotel;$("hotelLegend").hidden=!baseHotel;
+ if(!baseHotel)return;
+ panel.innerHTML=`<div class="hotel-main"><span class="hotel-symbol" aria-hidden="true">◆</span><div><small>숙소 거점</small><h2>${esc(baseHotel.nameKo)} <span lang="ja">${esc(baseHotel.nameJa)}</span></h2><p lang="ja">${esc(baseHotel.addressJa)}</p></div></div><div class="hotel-actions"><button id="hotelShow" type="button" aria-haspopup="dialog">택시 기사에게 보여주기</button>${link(hotelDirections(baseHotel.mapQuery),"숙소로 길찾기")}</div>`;
+ $("hotelModalBody").innerHTML=`<div class="hotel-address-display" lang="ja"><p>${esc(baseHotel.nameJa)}までお願いします。</p><strong>${esc(baseHotel.nameJa)}</strong><p>${esc(baseHotel.addressJa)}</p></div><p class="muted">${esc(baseHotel.stationAccess)}</p>${link(baseHotel.source,"호텔 공식 안내")}`;
+ $("hotelShow").addEventListener("click",()=>$("hotelModal").showModal());
+}
 function transitLink(from,to,override){
  const origin=override?.origin||from.stationQuery,destination=override?.destination||to.stationQuery;
  const specific=Boolean(override?.origin||override?.destination);
  return link(directions(origin,destination),specific?"안내 경로 확인":"대표역 경로")
 }
 const state={tab:"map",region:"shinjuku",ward:null,query:"",category:"전체",foodCategory:"전체",barsCategory:"전체",mode:"center",view:null};
-let data,foods,barsData=null,geo,photos={},cities=[],lastFocus=null,ready=false,baseRegion=null;
+let data,foods,barsData=null,geo,photos={},cities=[],lastFocus=null,ready=false,baseRegion=null,baseHotel=null;
 const areas=()=>data.districts, region=id=>areas().find(x=>x.id===id), ward=id=>geo.wards.find(x=>x.id===id);
 async function read(url){const r=await fetch(url);if(!r.ok)throw new Error(url+" "+r.status);return r.json()}
 function filteredText(q,...items){const words=String(q).trim().split(/\s+/).map(norm).filter(Boolean);const txt=norm(items.flat(Infinity).join(" "));return words.length>0&&words.every(w=>txt.includes(w))}
@@ -51,6 +71,12 @@ function renderMapContent(){
   const path=el("path",{d:w.path,fill:w.color,"fill-rule":"evenodd",class:"ward"+(w.id===state.ward?" active":""),"aria-pressed":String(w.id===state.ward),"data-map-key":"ward-"+w.id});svgButton(path,w.name,e=>selectWard(w.id,isPointerActivation(e)));const title=el("title");title.textContent=w.name;path.append(title);wgroup.append(path);
   if(showWards){const [x,y,x2,y2]=w.bounds,[lx,ly]=w.labelXY||[(x+x2)/2,(y+y2)/2];const t=el("text",{x:lx,y:ly,"text-anchor":"middle",class:"ward-label"});t.textContent=w.name;t.style.fontSize=Math.max(12,10/scale)+"px";wgroup.append(t);labelPlate(t,t.getBBox(),scale)}
  }
+ if(baseHotel?.mapXY?.length===2){
+  const [hx,hy]=baseHotel.mapXY,r=7/scale;
+  const marker=el("g",{class:"hotel-marker","pointer-events":"none"});
+  const title=el("title");title.textContent=baseHotel.nameKo;
+  marker.append(title,el("path",{d:`M ${hx} ${hy-r} L ${hx+r} ${hy} L ${hx} ${hy+r} L ${hx-r} ${hy} Z`,class:"hotel-marker-shape"}));pgroup.append(marker);
+ }
  const list=[...areas()].sort((a,b)=>Number(a.id===state.region)-Number(b.id===state.region)), labels=[];
  for(const a of list){
   const active=a.id===state.region;const [x,y]=a.mapXY;const g=el("g",{class:"pin"+(active?" active":""),"aria-pressed":String(active),"data-map-key":"pin-"+a.id,opacity:eligible&&!eligible.has(a.id)?.25:1});
@@ -68,7 +94,8 @@ function renderMapContent(){
    t.setAttribute("x",tx);t.setAttribute("y",ty);t.setAttribute("text-anchor",anchor);
    const raw=t.getBBox(),b={x:raw.x-pad,y:raw.y-pad,width:raw.width+pad*2,height:raw.height+pad*2};
    const overlaps=taken.some(q=>b.x<q.x+q.width+gap&&b.x+b.width+gap>q.x&&b.y<q.y+q.height+gap&&b.y+b.height+gap>q.y);
-   const coversPin=areas().some(a=>a.id!==id&&a.mapXY[0]>b.x-gap&&a.mapXY[0]<b.x+b.width+gap&&a.mapXY[1]>b.y-gap&&a.mapXY[1]<b.y+b.height+gap);
+   const coversHotel=baseHotel?.mapXY&&baseHotel.mapXY[0]>b.x-gap-7/scale&&baseHotel.mapXY[0]<b.x+b.width+gap+7/scale&&baseHotel.mapXY[1]>b.y-gap-7/scale&&baseHotel.mapXY[1]<b.y+b.height+gap+7/scale;
+   const coversPin=coversHotel||areas().some(a=>a.id!==id&&a.mapXY[0]>b.x-gap&&a.mapXY[0]<b.x+b.width+gap&&a.mapXY[1]>b.y-gap&&a.mapXY[1]<b.y+b.height+gap);
    const [vx,vy,vw,vh]=state.view,clipped=b.x<vx||b.y<vy||b.x+b.width>vx+vw||b.y+b.height>vy+vh;
    if(!overlaps&&!coversPin&&!clipped){labelPlate(t,raw,scale);taken.push(b);chosen=true;break}
   }
@@ -92,9 +119,9 @@ function renderDetailContent(){
  const a=region(state.region), ph=photos[a.id];const ps=a.places.filter(p=>state.category==="전체"||p.category===state.category);
  panel.innerHTML=`${ph?`<img class="hero-photo${a.id==="skytree"?" portrait":""}" src="${esc(ph.src)}" alt="${esc(a.nameKo)} 대표 사진" decoding="async"><a class="photo-credit" href="${esc(ph.source)}" target="_blank" rel="noopener noreferrer">${esc(ph.artist||"Wikimedia Commons")} · ${esc(ph.license)} · 사진 출처</a>`:""}
   <div class="region-head"><h2>${esc(a.nameKo)} <span><b lang="ja">${esc(a.nameJa)}</b> · ${esc(ward(a.ward)?.name||"")}</span></h2><div class="region-map-actions">${link(maps(a.stationQuery),"역 지도")}${validCoords(a.coordinates)?`<button type="button" data-detail-map="${esc(a.id)}" aria-haspopup="dialog">상세 지도</button>`:""}</div></div><p class="tagline">${esc(a.tagline)}</p><p class="summary">${esc(a.summary)}</p><div class="tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-  <dl class="facts"><div><dt>추천 시간</dt><dd>${esc(a.bestTime)}</dd></div><div><dt>대표 역</dt><dd>${esc(a.station)}</dd></div><div><dt>철도</dt><dd>${esc(a.lines)}</dd></div>${a.transitFromShinjuku&&a.id!==baseRegion?.id?`<div><dt>${esc(baseRegion?.nameKo||"신주쿠")} 출발</dt><dd>${esc(a.transitFromShinjuku)} · ${transitLink(baseRegion||{stationQuery:"Shinjuku Station Tokyo"},a,a.baseRoute)}</dd></div>`:""}</dl><p class="area-tip">${esc(a.tip)}</p>
+  <dl class="facts"><div><dt>추천 시간</dt><dd>${esc(a.bestTime)}</dd></div><div><dt>대표 역</dt><dd>${esc(a.station)}</dd></div><div><dt>철도</dt><dd>${esc(a.lines)}</dd></div>${baseHotel?`<div><dt>숙소 기준</dt><dd>${hotelDistance(a)?`대표 지점까지 직선 약 ${esc(hotelDistance(a))} · `:""}${link(hotelDirections(a.stationQuery,baseHotel.mapQuery),"숙소 출발 경로")}</dd></div>`:""}${a.transitFromShinjuku&&a.id!==baseRegion?.id?`<div><dt>${esc(baseRegion?.nameKo||"신주쿠")} 역간</dt><dd>${esc(a.transitFromShinjuku)} · ${transitLink(baseRegion||{stationQuery:"Shinjuku Station Tokyo"},a,a.baseRoute)}</dd></div>`:""}</dl><p class="area-tip">${esc(a.tip)}</p>
   <div class="section-title"><h2>즐길 거리</h2><small>${ps.length}/${a.places.length}곳</small></div>${filters(data.categories,state.category,"data-category")}<div class="place-list">${ps.length?ps.map(p=>placeCard(a,p,false)).join(""):'<p class="empty">이 분류에 등록된 장소가 없습니다.</p>'}</div>
-  <div class="section-title"><h2>다음 지역</h2><small>현재 지역 기준</small></div>${a.neighbors.map(id=>{let b=region(id);return b?`<div class="neighbor"><button data-area="${esc(b.id)}"><strong>${esc(b.nameKo)}</strong><small class="neighbor-line">${esc(a.neighborTransport?.[id]||"경로 확인")}</small></button>${transitLink(a,b,a.neighborRoutes?.[id])}</div>`:""}).join("")}<p class="muted" style="margin-top:8px">이동시간은 대략적인 역 간 기준입니다. 대표역 경로는 안내에 나온 역과 다를 수 있으니 실제 출발역·도착역 및 환승을 확인하세요.</p>`;
+  <div class="section-title"><h2>다음 지역</h2><small>현재 지역 기준</small></div>${a.neighbors.map(id=>{let b=region(id);return b?`<div class="neighbor"><button data-area="${esc(b.id)}"><strong>${esc(b.nameKo)}</strong><small class="neighbor-line">${esc(a.neighborTransport?.[id]||"경로 확인")}</small></button>${transitLink(a,b,a.neighborRoutes?.[id])}</div>`:""}).join("")}<p class="muted" style="margin-top:8px">숙소 기준 거리는 대표 지점까지의 직선거리이며 실제 이동거리와 다릅니다. 이동시간은 대략적인 역 간 기준입니다. 대표역 경로는 안내에 나온 역과 다를 수 있으니 실제 출발역·도착역 및 환승을 확인하세요.</p>`;
 }
 function renderFood(){preserveFocus($("foodView"),renderFoodContent)}
 function renderFoodContent(){
@@ -244,9 +271,9 @@ async function init(){
  const controls=[...document.querySelectorAll(".header button,.header input,.map-mode button,.zoom-controls button,#citySelect")];controls.forEach(b=>b.disabled=true);$("retryLoad").addEventListener("click",()=>location.reload());
  try{
  cities=await read("./data/cities.json");let city=cities.find(c=>c.default&&c.enabled)||cities.find(c=>c.enabled);if(!city)throw Error("도시 없음");
- const base=city.dataPath||"./data/"+city.id+"/";[data,foods,geo,photos,barsData]=await Promise.all([read(base+"districts.json"),read(base+"food.json"),read(base+"map.json"),read(base+"photos.json").catch(()=>({})),read(base+"bars.json").catch(()=>null)]);document.querySelector('[data-tab="bars"]').hidden=!barItems().length;
- if(!data.districts.length||!foods.length||!geo.wards.length)throw Error("데이터 형식 오류");baseRegion=areas().find(a=>a.isBase)||areas()[0];state.region=baseRegion.id;state.ward=region(state.region).ward;
- $("cityTitle").textContent=city.nameEn.toUpperCase();$("citySelect").replaceChildren(...cities.filter(c=>c.enabled).map(c=>new Option("일본 · "+c.nameKr,c.id)));controls.forEach(b=>b.disabled=false);$("citySelect").disabled=true;ready=true;bindPan();setMapMode("center");renderRegions();renderWard();renderDetail();credits();
+ const base=city.dataPath||"./data/"+city.id+"/";[data,foods,geo,photos,barsData,baseHotel]=await Promise.all([read(base+"districts.json"),read(base+"food.json"),read(base+"map.json"),read(base+"photos.json").catch(()=>({})),read(base+"bars.json").catch(()=>null),read(base+"base.json").catch(()=>null)]);document.querySelector('[data-tab="bars"]').hidden=!barItems().length;
+ if(!data.districts.length||!foods.length||!geo.wards.length)throw Error("데이터 형식 오류");baseRegion=areas().find(a=>a.id===baseHotel?.regionId)||areas().find(a=>a.isBase)||areas()[0];state.region=baseRegion.id;state.ward=region(state.region).ward;
+ $("cityTitle").textContent=city.nameEn.toUpperCase();$("citySelect").replaceChildren(...cities.filter(c=>c.enabled).map(c=>new Option("일본 · "+c.nameKr,c.id)));controls.forEach(b=>b.disabled=false);$("citySelect").disabled=true;ready=true;renderHotel();$("hotelClose").addEventListener("click",()=>$("hotelModal").close());$("hotelModal").addEventListener("close",()=>$("hotelShow")?.focus());bindPan();setMapMode("center");renderRegions();renderWard();renderDetail();credits();
  document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ds=b.dataset;if(ds.tab)switchTab(ds.tab);if(ds.detailMap)openDetailMap(ds.detailMap);if(ds.detailPlace!==undefined)selectDetailPlace(Number(ds.detailPlace),true);if(ds.area)selectRegion(ds.area,e.detail!==0);if(ds.category){state.category=ds.category;renderDetail();renderMap();renderRegions()}if(ds.foodCategory){state.foodCategory=ds.foodCategory;renderFood()}if(ds.barsCategory){state.barsCategory=ds.barsCategory;renderBars()}if(ds.food)modal(ds.food);if(ds.bar)modal(ds.bar,false,"bars");if(ds.barSpots)spotsModal(ds.barSpots,"bars");if(ds.foodSpots)spotsModal(ds.foodSpots);if(ds.spotsPhrase){$("spotsModal").close();modal(ds.spotsPhrase,true,ds.spotsKind||"food")}if(ds.spotArea){lastFocus=null;$("spotsModal").close();switchTab("map");selectRegion(ds.spotArea,false);const heading=$("detailPanel").querySelector(".region-head h2");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}$("detailPanel").scrollIntoView({behavior:"instant",block:"start"})}});
  $("searchInput").addEventListener("input",search);$("clearSearch").addEventListener("click",()=>{$("searchInput").value="";search();$("searchInput").focus()});
  $("centerMap").addEventListener("click",()=>setMapMode("center"));$("fullMap").addEventListener("click",()=>setMapMode("full"));$("zoomIn").addEventListener("click",()=>zoom(.8));$("zoomOut").addEventListener("click",()=>zoom(1.25));$("zoomReset").addEventListener("click",()=>setMapMode(state.mode));
