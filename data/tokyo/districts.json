@@ -18,8 +18,8 @@
       "zone": "서부 · 숙소 거점",
       "color": "#0cff6b",
       "tagline": "쇼핑 · 맛집 · 네온사인 밤문화의 중심",
-      "summary": "도쿄 최대 종합 번화가이자 교통의 중심지입니다. 낮에는 백화점과 대형 쇼핑몰, 밤에는 가부키초·골든가이·오모이데요코초까지 도보로 이어져 첫 도쿄 여행의 숙소 거점으로 효율이 높습니다.",
-      "bestTime": "낮 ~ 새벽",
+      "summary": "역 동쪽의 루미네에스트·이세탄은 여성 패션·화장품·명품, 남쪽의 루미네 1·2·뉴우먼·다카시마야는 의류·잡화·식품관 중심입니다. 서쪽에는 가전 상권, 북동쪽 가부키초에는 식사와 밤문화가 집중됩니다. 쇼핑과 저녁 술자리를 한 지역에서 해결하기 좋습니다.",
+      "bestTime": "쇼핑 11시 전후~저녁 · 식사·술 저녁~심야",
       "transitFromShinjuku": "거점 지역 (0분)",
       "isBase": true,
       "places": [
@@ -102,6 +102,36 @@
             "lat": 35.6946,
             "lon": 139.7056
           }
+        },
+        {
+          "name": "루미네에스트 신주쿠",
+          "category": "쇼핑",
+          "desc": "JR 신주쿠역 동쪽 출구 연결. 젊은 여성 패션·뷰티·잡화를 여러 층에서 비교하기 좋은 쇼핑몰. 평소 쇼핑층 평일 11:00~, 주말 10:30~ (변동 가능).",
+          "mapQuery": "LUMINE EST Shinjuku 3-38-1 Shinjuku Tokyo",
+          "coordinates": {
+            "lat": 35.691509,
+            "lon": 139.70104
+          }
+        },
+        {
+          "name": "뉴우먼 신주쿠 (NEWoMan)",
+          "category": "쇼핑",
+          "desc": "신주쿠역 미라이나타워·신남쪽 출구 주변. 세련된 패션·뷰티·라이프스타일·디저트. 인근 루미네 1·2와 연결해 쇼핑하기 좋음.",
+          "mapQuery": "NEWoMan Shinjuku 4-1-6 Shinjuku Tokyo",
+          "coordinates": {
+            "lat": 35.68878,
+            "lon": 139.70191
+          }
+        },
+        {
+          "name": "신주쿠 다카시마야 타임스 스퀘어",
+          "category": "쇼핑",
+          "desc": "신남쪽 출구 부근의 종합 백화점. 의류·화장품·생활용품·기념품과 지하 식품관, 식당가를 한 건물에서 구경. 핸즈도 함께 둘러볼 수 있음.",
+          "mapQuery": "Shinjuku Takashimaya 5-24-2 Sendagaya Tokyo",
+          "coordinates": {
+            "lat": 35.68792,
+            "lon": 139.70214
+          }
         }
       ],
       "coordinates": {
@@ -112,7 +142,7 @@
       "station": "신주쿠역",
       "stationQuery": "Shinjuku Station Tokyo Japan",
       "lines": "JR 야마노테선 · 주오선 · 마루노우치선",
-      "tip": "백화점 → 저녁 식사 → 가부키초를 도보로 오가기 좋음. 호객행위는 피하고 요금표를 먼저 확인.",
+      "tip": "쇼핑은 신주쿠역 동쪽 출구 또는 신주쿠산초메를 거점으로 시작. 남쪽 복합몰까지 전부 돌면 도보와 층간 이동 부담이 커지므로 한 구역을 먼저 선택하세요. 가부키초·골든가이·오모이데요코초는 저녁 후보. 쇼핑 짐이 많으면 숙소에 내려놓고 나와도 좋습니다. 호객은 피하고 요금표를 확인하세요.",
       "tags": [
         "가부키초",
         "쇼핑",
@@ -142,8 +172,8 @@
       "zone": "서부",
       "color": "#38bdf8",
       "tagline": "트렌디한 스트리트 패션 · 야경 · 클럽",
-      "summary": "젊은 에너지가 넘치는 도쿄의 아이콘입니다. 스크램블 교차로와 대형 쇼핑몰, 루프탑 전망대, 세련된 칵테일 바까지 낮부터 밤까지 다채롭게 즐기기 좋은 지역입니다.",
-      "bestTime": "오후 ~ 밤",
+      "summary": "스크램블 교차로와 하치코 출구를 중심으로 서쪽에 109·센터가이·파르코, 북쪽에 미야시타 파크, 동쪽에 히카리에가 모여 있습니다. 젊은 패션·잡화·게임 상품을 한 상권에서 구경하기 좋지만 일부 길에는 경사가 있고 역 내부도 복잡합니다.",
+      "bestTime": "쇼핑 10~11시 전후부터 · 오후~밤",
       "transitFromShinjuku": "신주쿠에서 전철 약 7분",
       "places": [
         {
@@ -169,7 +199,7 @@
         {
           "name": "미야시타 파크",
           "category": "쇼핑",
-          "desc": "루프탑 공원과 스트리트 브랜드 매장, 1층 시부야 요코초(술집 거리)가 결합된 핫플레이스.",
+          "desc": "패션·음식점·카페·옥상 공원이 모인 복합시설. 1층 시부야 요코초에서 식사와 술도 가능. 하라주쿠 방향으로 이동할 때 중간 거점으로 좋음.",
           "mapQuery": "Miyashita Park Shibuya",
           "coordinates": {
             "lat": 35.662,
@@ -179,7 +209,7 @@
         {
           "name": "시부야 파르코 (PARCO)",
           "category": "쇼핑",
-          "desc": "패션 편집숍부터 닌텐도 도쿄·포켓몬 센터까지 구경할 거리가 풍부한 복합몰.",
+          "desc": "패션 편집숍과 게임·캐릭터 상품을 한 건물에서 구경. 6층에 Nintendo TOKYO, 포켓몬센터, JUMP SHOP, CAPCOM STORE가 있음. 인기 매장은 입장 대기가 생길 수 있으니 당일 확인.",
           "mapQuery": "Shibuya PARCO",
           "coordinates": {
             "lat": 35.662,
@@ -215,6 +245,16 @@
             "lat": 35.659,
             "lon": 139.7035
           }
+        },
+        {
+          "name": "시부야 109 (SHIBUYA109)",
+          "category": "쇼핑",
+          "desc": "스크램블 교차로에서 서쪽으로 가까운 여성 패션 중심 쇼핑몰. 보통 10:00~21:00 (매장별 상이).",
+          "mapQuery": "SHIBUYA109 2-29-1 Dogenzaka Tokyo",
+          "coordinates": {
+            "lat": 35.6596,
+            "lon": 139.69876
+          }
         }
       ],
       "coordinates": {
@@ -225,7 +265,7 @@
       "station": "시부야역",
       "stationQuery": "Shibuya Station Tokyo Japan",
       "lines": "JR 야마노테선 · 긴자선 · 한조몬선",
-      "tip": "패션·편집숍을 둘러본 후 저녁과 바를 즐기기 좋음. 전망대는 예약 및 날씨 확인.",
+      "tip": "택시 목적지는 시부야역 전체보다 109나 PARCO 등 건물명으로 지정. 109·스크램블 교차로·센터가이를 짧게 보고 PARCO 또는 미야시타 파크 중 선택하면 이동 부담이 낮습니다. 하라주쿠는 도보 약 20분 이상 또는 JR 한 정거장으로 연계 가능. 쇼핑 후 짐이 많으면 택시도 고려.",
       "tags": [
         "패션",
         "쇼핑",
@@ -242,7 +282,7 @@
         728
       ],
       "neighborTransport": {
-        "harajuku": "도보 또는 JR 야마노테선 · 약 3분",
+        "harajuku": "JR 야마노테선 1정거장 · 도보 약 20분 이상",
         "ebisu": "JR 야마노테선 · 약 3분",
         "nakameguro": "도큐 도요코선 직통 · 약 4분",
         "shinjuku": "JR 야마노테선 / 사이쿄선 · 약 7분"
@@ -255,14 +295,14 @@
       "zone": "서부",
       "color": "#a78bfa",
       "tagline": "패션 편집숍 · 감성 카페 · 세련된 거리",
-      "summary": "개성 있는 스트리트 패션의 하라주쿠와 플래그십 스토어·건축미가 돋보이는 오모테산도가 맞닿은 지역입니다. 트렌디한 편집숍과 감성 카페가 밀집해 쇼핑과 산책을 함께 즐기기 좋습니다.",
-      "bestTime": "낮 ~ 저녁",
+      "summary": "하라주쿠역 다케시타 출구 쪽은 개성 있는 패션과 캐릭터 잡화, 메이지진구마에 교차로~오모테산도 대로는 브랜드·편집숍 중심입니다. 캣스트리트는 시부야 방향으로 이어지는 골목 상권으로 빈티지 의류·카페를 구경하기 좋습니다.",
+      "bestTime": "11시 전후~저녁 · 다케시타 거리는 혼잡한 시간 피하기",
       "transitFromShinjuku": "신주쿠에서 전철 약 5분",
       "places": [
         {
           "name": "캣스트리트 (Cat Street)",
           "category": "쇼핑",
-          "desc": "하라주쿠와 시부야를 잇는 보행자 전용 쇼핑 거리. 빈티지·스트리트 브랜드와 예쁜 카페가 가득.",
+          "desc": "시부야와 하라주쿠를 연결하는 패션 골목. 빈티지와 스트리트 브랜드, 편집숍·카페가 모여 있으며 전 구간을 걸을 필요 없이 메이지진구마에 또는 시부야 쪽 일부만 골라 방문 가능.",
           "mapQuery": "Cat Street Harajuku Tokyo",
           "coordinates": {
             "lat": 35.6666,
@@ -282,7 +322,7 @@
         {
           "name": "다케시타 거리",
           "category": "관광",
-          "desc": "화려하고 개성 있는 하라주쿠 서브컬처 거리. 크레페나 디저트 가볍게 즐기기 좋은 곳.",
+          "desc": "하라주쿠역 다케시타 출구에서 메이지도리까지 약 350m. 개성 있는 소규모 의류·잡화·디저트 매장이 밀집. 혼잡과 경사에 유의.",
           "mapQuery": "Takeshita Street Harajuku",
           "coordinates": {
             "lat": 35.6715,
@@ -328,6 +368,26 @@
             "lat": 35.6654,
             "lon": 139.7124
           }
+        },
+        {
+          "name": "키디랜드 하라주쿠 (KIDDY LAND)",
+          "category": "쇼핑",
+          "desc": "진구마에 6-1-9. 캐릭터 인형·장난감·잡화를 여러 층에서 구경. 일반 영업 11:00~20:00, 방문 전 확인.",
+          "mapQuery": "KIDDY LAND Harajuku 6-1-9 Jingumae Tokyo",
+          "coordinates": {
+            "lat": 35.66772,
+            "lon": 139.706615
+          }
+        },
+        {
+          "name": "산리오 하라주쿠 & SANRIO CAFE",
+          "category": "쇼핑",
+          "desc": "다케시타도리 스퀘어 1~2층 헬로키티·산리오 공식 굿즈 매장(일반 11:00~19:00), 3층은 SANRIO CAFE. 카페 예약 및 영업시간은 별도 확인. 건물 주소 진구마에 1-16-4.",
+          "mapQuery": "Sanrio Harajuku Store Takeshita-dori Square 1-16-4 Jingumae Tokyo",
+          "coordinates": {
+            "lat": 35.671195,
+            "lon": 139.704332
+          }
         }
       ],
       "coordinates": {
@@ -338,7 +398,7 @@
       "station": "하라주쿠역 / 오모테산도역",
       "stationQuery": "Harajuku Station Tokyo Japan",
       "lines": "JR 야마노테선 · 지요다선 · 긴자선 · 한조몬선",
-      "tip": "다케시타거리와 캣스트리트, 오모테산도는 걸어서 연결. 주말 오후는 혼잡.",
+      "tip": "키티 상품은 하라주쿠역 다케시타 출구 쪽 산리오 매장, 다양한 캐릭터 상품은 메이지진구마에 쪽 키디랜드를 거점으로. 다케시타 거리 약 350m는 좁고 경사가 있어 혼잡하며, 캣스트리트 전 구간을 걷지 않아도 됩니다. 브랜드 쇼핑은 오모테산도 힐스 주변만 선택하거나 구역 간 택시 이동을 고려.",
       "tags": [
         "패션",
         "편집숍",
@@ -354,7 +414,7 @@
         679.2
       ],
       "neighborTransport": {
-        "shibuya": "도보 또는 JR 야마노테선",
+        "shibuya": "JR 야마노테선 1정거장 · 도보 약 20분 이상",
         "shinjuku": "JR 야마노테선 · 하라주쿠역",
         "roppongi": "오모테산도 경유 · 지하철 환승"
       }
@@ -366,14 +426,14 @@
       "zone": "중부",
       "color": "#fbbf24",
       "tagline": "깔끔한 고급 쇼핑 · 미식 · 정통 위스키 바",
-      "summary": "거리가 정돈되고 쾌적한 도쿄 대표 고급 상권입니다. 명품 거리뿐 아니라 대형 유니클로 플래그십, 긴자 식스, 백화점 식품관, 차분한 정통 위스키 바까지 폭넓게 즐길 수 있습니다.",
-      "bestTime": "낮 ~ 저녁",
+      "summary": "주오도리 1~8초메에 명품 단독 매장·백화점이 길게 이어진 고급 쇼핑 지역입니다. 4초메 사거리의 와코·미쓰코시를 중심으로 북쪽 3초메 마츠야, 남쪽 6초메 긴자 식스, 유라쿠초 쪽 니시긴자가 핵심 거점입니다.",
+      "bestTime": "11시 전후~저녁 · 주말 보행자 거리 12~17시(10~3월)",
       "transitFromShinjuku": "신주쿠에서 전철 약 20분",
       "places": [
         {
           "name": "긴자 식스 (GINZA SIX)",
           "category": "쇼핑",
-          "desc": "럭셔리 브랜드와 감각적인 라이프스타일 숍, 쾌적한 옥상 정원을 갖춘 복합 쇼핑몰.",
+          "desc": "6초메에 있는 대형 복합몰. 명품과 라이프스타일, 식당, 옥상 정원. 4초메 사거리에서 남쪽 방향으로 연계.",
           "mapQuery": "GINZA SIX Tokyo",
           "coordinates": {
             "lat": 35.6696,
@@ -392,8 +452,8 @@
         },
         {
           "name": "미츠코시 백화점 긴자점",
-          "category": "맛집",
-          "desc": "지하 식품관(데파치카)이 특히 유명해 고급 디저트나 기념품 구경하기 최고.",
+          "category": "쇼핑",
+          "desc": "4초메 사거리. 패션·명품·화장품과 지하 식품관을 함께 구경할 수 있는 긴자 대표 백화점.",
           "mapQuery": "Ginza Mitsukoshi",
           "coordinates": {
             "lat": 35.6716,
@@ -419,6 +479,36 @@
             "lat": 35.6749,
             "lon": 139.7627
           }
+        },
+        {
+          "name": "마츠야 긴자",
+          "category": "쇼핑",
+          "desc": "3초메 주오도리에 위치. 명품·디자이너 패션·화장품·잡화, 지하 식품관까지 한곳에서 구경.",
+          "mapQuery": "Matsuya Ginza 3-6-1 Ginza Tokyo",
+          "coordinates": {
+            "lat": 35.67228,
+            "lon": 139.76666
+          }
+        },
+        {
+          "name": "와코 본점 (긴자 4초메 시계탑)",
+          "category": "쇼핑",
+          "desc": "4초메 사거리의 대표 랜드마크. 시계·주얼리·고급 잡화 중심. 만남과 쇼핑 시작 거점으로 편리.",
+          "mapQuery": "Wako Ginza 4-5-11 Ginza Tokyo",
+          "coordinates": {
+            "lat": 35.671591,
+            "lon": 139.765017
+          }
+        },
+        {
+          "name": "산리오 니시긴자 (Sanrio NISHIGINZA)",
+          "category": "쇼핑",
+          "desc": "니시긴자 2층 공식 매장. 헬로키티·산리오 캐릭터 상품을 구경하기 좋음. 일반 11:00~20:00, 방문 전 확인. 유라쿠초 방향으로 접근.",
+          "mapQuery": "Sanrio NISHIGINZA Store Ginza 4-1 Tokyo",
+          "coordinates": {
+            "lat": 35.67327,
+            "lon": 139.76354
+          }
         }
       ],
       "coordinates": {
@@ -429,7 +519,7 @@
       "station": "긴자역",
       "stationQuery": "Ginza Station Tokyo Japan",
       "lines": "긴자선 · 마루노우치선 · 히비야선",
-      "tip": "백화점과 명품 매장은 낮~저녁, 유라쿠초 방향은 이자카야. 츠키지와도 가깝다.",
+      "tip": "긴자역 4초메 사거리에서 마츠야·미쓰코시·와코·긴자 식스 중 필요한 곳만 선택하면 주오도리 3~6초메 핵심 구간(대략 400m 안팎)만으로도 충분합니다. 니시긴자는 서쪽 별도 방향. 토·일·공휴일 주오도리 1~8초메는 10~3월 12~17시, 4~9월 12~18시 차량 통제가 원칙이므로 택시는 옆길 승하차 가능 지점으로. 오전 츠키지 또는 다음 목적지 도쿄역·롯폰기와 연계.",
       "tags": [
         "명품",
         "백화점",
@@ -457,8 +547,8 @@
       "zone": "중부",
       "color": "#f59e0b",
       "tagline": "웅장한 도쿄역 · 직장인들의 퇴근 후 술 문화",
-      "summary": "깔끔한 마루노우치 도심과 나리타 익스프레스(N'EX) 환승 거점인 도쿄역, 그리고 일본 직장인들의 진짜 퇴근 후 술 문화를 느낄 수 있는 신바시가 공존하는 지역입니다.",
-      "bestTime": "오후 ~ 밤",
+      "summary": "도쿄역 야에스 쪽은 개찰구 밖 도쿄역 일번가(캐릭터 상품·라멘·과자)와 백화점, 마루노우치 쪽은 붉은 벽돌 역사·세련된 도심 거리·쇼핑시설이 중심입니다. 신바시는 별도 역이며 고가 아래 이자카야에 저녁 손님이 몰리는 구역입니다.",
+      "bestTime": "도쿄역 쇼핑 10시~저녁 · 마루노우치 오후~저녁 · 신바시 저녁",
       "transitFromShinjuku": "신주쿠에서 전철 약 15~20분 (도쿄역 주오선 약 14분 · 링크 기준 / 신바시역 약 20분)",
       "places": [
         {
@@ -472,9 +562,9 @@
           }
         },
         {
-          "name": "도쿄역 마루노우치 & 라멘 스트리트",
+          "name": "도쿄 라멘 스트리트 (도쿄역 일번가)",
           "category": "맛집",
-          "desc": "고풍스러운 붉은 벽돌 역사와 함께 일본 대표 라멘 맛집을 한곳에서 맛볼 수 있음.",
+          "desc": "야에스 쪽 도쿄역 일번가 지하 1층, 개찰구 밖. 다양한 라멘 전문점과 기념품 매장을 함께 구경할 수 있음. 마루노우치 붉은 벽돌 역사와는 역 반대편.",
           "mapQuery": "Tokyo Ramen Street Tokyo Station",
           "coordinates": {
             "lat": 35.6812,
@@ -490,6 +580,16 @@
             "lat": 35.6805,
             "lon": 139.7628
           }
+        },
+        {
+          "name": "도쿄 캐릭터 스트리트 (도쿄역 일번가)",
+          "category": "쇼핑",
+          "desc": "야에스 북쪽 지하 1층 중심. 2026년 12월 공식 입점 목록 기준 짱구·스누피·도토리 공화국(지브리)·JUMP SHOP·커비 카페 PETIT 등. 포켓몬 스토어·산리오는 1층. 일반 캐릭터 매장 10:00~20:30, 개별 확인.",
+          "mapQuery": "Tokyo Character Street First Avenue Tokyo Station Yaesu Tokyo",
+          "coordinates": {
+            "lat": 35.681644,
+            "lon": 139.768198
+          }
         }
       ],
       "coordinates": {
@@ -500,7 +600,7 @@
       "station": "도쿄역 / 신바시역",
       "stationQuery": "Tokyo Station Tokyo Japan",
       "lines": "JR 야마노테선 · 주오선 · 긴자선(신바시)",
-      "tip": "도쿄역과 신바시는 별개 역. 마루노우치는 낮, 신바시 가드 아래는 저녁 술집.",
+      "tip": "캐릭터 상품 목적이라면 야에스 쪽 도쿄역 일번가(개찰구 밖)를 목적지로 지정. 마루노우치 광장·KITTE·나카도리는 역 반대쪽이므로 한 구역만 고르면 도보 부담이 적습니다. 긴자 이후 가볍게 연결하기 좋고, 신바시 술집까지 모두 걸을 필요는 없습니다.",
       "tags": [
         "직장인",
         "야키토리",
@@ -536,14 +636,14 @@
       "zone": "남부",
       "color": "#fb7185",
       "tagline": "도쿄타워 야경 · 럭셔리 바 · 글로벌 밤문화",
-      "summary": "신주쿠와는 다른 세련되고 국제적인 밤문화를 갖춘 지역입니다. 도쿄타워가 정면으로 보이는 전망대와 미술관, 분위기 좋은 라운지 바가 모여 있어 저녁 일정으로 인기가 높습니다.",
-      "bestTime": "저녁 ~ 새벽",
+      "summary": "국제적인 레스토랑과 바, 클럽, 고급 복합몰·미술관이 어우러진 지역입니다. 롯폰기 힐스와 도쿄 미드타운이 서로 다른 방향에 있고 두 시설 사이는 약 1km, 도보 15~20분 정도입니다. 한 곳만 선택해 쇼핑·식사·야경을 즐기기 좋습니다.",
+      "bestTime": "쇼핑·미술관 오후 · 야경·식사·바 저녁~심야",
       "transitFromShinjuku": "신주쿠에서 전철 약 15분",
       "places": [
         {
           "name": "롯폰기 힐스 & 모리 전망대",
           "category": "관광",
-          "desc": "도쿄타워를 가장 정면에서 화려하게 감상할 수 있는 도쿄 최고의 야경 포인트.",
+          "desc": "복합 쇼핑·식사 시설과 모리 미술관, 52층 도쿄 시티뷰 전망대. 도쿄타워를 바라보는 야경 후보. 전망대 운영시간과 입장권은 당일 확인.",
           "mapQuery": "Tokyo City View Roppongi Hills",
           "coordinates": {
             "lat": 35.6605,
@@ -573,7 +673,7 @@
         {
           "name": "도쿄타워",
           "category": "관광",
-          "desc": "도쿄를 상징하는 붉은 전파탑과 전망대. 롯폰기에서 도보 또는 지하철로 이동해 야경과 함께 둘러보기 좋음.",
+          "desc": "롯폰기 힐스 전망대에서 바라보는 타워와 달리 타워 자체에 올라가는 별도 목적지. 메인덱 일반 9:00~23:00(최종 입장 22:30), 오에도선 아카바네바시역에서 도보 5분. 롯폰기·긴자에서 체력에 따라 택시 연계 추천. 운영 변경 확인.",
           "mapQuery": "Tokyo Tower",
           "coordinates": {
             "lat": 35.6586,
@@ -589,7 +689,7 @@
       "station": "롯폰기역",
       "stationQuery": "Roppongi Station Tokyo Japan",
       "lines": "히비야선 · 오에도선",
-      "tip": "고급 바와 야경 중심. 술집 입장 전 커버차지·좌석료 확인.",
+      "tip": "도쿄타워를 바라보는 야경은 롯폰기 힐스 도쿄 시티뷰, 쇼핑과 식사 중심은 미드타운을 거점으로 선택. 도쿄타워 자체 방문은 별도 목적지이므로 늦은 오후나 저녁에 택시로 연계하는 것도 좋습니다. 긴자에서 히비야선 직통 또는 택시 이동. 바의 커버차지·좌석료 확인.",
       "tags": [
         "야경",
         "칵테일",
@@ -1109,8 +1209,8 @@
       "zone": "중부 · 먹거리",
       "color": "#facc15",
       "tagline": "아침 해산물 미식 · 활기찬 장외시장",
-      "summary": "도매시장이 도요스로 이전한 뒤에도 400여 개 식료품점과 식당이 남아 있는 도쿄 대표 먹거리 시장입니다. 신선한 카이센동, 초밥, 계란말이, 꼬치 구이 등 아침~점심 미식 투어에 최적화되어 있습니다.",
-      "bestTime": "오전 ~ 점심",
+      "summary": "옛 수산물 도매시장(장내시장)은 도요스로 이전했으며, 현재 츠키지는 좁은 골목에 식료품점과 식당이 모인 장외시장입니다. 초밥·해산물 덮밥·계란말이·간식 등 아침과 점심 먹거리 중심으로, 늦은 오후에는 영업이 끝나는 가게가 많습니다.",
+      "bestTime": "9:00~14:00 권장 · 가게별 영업시간 다름",
       "transitFromShinjuku": "신주쿠에서 전철 약 25분 (오에도선 츠키지시조역 직통 · 링크 기준 / 긴자 환승)",
       "baseRoute": {
         "destination": "Tsukijishijo Station Tokyo Japan"
@@ -1145,7 +1245,7 @@
       "station": "츠키지역 / 츠키지시조역",
       "stationQuery": "Tsukiji Station Tokyo Japan",
       "lines": "히비야선 · 오에도선(츠키지시조)",
-      "tip": "대부분의 매장이 오전~14시 전후 영업. 수요일·일요일 휴무 가게가 많으니 방문 전 확인 권장.",
+      "tip": "츠키지시조역 또는 츠키지역에서 장외시장 골목만 둘러보면 이동거리는 짧지만 혼잡·대기시간을 고려하세요. 시장 공식 안내는 일반 방문객 9~14시를 권장. 늦게 출발하면 긴자에서 점심을 먹는 편이 효율적일 수 있습니다. 긴자는 도보 약 15분·지하철 또는 택시로 연계.",
       "tags": [
         "해산물",
         "시장",
@@ -1409,6 +1509,94 @@
     {
       "label": "도쿄 메트로 긴자잇초메역 안내",
       "url": "https://www.tokyometro.jp/lang_en/station/ginza-itchome/index.html"
+    },
+    {
+      "label": "신주쿠 쇼핑 가이드 (GO TOKYO)",
+      "url": "https://www.gotokyo.org/kr/story/guide/shinjuku-shop/index.html"
+    },
+    {
+      "label": "루미네에스트 공식 시간",
+      "url": "https://www.lumine.ne.jp/est/information/hours/index.html"
+    },
+    {
+      "label": "뉴우먼 신주쿠 공식 접근",
+      "url": "https://www.newoman.jp/shinjuku/access/index.html"
+    },
+    {
+      "label": "시부야 109 공식 안내",
+      "url": "https://shibuya109.jp/"
+    },
+    {
+      "label": "시부야 PARCO 6층 공식 입점",
+      "url": "https://en.shibuya.parco.jp/floor/detail/?f=6f"
+    },
+    {
+      "label": "하라주쿠·오모테산도 공식 관광 안내",
+      "url": "https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/index.html"
+    },
+    {
+      "label": "키디랜드 하라주쿠 공식 안내",
+      "url": "https://www.kiddyland.co.jp/shoplist/harajuku/"
+    },
+    {
+      "label": "산리오 하라주쿠 공식 매장",
+      "url": "https://stores.sanrio.co.jp/en/8857100"
+    },
+    {
+      "label": "산리오 카페 하라주쿠",
+      "url": "https://stores.sanrio.co.jp/en/8864100"
+    },
+    {
+      "label": "긴자 공식 보행자 거리 안내",
+      "url": "https://www.ginza.jp/townguide/pedestrian-zone"
+    },
+    {
+      "label": "마츠야 긴자 공식 접근",
+      "url": "https://www.matsuyaginza.com/en/ginza/access"
+    },
+    {
+      "label": "와코 본점 공식 안내",
+      "url": "https://www.wako.co.jp/f/store_information/main/main_building/"
+    },
+    {
+      "label": "산리오 니시긴자 공식 매장",
+      "url": "https://stores.sanrio.co.jp/en/1703100"
+    },
+    {
+      "label": "츠키지 장외시장 공식 운영 달력",
+      "url": "https://www.tsukiji.or.jp/english/calendar/"
+    },
+    {
+      "label": "도쿄역 일번가 공식 캐릭터 매장 목록",
+      "url": "https://www.tokyoeki-1bangai.co.jp/en/index_cg-shopping_c-character.html"
+    },
+    {
+      "label": "도쿄역·마루노우치 공식 관광 안내",
+      "url": "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html"
+    },
+    {
+      "label": "롯폰기 공식 관광 안내",
+      "url": "https://www.gotokyo.org/en/destinations/southern-tokyo/roppongi/index.html"
+    },
+    {
+      "label": "도쿄타워 공식 운영·입장 안내",
+      "url": "https://en.tokyotower.co.jp/access/faq/"
+    },
+    {
+      "label": "도쿄타워 공식 접근",
+      "url": "https://en.tokyotower.co.jp/access/"
+    },
+    {
+      "label": "추가 지도 핀 좌표: OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "label": "추가 지도 핀 위치 확인: NAVITIME",
+      "url": "https://www.navitime.co.jp/"
+    },
+    {
+      "label": "추가 지도 핀 위치 확인: MapFan",
+      "url": "https://mapfan.com/"
     }
   ]
 }
