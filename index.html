@@ -7,14 +7,14 @@
  <div class="search" role="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="지역, 장소, 키워드 검색" aria-label="지역, 장소, 키워드 검색"><button id="clearSearch" type="button" aria-label="검색어 지우기" hidden>×</button></div>
 </div></header>
 <main class="shell"><div id="loadError" class="panel load-error" role="alert" hidden><p>여행 데이터를 불러오지 못했습니다. 인터넷 연결 또는 실행 주소를 확인하세요.</p><button id="retryLoad">다시 불러오기</button></div>
- <aside id="baseHotel" class="panel base-hotel" aria-label="숙소 거점" hidden></aside>
  <section id="mapView">
+  <aside id="baseHotel" class="panel base-hotel" aria-label="숙소 거점" hidden></aside>
   <div class="page-intro"><div><h1>도쿄 <span lang="ja">東京</span></h1><p>지역별 분위기와 즐길 거리를 찾아보세요.</p></div><select id="citySelect" aria-label="도시 선택"><option value="tokyo">일본 · 도쿄</option></select></div>
   <div class="map-layout">
    <div class="map-column">
     <section class="panel map-panel"><div class="panel-head"><div><h2>도쿄 지역 지도</h2><small>색상은 행정구역 · 핀은 관광지역</small></div><div class="map-mode" role="group" aria-label="지도 범위"><button id="centerMap" class="selected" aria-pressed="true">중심부</button><button id="fullMap" aria-pressed="false">23구</button></div></div>
      <div class="map-wrap"><svg id="tokyoMap" role="group" aria-label="도쿄 23구 및 관광 지역 지도. 드래그 또는 방향키로 이동" viewBox="300 345 680 540"><g id="mapWards"></g><g id="mapRegions"></g></svg><div class="zoom-controls"><button id="zoomIn" aria-label="지도 확대">+</button><button id="zoomOut" aria-label="지도 축소">−</button><button id="zoomReset" aria-label="지도 초기화">⌖</button></div><div class="north" aria-hidden="true">↑ N</div></div>
-     <div class="map-caption"><span>구역·핀 선택 / 드래그 이동 <span id="hotelLegend" hidden> · <b class="hotel-symbol">◆</b> 숙소</span></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
+     <div class="map-caption"><span>구역·핀 선택<span class="map-drag-hint"> / 드래그 이동</span> <span id="hotelLegend" hidden> · <b class="hotel-symbol">◆</b> 숙소</span></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
      <div id="wardPanel" class="ward-panel" hidden></div>
     </section>
     <section class="panel regions-panel"><div class="panel-head"><h2>관광지역</h2><small id="regionCount"></small></div><div id="districtChips" class="region-grid"></div></section>
