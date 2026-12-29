@@ -49,13 +49,7 @@
           "mapQuery": "Asahi Beer Hall Asakusa Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "名古屋太郎",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:230303_Ginza_Lion_Ginza_7_chome_store_inside.jpg",
-        "title": "230303 Ginza Lion Ginza 7 chome store inside.jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "craftbeer",
@@ -92,13 +86,7 @@
           "mapQuery": "Mikkeller Tokyo Shibuya"
         }
       ],
-      "photoCredit": {
-        "artist": "Aksel Lian",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Alcohol-beer-ontap-Norway_01.jpg",
-        "title": "Alcohol-beer-ontap-Norway 01.jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "yokocho",
@@ -135,13 +123,7 @@
           "mapQuery": "Hoppy Street Asakusa Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "Dick Thomas Johnson",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Omoide_Yokocho_(53147422411).jpg",
-        "title": "Omoide Yokocho (53147422411).jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "tachinomi",
@@ -178,13 +160,7 @@
           "mapQuery": "Tachinomi Bar Shibuya Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "Koichi Oda",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:A_very_traditional_Japanese_pub_-_Flickr_-_odako1.jpg",
-        "title": "A very traditional Japanese pub - Flickr - odako1.jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "neo_izakaya",
@@ -221,13 +197,7 @@
           "mapQuery": "Okushibuya Izakaya Bar Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "shankar s.",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:A_Sake_(Japanese_rice_wine)_bar_on_Miyajima_island_(49495696937).jpg",
-        "title": "A Sake (Japanese rice wine) bar on Miyajima island (49495696937).jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "whisky_bar",
@@ -264,13 +234,7 @@
           "mapQuery": "The SG Club Shibuya Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "Opera Cadet",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bar_area_-_Paris_Opera_Cadet_Hotel.jpg",
-        "title": "Bar area - Paris Opera Cadet Hotel.jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "rooftop_bar",
@@ -307,13 +271,7 @@
           "mapQuery": "Sky Lounge Stellar Garden Prince Park Tower Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "Harald Johnsen",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Blue_lighting_(31869330731).jpg",
-        "title": "Blue lighting (31869330731).jpg"
-      }
+      "photoCredit": null
     },
     {
       "id": "golden_gai",
@@ -350,13 +308,7 @@
           "mapQuery": "Shimokitazawa Music Bar Vinyl Tokyo"
         }
       ],
-      "photoCredit": {
-        "artist": "urbz",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:G2_Street_20090626_2.jpg",
-        "title": "G2 Street 20090626 2.jpg"
-      }
+      "photoCredit": null
     }
   ]
 }
