@@ -132,6 +132,26 @@
             "lat": 35.68792,
             "lon": 139.70214
           }
+        },
+        {
+          "name": "namco TOKYO",
+          "category": "체험",
+          "desc": "가부키초 타워 3층의 오락실·가챠·크레인 게임·바 복합공간. 신주쿠 저녁 식사 전후 들르기 좋습니다.",
+          "mapQuery": "namco TOKYO 東急歌舞伎町タワー 3F 東京都新宿区歌舞伎町1-29-1",
+          "coordinates": {
+            "lat": 35.695492,
+            "lon": 139.700806
+          }
+        },
+        {
+          "name": "GiGO 신주쿠 가부키초",
+          "category": "체험",
+          "desc": "가부키초 중심 1~2층 게임센터. 인형뽑기와 캐릭터 경품 중심으로 밤에도 구경하기 좋습니다.",
+          "mapQuery": "GiGO新宿歌舞伎町 東京都新宿区歌舞伎町1-21-1",
+          "coordinates": {
+            "lat": 35.694965,
+            "lon": 139.701279
+          }
         }
       ],
       "coordinates": {
@@ -254,6 +274,36 @@
           "coordinates": {
             "lat": 35.6596,
             "lon": 139.69876
+          }
+        },
+        {
+          "name": "타이토 스테이션 시부야",
+          "category": "체험",
+          "desc": "시부야역 동쪽의 게임센터. 크레인 게임, 리듬 게임, 아케이드 등을 짧게 체험하기 좋습니다.",
+          "mapQuery": "タイトーステーション 渋谷店 東京都渋谷区渋谷1-24-12",
+          "coordinates": {
+            "lat": 35.659901,
+            "lon": 139.702164
+          }
+        },
+        {
+          "name": "시부야 로프트",
+          "category": "쇼핑",
+          "desc": "문구·생활 잡화·화장품·캐릭터 상품을 한 번에 구경할 수 있는 대형 잡화점.",
+          "mapQuery": "渋谷ロフト 東京都渋谷区宇田川町18-2",
+          "coordinates": {
+            "lat": 35.660847,
+            "lon": 139.699692
+          }
+        },
+        {
+          "name": "시부야 사쿠라 스테이지",
+          "category": "쇼핑",
+          "desc": "시부야역 남쪽 사쿠라가오카의 복합 상업시설. 식당·카페·상점을 함께 구경할 수 있습니다.",
+          "mapQuery": "Shibuya Sakura Stage 東京都渋谷区桜丘町1-1",
+          "coordinates": {
+            "lat": 35.657352,
+            "lon": 139.701874
           }
         }
       ],
@@ -388,6 +438,26 @@
             "lat": 35.671195,
             "lon": 139.704332
           }
+        },
+        {
+          "name": "라포레 하라주쿠",
+          "category": "쇼핑",
+          "desc": "하라주쿠 교차로 인근의 패션몰. 개성 있는 의류·액세서리·서브컬처 패션을 구경하기 좋습니다.",
+          "mapQuery": "ラフォーレ原宿 東京都渋谷区神宮前1-11-6",
+          "coordinates": {
+            "lat": 35.668907,
+            "lon": 139.705551
+          }
+        },
+        {
+          "name": "하라카도 (HARAKADO)",
+          "category": "쇼핑",
+          "desc": "메이지진구마에 교차로의 도큐플라자. 잡화·편집숍·카페·식당과 지하 목욕탕 등 다양한 시설이 있습니다.",
+          "mapQuery": "東急プラザ原宿 ハラカド 東京都渋谷区神宮前6-31-21",
+          "coordinates": {
+            "lat": 35.668522,
+            "lon": 139.704971
+          }
         }
       ],
       "coordinates": {
@@ -509,6 +579,46 @@
             "lat": 35.67327,
             "lon": 139.76354
           }
+        },
+        {
+          "name": "이토야 긴자 본점",
+          "category": "쇼핑",
+          "desc": "긴자 주오도리의 대형 문구 전문점. 필기구·종이·다이어리·선물용 제품을 여러 층에서 구경할 수 있습니다.",
+          "mapQuery": "銀座 伊東屋 本店 東京都中央区銀座2-7-15",
+          "coordinates": {
+            "lat": 35.673069,
+            "lon": 139.767181
+          }
+        },
+        {
+          "name": "하쿠힌칸 토이파크 긴자",
+          "category": "쇼핑",
+          "desc": "긴자 8초메의 대형 완구점. 캐릭터 상품·미니카·게임·모형 등 다양한 장난감이 모여 있습니다.",
+          "mapQuery": "博品館TOY PARK 銀座本店 東京都中央区銀座8-8-11",
+          "coordinates": {
+            "lat": 35.667744,
+            "lon": 139.761063
+          }
+        },
+        {
+          "name": "무인양품 긴자",
+          "category": "쇼핑",
+          "desc": "무인양품의 대형 플래그십 매장. 생활용품·의류·식품·문구 및 식음료 공간을 함께 구경할 수 있습니다.",
+          "mapQuery": "無印良品 銀座 東京都中央区銀座3-3-5",
+          "coordinates": {
+            "lat": 35.673199,
+            "lon": 139.765732
+          }
+        },
+        {
+          "name": "도쿄 미드타운 히비야",
+          "category": "쇼핑",
+          "desc": "긴자 서쪽 히비야역 인근의 복합몰. 패션·잡화·레스토랑·카페·영화관이 있으며 긴자 쇼핑 후 쉬어가기 좋습니다.",
+          "mapQuery": "東京ミッドタウン日比谷 東京都千代田区有楽町1-1-2",
+          "coordinates": {
+            "lat": 35.673472,
+            "lon": 139.759249
+          }
         }
       ],
       "coordinates": {
@@ -589,6 +699,16 @@
           "coordinates": {
             "lat": 35.681644,
             "lon": 139.768198
+          }
+        },
+        {
+          "name": "KITTE 마루노우치",
+          "category": "쇼핑",
+          "desc": "도쿄역 마루노우치 남쪽 출구 앞의 복합 쇼핑시설. 일본 각지의 잡화·식품·패션 및 레스토랑을 구경할 수 있습니다.",
+          "mapQuery": "KITTE丸の内 東京都千代田区丸の内2-7-2",
+          "coordinates": {
+            "lat": 35.679859,
+            "lon": 139.764782
           }
         }
       ],
@@ -678,6 +798,26 @@
           "coordinates": {
             "lat": 35.6586,
             "lon": 139.7454
+          }
+        },
+        {
+          "name": "아자부다이 힐즈",
+          "category": "쇼핑",
+          "desc": "롯폰기·도쿄타워 사이의 복합 상업시설. 고급 브랜드, 편집숍, 식품 마켓과 식당이 있어 야경 코스와 연계하기 좋습니다.",
+          "mapQuery": "麻布台ヒルズ 森JPタワー 東京都港区麻布台1-3-1",
+          "coordinates": {
+            "lat": 35.660842,
+            "lon": 139.740652
+          }
+        },
+        {
+          "name": "도라노몬 힐즈 T-MARKET",
+          "category": "맛집",
+          "desc": "도라노몬 힐즈 스테이션타워 지하의 식음료 공간. 레스토랑·바·카페가 모여 있어 긴자에서 롯폰기로 이동할 때 선택지입니다.",
+          "mapQuery": "虎ノ門ヒルズ ステーションタワー T-MARKET 東京都港区虎ノ門2-6-2",
+          "coordinates": {
+            "lat": 35.667542,
+            "lon": 139.746911
           }
         }
       ],
@@ -814,6 +954,26 @@
             "lat": 35.6305,
             "lon": 139.776
           }
+        },
+        {
+          "name": "도쿄 조이폴리스",
+          "category": "체험",
+          "desc": "덱스 도쿄비치 3~5층의 실내 테마파크. 게임·VR·스릴 어트랙션 중심으로 우천 시에도 선택하기 좋습니다.",
+          "mapQuery": "東京ジョイポリス DECKS Tokyo Beach 東京都港区台場1-6-1",
+          "coordinates": {
+            "lat": 35.628718,
+            "lon": 139.775304
+          }
+        },
+        {
+          "name": "스몰월즈 TOKYO",
+          "category": "체험",
+          "desc": "오다이바 동쪽 아리아케의 대형 미니어처 테마시설. 도시·공항·애니메이션 등 세밀한 모형을 관람할 수 있습니다.",
+          "mapQuery": "SMALL WORLDS TOKYO 東京都江東区有明1-3-33",
+          "coordinates": {
+            "lat": 35.637314,
+            "lon": 139.788818
+          }
         }
       ],
       "coordinates": {
@@ -901,6 +1061,36 @@
             "lat": 35.7188,
             "lon": 139.7765
           }
+        },
+        {
+          "name": "국립과학박물관",
+          "category": "체험",
+          "desc": "우에노공원 내 자연사·과학기술 박물관. 공룡·동물·과학 표본 중심이며 관람시간을 넉넉하게 확보할 때 선택합니다.",
+          "mapQuery": "国立科学博物館 東京都台東区上野公園7-20",
+          "coordinates": {
+            "lat": 35.716393,
+            "lon": 139.776062
+          }
+        },
+        {
+          "name": "우에노 동물원",
+          "category": "체험",
+          "desc": "우에노공원 내 대규모 동물원. 여러 구역을 걸어야 하므로 날씨와 체류시간을 고려해 선택합니다.",
+          "mapQuery": "恩賜上野動物園 表門 東京都台東区上野公園9-83",
+          "coordinates": {
+            "lat": 35.715878,
+            "lon": 139.772903
+          }
+        },
+        {
+          "name": "야나카 긴자",
+          "category": "쇼핑",
+          "desc": "우에노 북쪽 닛포리·센다기 사이의 옛 상점거리. 고로케·소규모 잡화점·카페 등 동네 분위기를 즐길 수 있습니다.",
+          "mapQuery": "谷中銀座商店街 東京都台東区谷中3-13-1",
+          "coordinates": {
+            "lat": 35.727711,
+            "lon": 139.765411
+          }
         }
       ],
       "coordinates": {
@@ -971,6 +1161,26 @@
           "coordinates": {
             "lat": 35.7115,
             "lon": 139.7866
+          }
+        },
+        {
+          "name": "갓파바시 도구거리",
+          "category": "쇼핑",
+          "desc": "아사쿠사와 우에노 사이의 조리도구 상권. 일본 식기·칼·주방용품·음식 모형을 구경하기 좋으며 남쪽 입구를 거점으로 선택 방문.",
+          "mapQuery": "かっぱ橋道具街 南口 ニイミ洋食器店 東京都台東区松が谷1-1-1",
+          "coordinates": {
+            "lat": 35.710541,
+            "lon": 139.787994
+          }
+        },
+        {
+          "name": "아사쿠사 하나야시키",
+          "category": "체험",
+          "desc": "아사쿠사 중심의 오래된 소규모 놀이공원. 레트로 놀이기구와 오락을 체험할 수 있습니다.",
+          "mapQuery": "浅草花やしき 東京都台東区浅草2-28-1",
+          "coordinates": {
+            "lat": 35.715191,
+            "lon": 139.794983
           }
         }
       ],
@@ -1053,6 +1263,66 @@
             "lat": 35.6977,
             "lon": 139.7724
           }
+        },
+        {
+          "name": "요도바시 Akiba",
+          "category": "쇼핑",
+          "desc": "아키하바라역 동쪽의 대형 전자제품 매장. 카메라·PC·게임·완구·가전 등을 구경하거나 식당층 이용 가능.",
+          "mapQuery": "ヨドバシカメラ マルチメディアAkiba 東京都千代田区神田花岡町1-1",
+          "coordinates": {
+            "lat": 35.698639,
+            "lon": 139.774612
+          }
+        },
+        {
+          "name": "만다라케 컴플렉스",
+          "category": "쇼핑",
+          "desc": "중고 만화·피규어·캐릭터 상품·레트로 완구 등을 층별로 구경하는 전문점. 희귀 상품도 취급합니다.",
+          "mapQuery": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
+          "coordinates": {
+            "lat": 35.70031,
+            "lon": 139.770599
+          }
+        },
+        {
+          "name": "애니메이트 아키하바라",
+          "category": "쇼핑",
+          "desc": "애니메이션·만화·캐릭터 굿즈 중심의 전문점. 작품별 상품과 진행 중인 행사 구경에 적합합니다.",
+          "mapQuery": "アニメイト秋葉原 東京都千代田区外神田4-3-1",
+          "coordinates": {
+            "lat": 35.700405,
+            "lon": 139.771667
+          }
+        },
+        {
+          "name": "슈퍼포테이토 아키하바라",
+          "category": "쇼핑",
+          "desc": "레트로 콘솔·게임 소프트·옛날 게임기 중심의 전문점. 게임 수집품과 옛 오락실 감성을 구경하기 좋습니다.",
+          "mapQuery": "スーパーポテト 秋葉原店 東京都千代田区外神田1-11-2",
+          "coordinates": {
+            "lat": 35.699394,
+            "lon": 139.770645
+          }
+        },
+        {
+          "name": "가샤폰 백화점 아키하바라",
+          "category": "체험",
+          "desc": "namco 아키하바라점 4층의 캡슐토이 전문 코너. 캐릭터·미니어처 등 가챠를 비교해 보기 좋습니다.",
+          "mapQuery": "ガシャポンのデパート 秋葉原店 東京都千代田区外神田1-15-9",
+          "coordinates": {
+            "lat": 35.698093,
+            "lon": 139.772324
+          }
+        },
+        {
+          "name": "2k540 AKI-OKA ARTISAN",
+          "category": "쇼핑",
+          "desc": "아키하바라와 오카치마치 사이 고가철도 아래 독립 상점가. 가죽·액세서리·공예품·생활 잡화를 비교해 보기 좋습니다.",
+          "mapQuery": "2k540 AKI-OKA ARTISAN 東京都台東区上野5-9",
+          "coordinates": {
+            "lat": 35.703581,
+            "lon": 139.774159
+          }
         }
       ],
       "coordinates": {
@@ -1117,6 +1387,26 @@
           "coordinates": {
             "lat": 35.7103,
             "lon": 139.8124
+          }
+        },
+        {
+          "name": "스미다 수족관",
+          "category": "체험",
+          "desc": "도쿄 소라마치 5~6층의 실내 수족관. 펭귄·해파리 등을 구경할 수 있고 날씨가 좋지 않을 때도 적합합니다.",
+          "mapQuery": "すみだ水族館 東京都墨田区押上1-1-2",
+          "coordinates": {
+            "lat": 35.710083,
+            "lon": 139.808609
+          }
+        },
+        {
+          "name": "도쿄 미즈마치",
+          "category": "쇼핑",
+          "desc": "아사쿠사와 스카이트리 사이 철도 고가 아래의 수변 상권. 카페·식당·라이프스타일 매장을 구경할 수 있습니다.",
+          "mapQuery": "東京ミズマチ 東京都墨田区向島1-2-10",
+          "coordinates": {
+            "lat": 35.711086,
+            "lon": 139.803589
           }
         }
       ],
@@ -1186,6 +1476,26 @@
           "coordinates": {
             "lat": 35.7302,
             "lon": 139.7082
+          }
+        },
+        {
+          "name": "가샤폰 백화점 이케부쿠로 본점",
+          "category": "체험",
+          "desc": "선샤인시티 월드 임포트 마트 3층의 대규모 캡슐토이 전문점. 다양한 캐릭터와 미니어처 가챠를 구경할 수 있습니다.",
+          "mapQuery": "ガシャポンのデパート 池袋総本店 東京都豊島区東池袋3-1-3",
+          "coordinates": {
+            "lat": 35.727844,
+            "lon": 139.719986
+          }
+        },
+        {
+          "name": "선샤인 수족관",
+          "category": "체험",
+          "desc": "선샤인시티 월드 임포트 마트 옥상에 위치한 수족관. 펭귄과 다양한 해양생물 관람을 쇼핑과 연계할 수 있습니다.",
+          "mapQuery": "サンシャイン水族館 東京都豊島区東池袋3-1-3",
+          "coordinates": {
+            "lat": 35.727844,
+            "lon": 139.719986
           }
         }
       ],
@@ -1310,6 +1620,26 @@
             "lat": 35.6619,
             "lon": 139.6685
           }
+        },
+        {
+          "name": "BONUS TRACK",
+          "category": "쇼핑",
+          "desc": "시모키타자와역과 세타가야다이타역 사이의 독립 상점·카페·음식점 공간. 개별 매장 영업시간에 맞춰 방문합니다.",
+          "mapQuery": "BONUS TRACK 下北沢 東京都世田谷区代田2-36-12",
+          "coordinates": {
+            "lat": 35.658989,
+            "lon": 139.663635
+          }
+        },
+        {
+          "name": "reload 시모키타자와",
+          "category": "쇼핑",
+          "desc": "시모키타자와역 북동쪽 철도 터를 활용한 개방형 상업시설. 독립 편집숍·카페·패션과 생활용품을 구경할 수 있습니다.",
+          "mapQuery": "reload 下北沢 東京都世田谷区北沢3-19-20",
+          "coordinates": {
+            "lat": 35.663227,
+            "lon": 139.669739
+          }
         }
       ],
       "ward": "setagaya",
@@ -1368,6 +1698,26 @@
           "coordinates": {
             "lat": 35.6435,
             "lon": 139.6993
+          }
+        },
+        {
+          "name": "스타벅스 리저브 로스터리 도쿄",
+          "category": "맛집",
+          "desc": "메구로강 인근 대형 로스터리. 커피·차·베이커리·칵테일 공간을 층별로 즐길 수 있고 혼잡 시 대기에 유의합니다.",
+          "mapQuery": "スターバックス リザーブ ロースタリー 東京 東京都目黒区青葉台2-19-23",
+          "coordinates": {
+            "lat": 35.649384,
+            "lon": 139.692474
+          }
+        },
+        {
+          "name": "다이칸야마 T-SITE",
+          "category": "쇼핑",
+          "desc": "나카메구로 인접 다이칸야마의 츠타야 서점 중심 복합공간. 서적·음악·잡화·카페를 느긋하게 구경할 수 있습니다.",
+          "mapQuery": "代官山 T-SITE 蔦屋書店 東京都渋谷区猿楽町17-5",
+          "coordinates": {
+            "lat": 35.648823,
+            "lon": 139.699509
           }
         }
       ],
@@ -1449,6 +1799,16 @@
           "coordinates": {
             "lat": 35.6443,
             "lon": 139.7885
+          }
+        },
+        {
+          "name": "도요스 센캬쿠반라이",
+          "category": "맛집",
+          "desc": "도요스시장 옆 에도풍 먹거리 복합시설. 해산물·간식·식당가 중심이며 온천시설과 별도로 식사만 이용할 수 있습니다.",
+          "mapQuery": "豊洲 千客万来 東京都江東区豊洲6-5-1",
+          "coordinates": {
+            "lat": 35.645463,
+            "lon": 139.783662
           }
         }
       ],
@@ -1607,6 +1967,154 @@
     {
       "label": "추가 지도 핀 위치 확인: MapFan",
       "url": "https://mapfan.com/"
+    },
+    {
+      "label": "namco TOKYO 공식 안내",
+      "url": "https://bandainamco-am.co.jp/ko/namco_tokyo/"
+    },
+    {
+      "label": "GiGO 신주쿠 가부키초 공식 안내",
+      "url": "https://www.gigo.co.jp/shops/shinjuku-kabukicho"
+    },
+    {
+      "label": "타이토 스테이션 시부야 공식 안내",
+      "url": "https://www.taito.co.jp/store/00001460"
+    },
+    {
+      "label": "시부야 로프트 공식 안내",
+      "url": "https://www.loft.co.jp/shop_list/detail.php?shop_id=189"
+    },
+    {
+      "label": "시부야 사쿠라 스테이지 공식 안내",
+      "url": "https://www.shibuya-sakura-stage.com/en/shop"
+    },
+    {
+      "label": "라포레 하라주쿠 공식 안내",
+      "url": "https://www.laforet.ne.jp/"
+    },
+    {
+      "label": "하라카도 (HARAKADO) 공식 안내",
+      "url": "https://www.tokyu-plaza.com/harakado/"
+    },
+    {
+      "label": "이토야 긴자 본점 공식 안내",
+      "url": "https://www.ito-ya.co.jp/ext/store/ginza/ginza/index.html"
+    },
+    {
+      "label": "하쿠힌칸 토이파크 긴자 공식 안내",
+      "url": "https://www.hakuhinkan.co.jp/toypark/"
+    },
+    {
+      "label": "무인양품 긴자 공식 안내",
+      "url": "https://shop.muji.com/jp/ginza/"
+    },
+    {
+      "label": "도쿄 미드타운 히비야 공식 안내",
+      "url": "https://www.hibiya.tokyo-midtown.com/jp/"
+    },
+    {
+      "label": "KITTE 마루노우치 공식 안내",
+      "url": "https://marunouchi.jp-kitte.jp/"
+    },
+    {
+      "label": "아자부다이 힐즈 공식 안내",
+      "url": "https://www.azabudai-hills.com/"
+    },
+    {
+      "label": "도라노몬 힐즈 T-MARKET 공식 안내",
+      "url": "https://www.toranomonhills.com/t-market/"
+    },
+    {
+      "label": "요도바시 Akiba 공식 안내",
+      "url": "https://www.yodobashi.com/ec/store/0018/"
+    },
+    {
+      "label": "만다라케 컴플렉스 공식 안내",
+      "url": "https://www.mandarake.co.jp/dir/cmp/index-en.html"
+    },
+    {
+      "label": "애니메이트 아키하바라 공식 안내",
+      "url": "https://www.animate.co.jp/en/shop/akihabara/"
+    },
+    {
+      "label": "슈퍼포테이토 아키하바라 공식 안내",
+      "url": "https://www.superpotato.com/shop/akihabara/"
+    },
+    {
+      "label": "가샤폰 백화점 아키하바라 공식 안내",
+      "url": "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/akihabara/"
+    },
+    {
+      "label": "2k540 AKI-OKA ARTISAN 공식 안내",
+      "url": "https://jrtk.jp/2k540/outline/"
+    },
+    {
+      "label": "국립과학박물관 공식 안내",
+      "url": "https://www.kahaku.go.jp/"
+    },
+    {
+      "label": "우에노 동물원 공식 안내",
+      "url": "https://www.tokyo-zoo.net/ueno/"
+    },
+    {
+      "label": "야나카 긴자 공식 안내",
+      "url": "https://t-navi.city.taito.lg.jp/spot/1039"
+    },
+    {
+      "label": "갓파바시 도구거리 공식 안내",
+      "url": "https://www.kappabashi.or.jp/en/overview/"
+    },
+    {
+      "label": "아사쿠사 하나야시키 공식 안내",
+      "url": "https://www.hanayashiki.net/"
+    },
+    {
+      "label": "스미다 수족관 공식 안내",
+      "url": "https://www.sumida-aquarium.com/"
+    },
+    {
+      "label": "도쿄 미즈마치 공식 안내",
+      "url": "https://www.tokyo-mizumachi.jp/"
+    },
+    {
+      "label": "가샤폰 백화점 이케부쿠로 본점 공식 안내",
+      "url": "https://bandainamco-am.co.jp/en/others/capsule-toy-store/store/ikebukuro/"
+    },
+    {
+      "label": "선샤인 수족관 공식 안내",
+      "url": "https://sunshinecity.jp/aquarium/"
+    },
+    {
+      "label": "도쿄 조이폴리스 공식 안내",
+      "url": "https://tokyo-joypolis.com/language/kr/index.html"
+    },
+    {
+      "label": "스몰월즈 TOKYO 공식 안내",
+      "url": "https://smallworlds.jp/ko/calendar/"
+    },
+    {
+      "label": "도요스 센캬쿠반라이 공식 안내",
+      "url": "https://www.gotokyo.org/jp/spot/1858/index.html"
+    },
+    {
+      "label": "BONUS TRACK 공식 안내",
+      "url": "https://bonus-track.net/access/"
+    },
+    {
+      "label": "reload 시모키타자와 공식 안내",
+      "url": "https://reload-shimokita.com/"
+    },
+    {
+      "label": "스타벅스 리저브 로스터리 도쿄 공식 안내",
+      "url": "https://www.starbucks.co.jp/reserve/roastery/"
+    },
+    {
+      "label": "다이칸야마 T-SITE 공식 안내",
+      "url": "https://store.tsite.jp/daikanyama/floor/shop/tsutaya-books/"
+    },
+    {
+      "label": "추가 장소 주소 좌표: 일본 국토지리원(GSI)",
+      "url": "https://www.gsi.go.jp/"
     }
   ]
 }
